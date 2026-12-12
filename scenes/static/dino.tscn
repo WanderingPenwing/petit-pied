@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://n17v305xigdc"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_emxy7"]
+radius = 0.15
+height = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8mv6d"]
+radius = 0.05
+height = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lkd1k"]
+radius = 0.05
+height = 0.3
+
+[node name="dino" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.30039, 0)
+mesh = SubResource("CapsuleMesh_emxy7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.952497, -0.304548, 0, 0.304548, 0.952497, 0, 0, 0, 1, -0.187166, 0.553799, 0)
+mesh = SubResource("CapsuleMesh_8mv6d")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.118939, 0.151805, 0.116659)
+mesh = SubResource("CapsuleMesh_lkd1k")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131373, 0.151805, 0.116659)
+mesh = SubResource("CapsuleMesh_lkd1k")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131373, 0.151805, -0.105744)
+mesh = SubResource("CapsuleMesh_lkd1k")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.731532, -0.681807, 0, 0.681807, 0.731532, 0, 0, 0, 1, 0.281028, 0.269479, 0.0150868)
+mesh = SubResource("CapsuleMesh_lkd1k")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.47587, -0.879516, 0, 0.879516, -0.47587, 0, 0, 0, 1, -0.302519, 0.686632, -0.00990012)
+mesh = SubResource("CapsuleMesh_lkd1k")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.126793, 0.151805, -0.105744)
+mesh = SubResource("CapsuleMesh_lkd1k")

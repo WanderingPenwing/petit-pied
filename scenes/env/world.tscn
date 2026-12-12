@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0ys1x0eulngr"]
+
+[ext_resource type="PackedScene" uid="uid://d0fqiggihs6la" path="res://scenes/entities/player.tscn" id="1_rqvjn"]
+[ext_resource type="Script" uid="uid://ch7henfnuyys4" path="res://scenes/env/walls.gd" id="2_qmrwb"]
+
+[sub_resource type="Environment" id="Environment_3vqd2"]
+background_mode = 1
+background_color = Color(0.273187, 0.607663, 0.703523, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_l3tde"]
+
+[node name="world" type="Node3D"]
+
+[node name="player" parent="." instance=ExtResource("1_rqvjn")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3vqd2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_l3tde")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 0, 0, 0)
+
+[node name="walls" type="Node3D" parent="."]
+script = ExtResource("2_qmrwb")
