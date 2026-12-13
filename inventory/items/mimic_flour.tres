@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://cq0udoawenwro"]
+
+[ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_d1vxr"]
+[ext_resource type="Texture2D" uid="uid://dx5yw1nlroscv" path="res://assets/items/flour.png" id="2_g0hiw"]
+
+[resource]
+script = ExtResource("1_d1vxr")
+name = "Mimic flour"
+texture = ExtResource("2_g0hiw")
+description = "Grounded from the stealthiest of mimics it makes a very sturdy dough
+(beware of the bites)"
+metadata/_custom_type_script = "uid://besj778lacvif"

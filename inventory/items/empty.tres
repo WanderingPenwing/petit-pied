@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=2 format=3 uid="uid://bc6lh60iqquve"]
+
+[ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_hc0km"]
+
+[resource]
+script = ExtResource("1_hc0km")
+name = ""
+description = ""
+metadata/_custom_type_script = "uid://besj778lacvif"

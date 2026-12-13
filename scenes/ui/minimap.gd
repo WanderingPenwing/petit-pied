@@ -1,0 +1,17 @@
+extends TileMapLayer
+
+func _ready() -> void:
+	var layout = get_tree().get_first_node_in_group("map_layout")
+	var limits: Rect2i = layout.get_used_rect()
+	
+	for ix in range(limits.position.x-1, limits.position.x+limits.size.x+2) :
+		for iy in range(limits.position.y-1, limits.position.y+limits.size.y+2) :
+			var pos: Vector2i = Vector2i(ix, iy)
+			if layout.get_cell_atlas_coords(pos) != Vector2i(-1, -1) :
+				self.set_cell(pos, 0, Vector2i(0, 0))
+	
+	get_tree().get_first_node_in_group("player").moved.connect(player_moved)
+
+
+func player_moved(move: Vector2i) :
+	self.position -= Vector2(move.x*8, move.y*8)

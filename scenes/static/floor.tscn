@@ -4,6 +4,7 @@
 size = Vector2(1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_np5ba"]
+albedo_color = Color(0, 0, 0, 1)
 
 [node name="floor" type="Node3D"]
 

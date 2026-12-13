@@ -40,11 +40,11 @@ script = ExtResource("2_756f3")
 [node name="ui_view" type="SubViewport" parent="game"]
 size = Vector2i(320, 200)
 
-[node name="UI" parent="game/ui_view" instance=ExtResource("2_t2vk4")]
-
 [node name="world_view" type="Sprite2D" parent="game/ui_view"]
 position = Vector2(120, 75)
 texture = SubResource("ViewportTexture_dydvt")
+
+[node name="UI" parent="game/ui_view" instance=ExtResource("2_t2vk4")]
 
 [node name="view" type="SubViewport" parent="game"]
 size = Vector2i(240, 150)
@@ -54,6 +54,6 @@ size = Vector2i(240, 150)
 [node name="stuff" type="CanvasLayer" parent="."]
 
 [node name="map_layout" type="TileMapLayer" parent="stuff" groups=["map_layout"]]
-position = Vector2(-155, 61)
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAACAAAAAAAAAP//AAAAAAAAAAD//wAAAAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAACAAAAAAD+/wEAAAAAAAAAAAA=")
+position = Vector2(-158, 77)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAACAAAAAAAAAP//AAAAAAAAAAD//wAAAAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAACAAAAAAD+/wEAAAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAAAAAAAAAAAAAAEAP//AAACAAAAAAAEAAAAAAACAAAAAAAFAAAAAAACAAAAAAAFAP//AAACAAAAAAA=")
 tile_set = SubResource("TileSet_t2vk4")

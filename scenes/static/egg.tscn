@@ -1,15 +1,26 @@
-[gd_scene load_steps=3 format=3 uid="uid://vm2m823q7mop"]
+[gd_scene load_steps=5 format=3 uid="uid://vm2m823q7mop"]
+
+[ext_resource type="Script" uid="uid://d3jstuufdkql7" path="res://scenes/static/egg.gd" id="1_dj8rl"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7grba"]
 radius = 0.05
 height = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dj8rl"]
-albedo_color = Color(0.840612, 0.284182, 0.759727, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_303ao"]
 
 [node name="egg" type="Node3D"]
+script = ExtResource("1_dj8rl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.106571, 0)
 mesh = SubResource("CapsuleMesh_7grba")
 surface_material_override/0 = SubResource("StandardMaterial3D_dj8rl")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_303ao")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -6,6 +6,8 @@ var anim_time: float = 0.2
 var anim_cooldown: float = 0
 var input_buffer: String = ""
 
+signal moved(Vector2i)
+
 func _physics_process(delta: float) -> void:
 	var inputs: Array[String] = []
 	for name in ["ui_up", "ui_down", "ui_left", "ui_right", "side_left", "side_right"] :
@@ -55,5 +57,5 @@ func valid_pos(pos_3d: Vector3) -> bool :
 	return get_tree().get_first_node_in_group("map_layout").get_cell_atlas_coords(Vector2i(round(pos_3d.x), round(pos_3d.z))) != Vector2i(-1, -1)
 
 func update_2d_pos(move: Vector3) :
-	pass
+	moved.emit(Vector2i(round(move.x), round(move.z)))
 	#get_tree().get_first_node_in_group("2d_player").position += Vector2(move.x, move.z) * 16

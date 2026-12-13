@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://dfqytahct51or"]
+
+[ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_712go"]
+[ext_resource type="Texture2D" uid="uid://yn1oii3jdif5" path="res://assets/items/berry.png" id="2_rddxo"]
+
+[resource]
+script = ExtResource("1_712go")
+name = "Veloci berries"
+texture = ExtResource("2_rddxo")
+description = "They sure are quick ! how did you get them ?"
+metadata/_custom_type_script = "uid://besj778lacvif"
