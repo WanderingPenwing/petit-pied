@@ -28,6 +28,7 @@ sources/0 = SubResource("TileSetAtlasSource_n61ef")
 [node name="game" type="CanvasLayer" parent="."]
 
 [node name="canvas" type="TextureRect" parent="game" groups=["canvas"]]
+process_mode = 3
 material = ExtResource("1_n61ef")
 anchors_preset = 15
 anchor_right = 1.0

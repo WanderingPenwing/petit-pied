@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=16 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://lfft1kbgepb6" path="res://assets/ui/inventory.png" id="6_y220t"]
 [ext_resource type="Texture2D" uid="uid://kh6mna7t6sp2" path="res://assets/ui/button_outline.png" id="7_4kltc"]
 [ext_resource type="Script" uid="uid://bmfndfgwj3c2" path="res://inventory/inventory_grid.gd" id="7_7vp6q"]
+[ext_resource type="PackedScene" uid="uid://dypq0as3055nc" path="res://inventory/hover.tscn" id="11_4kltc"]
+[ext_resource type="PackedScene" uid="uid://djcv0uk2pi3wr" path="res://inventory/inventory_slot.tscn" id="12_hl07w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -49,6 +51,7 @@ offset_right = 264.0
 offset_bottom = 137.0
 color = Color(0.529412, 0.4, 0.447059, 1)
 hovered_color = Color(0.196078, 0, 0.0666667, 1)
+base_color = Color(0.529412, 0.4, 0.447059, 1)
 
 [node name="Inventory" type="Sprite2D" parent="inventory_button"]
 position = Vector2(12, 12)
@@ -101,10 +104,22 @@ theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 20
 
 [node name="inventory_grid" type="GridContainer" parent="inventory/MarginContainer" groups=["inventory"]]
+process_mode = 3
 layout_mode = 2
 theme_override_constants/h_separation = 2
 theme_override_constants/v_separation = 2
 columns = 9
 script = ExtResource("7_7vp6q")
+
+[node name="hint" parent="." groups=["hint"] instance=ExtResource("11_4kltc")]
+offset_left = -60.0
+offset_right = 0.0
+
+[node name="slot" parent="." groups=["mouse_slot"] instance=ExtResource("12_hl07w")]
+offset_left = -35.0
+offset_top = 56.0
+offset_right = -13.0
+offset_bottom = 78.0
+texture = null
 
 [connection signal="clicked" from="inventory_button" to="." method="_on_inventory_clicked"]

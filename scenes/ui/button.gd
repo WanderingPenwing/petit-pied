@@ -5,7 +5,7 @@ const CLICKED_ANIM = 0.1
 var mouse_pos: Vector2 = Vector2(0, 0)
 
 @export var hovered_color: Color
-var base_color: Color = self.color
+@export var base_color: Color
 
 var hovered = false
 
@@ -13,6 +13,7 @@ signal clicked
 
 func _ready() -> void:
 	get_tree().get_first_node_in_group("canvas").mouse_moved.connect(mouse_moved)
+	self.color = base_color
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("click") and hovered :
