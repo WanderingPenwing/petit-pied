@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	
 	if move == "" :
 		return
-	anim_cooldown = anim_time
+	anim_cooldown = anim_time*1.1
 	
 	if move in ["ui_left", "ui_right"] :
 		var tween = get_tree().create_tween()
@@ -55,4 +55,5 @@ func valid_pos(pos_3d: Vector3) -> bool :
 	return get_tree().get_first_node_in_group("map_layout").get_cell_atlas_coords(Vector2i(round(pos_3d.x), round(pos_3d.z))) != Vector2i(-1, -1)
 
 func update_2d_pos(move: Vector3) :
-	get_tree().get_first_node_in_group("2d_player").position += Vector2(move.x, move.z) * 16
+	pass
+	#get_tree().get_first_node_in_group("2d_player").position += Vector2(move.x, move.z) * 16

@@ -1,16 +1,13 @@
-[gd_scene load_steps=8 format=4 uid="uid://bat7kj668scmf"]
+[gd_scene load_steps=10 format=4 uid="uid://bat7kj668scmf"]
 
-[ext_resource type="Shader" uid="uid://cnr0vvw0s7eor" path="res://scenes/env/view.gdshader" id="1_3vqd2"]
 [ext_resource type="PackedScene" uid="uid://b0ys1x0eulngr" path="res://scenes/env/world.tscn" id="1_dydvt"]
+[ext_resource type="Material" uid="uid://d3gd0aal6i8av" path="res://scenes/env/view_shader.tres" id="1_n61ef"]
+[ext_resource type="Script" uid="uid://irkux61kjnjg" path="res://scenes/ui/game.gd" id="2_756f3"]
+[ext_resource type="PackedScene" uid="uid://dkve3ygtuggpl" path="res://scenes/ui/ui.tscn" id="2_t2vk4"]
 [ext_resource type="Texture2D" uid="uid://dtt07aw3vnhj3" path="res://assets/map/editor.png" id="3_dydvt"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dydvt"]
-shader = ExtResource("1_3vqd2")
-shader_parameter/color_0 = Color(0.647059, 1, 1, 1)
-shader_parameter/color_1 = Color(0.4416, 0.64, 0.4416, 1)
-shader_parameter/color_2 = Color(0.826538, 0.385744, 0.35056, 1)
-shader_parameter/color_3 = Color(0.47, 0.170218, 0.0517, 1)
-shader_parameter/color_4 = Color(0.49375, 0.1975, 0.79, 1)
+[sub_resource type="ViewportTexture" id="ViewportTexture_n61ef"]
+viewport_path = NodePath("game/ui_view")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_dydvt"]
 viewport_path = NodePath("game/view")
@@ -30,28 +27,33 @@ sources/0 = SubResource("TileSetAtlasSource_n61ef")
 
 [node name="game" type="CanvasLayer" parent="."]
 
-[node name="world_view" type="Sprite2D" parent="game"]
-material = SubResource("ShaderMaterial_dydvt")
-position = Vector2(480, 300)
-scale = Vector2(3, 3)
+[node name="canvas" type="TextureRect" parent="game" groups=["canvas"]]
+material = ExtResource("1_n61ef")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_n61ef")
+script = ExtResource("2_756f3")
+
+[node name="ui_view" type="SubViewport" parent="game"]
+size = Vector2i(320, 200)
+
+[node name="UI" parent="game/ui_view" instance=ExtResource("2_t2vk4")]
+
+[node name="world_view" type="Sprite2D" parent="game/ui_view"]
+position = Vector2(120, 75)
 texture = SubResource("ViewportTexture_dydvt")
 
 [node name="view" type="SubViewport" parent="game"]
-size = Vector2i(320, 200)
+size = Vector2i(240, 150)
 
 [node name="world" parent="game/view" instance=ExtResource("1_dydvt")]
 
 [node name="stuff" type="CanvasLayer" parent="."]
 
 [node name="map_layout" type="TileMapLayer" parent="stuff" groups=["map_layout"]]
-position = Vector2(70, 55)
-scale = Vector2(2, 2)
+position = Vector2(-155, 61)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAACAAAAAAAAAP//AAAAAAAAAAD//wAAAAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAACAAAAAAD+/wEAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_t2vk4")
-
-[node name="ColorRect" type="ColorRect" parent="stuff" groups=["2d_player"]]
-offset_left = 76.0
-offset_top = 61.0
-offset_right = 81.0
-offset_bottom = 66.0
-color = Color(1, 0, 0, 1)

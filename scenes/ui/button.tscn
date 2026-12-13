@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://q86ofee2uhiv"]
+
+[ext_resource type="Script" uid="uid://bd8e7j117d623" path="res://scenes/ui/button.gd" id="1_di1ux"]
+
+[node name="button" type="ColorRect"]
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.49375, 0.1975, 0.79, 1)
+script = ExtResource("1_di1ux")

@@ -31,6 +31,6 @@ void fragment() {
 			min_color = colors[i];
 		}
 	}
-	
+
 	COLOR.rgb = min_color.rgb;
 }

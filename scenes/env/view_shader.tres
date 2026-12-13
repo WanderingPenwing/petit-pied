@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://d3gd0aal6i8av"]
+
+[ext_resource type="Shader" uid="uid://cnr0vvw0s7eor" path="res://scenes/env/view.gdshader" id="1_232od"]
+
+[resource]
+shader = ExtResource("1_232od")
+shader_parameter/color_0 = Color(0.647059, 1, 1, 1)
+shader_parameter/color_1 = Color(0.4416, 0.64, 0.4416, 1)
+shader_parameter/color_2 = Color(0.826538, 0.385744, 0.35056, 1)
+shader_parameter/color_3 = Color(0.47, 0.170218, 0.0517, 1)
+shader_parameter/color_4 = Color(0.49375, 0.1975, 0.79, 1)
