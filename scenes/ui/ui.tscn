@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=23 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -9,9 +9,16 @@
 [ext_resource type="Script" uid="uid://wieqkaydxg1g" path="res://scenes/ui/minimap.gd" id="6_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://lfft1kbgepb6" path="res://assets/ui/inventory.png" id="6_y220t"]
 [ext_resource type="Texture2D" uid="uid://kh6mna7t6sp2" path="res://assets/ui/button_outline.png" id="7_4kltc"]
+[ext_resource type="Texture2D" uid="uid://dlvhr6fxihudp" path="res://assets/ui/cook.png" id="7_4w2x3"]
 [ext_resource type="Script" uid="uid://bmfndfgwj3c2" path="res://inventory/inventory_grid.gd" id="7_7vp6q"]
 [ext_resource type="PackedScene" uid="uid://dypq0as3055nc" path="res://inventory/hover.tscn" id="11_4kltc"]
 [ext_resource type="PackedScene" uid="uid://djcv0uk2pi3wr" path="res://inventory/inventory_slot.tscn" id="12_hl07w"]
+[ext_resource type="Texture2D" uid="uid://dknsexlvfgrps" path="res://assets/ui/recipe.png" id="13_mgwkc"]
+[ext_resource type="Texture2D" uid="uid://c34fpwt6pu42v" path="res://assets/ui/plancha.png" id="14_4w2x3"]
+[ext_resource type="Texture2D" uid="uid://73g5bdwqgurb" path="res://assets/ui/choppa.png" id="15_svq4k"]
+[ext_resource type="Script" uid="uid://6lkw2eks7cw4" path="res://scenes/ui/recipes_menu.gd" id="15_ygedu"]
+[ext_resource type="Texture2D" uid="uid://cdpln5a7v02q" path="res://assets/ui/fire.png" id="16_ygedu"]
+[ext_resource type="Texture2D" uid="uid://cwj1hnm0wxlyx" path="res://assets/ui/poella.png" id="17_oopc8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -49,16 +56,27 @@ offset_left = 241.0
 offset_top = 113.0
 offset_right = 264.0
 offset_bottom = 137.0
-color = Color(0.529412, 0.4, 0.447059, 1)
-hovered_color = Color(0.196078, 0, 0.0666667, 1)
-base_color = Color(0.529412, 0.4, 0.447059, 1)
 
 [node name="Inventory" type="Sprite2D" parent="inventory_button"]
 position = Vector2(12, 12)
 texture = ExtResource("6_y220t")
 
+[node name="recipe_button" parent="." instance=ExtResource("2_f5cxw")]
+offset_left = 241.0
+offset_top = 83.0
+offset_right = 264.0
+offset_bottom = 107.0
+
+[node name="recipe" type="Sprite2D" parent="recipe_button"]
+position = Vector2(12, 12)
+texture = ExtResource("7_4w2x3")
+
 [node name="ButtonOutline" type="Sprite2D" parent="."]
 position = Vector2(252.5, 125)
+texture = ExtResource("7_4kltc")
+
+[node name="ButtonOutline2" type="Sprite2D" parent="."]
+position = Vector2(252.5, 95)
 texture = ExtResource("7_4kltc")
 
 [node name="minimap_view" type="SubViewport" parent="."]
@@ -122,4 +140,49 @@ offset_right = -13.0
 offset_bottom = 78.0
 texture = null
 
+[node name="recipes" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("13_mgwkc")
+script = ExtResource("15_ygedu")
+
+[node name="margins" type="MarginContainer" parent="recipes"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="scroll" type="ScrollContainer" parent="recipes/margins"]
+layout_mode = 2
+
+[node name="box" type="VBoxContainer" parent="recipes/margins/scroll"]
+layout_mode = 2
+
+[node name="chop" type="TextureRect" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("14_4w2x3")
+
+[node name="Choppa" type="Sprite2D" parent="chop"]
+position = Vector2(94, 68)
+texture = ExtResource("15_svq4k")
+
+[node name="sizzle" type="TextureRect" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("16_ygedu")
+
+[node name="Poella" type="Sprite2D" parent="sizzle"]
+position = Vector2(112, 75)
+texture = ExtResource("17_oopc8")
+
 [connection signal="clicked" from="inventory_button" to="." method="_on_inventory_clicked"]
+[connection signal="clicked" from="recipe_button" to="." method="_on_recipe_button_clicked"]

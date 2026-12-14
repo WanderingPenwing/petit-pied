@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://co6hl7meo281f"]
+
+[ext_resource type="Script" uid="uid://dq0blaty4odap" path="res://inventory/recipe_display.gd" id="1_unpxt"]
+[ext_resource type="FontFile" uid="uid://d1otpcu3rck40" path="res://assets/fonts/8px-Habbo8.ttf" id="2_eb3yd"]
+
+[node name="recipe_display" type="MarginContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+script = ExtResource("1_unpxt")
+
+[node name="box" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="label1" type="Label" parent="box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eb3yd")
+theme_override_font_sizes/font_size = 8
+
+[node name="ing1" type="TextureRect" parent="box"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="label2" type="Label" parent="box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eb3yd")
+theme_override_font_sizes/font_size = 8
+
+[node name="ing2" type="TextureRect" parent="box"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="label3" type="Label" parent="box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_eb3yd")
+theme_override_font_sizes/font_size = 8
+
+[node name="result" type="TextureRect" parent="box"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+stretch_mode = 5
