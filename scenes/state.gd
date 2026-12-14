@@ -12,3 +12,4 @@ func _input(event: InputEvent) -> void:
 	if current != INTRO : return
 	if event is InputEventKey or event is InputEventMouseButton :
 		get_tree().get_first_node_in_group("intro").hide()
+		current = EXPLORING
