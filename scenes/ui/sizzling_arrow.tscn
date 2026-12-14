@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://buih7xuphcwaw"]
+
+[ext_resource type="Texture2D" uid="uid://5rrqna6uhgu3" path="res://assets/ui/sizzling_arrow.png" id="1_280g0"]
+
+[node name="sizzling_arrow" type="Sprite2D"]
+texture = ExtResource("1_280g0")

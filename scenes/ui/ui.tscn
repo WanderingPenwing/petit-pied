@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=27 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -16,11 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://dknsexlvfgrps" path="res://assets/ui/recipe.png" id="13_mgwkc"]
 [ext_resource type="Texture2D" uid="uid://c34fpwt6pu42v" path="res://assets/ui/plancha.png" id="14_4w2x3"]
 [ext_resource type="Texture2D" uid="uid://73g5bdwqgurb" path="res://assets/ui/choppa.png" id="15_svq4k"]
-[ext_resource type="Script" uid="uid://6lkw2eks7cw4" path="res://scenes/ui/recipes_menu.gd" id="15_ygedu"]
+[ext_resource type="Script" uid="uid://6lkw2eks7cw4" path="res://inventory/recipes_menu.gd" id="15_ygedu"]
 [ext_resource type="Texture2D" uid="uid://cdpln5a7v02q" path="res://assets/ui/fire.png" id="16_ygedu"]
 [ext_resource type="Texture2D" uid="uid://cwj1hnm0wxlyx" path="res://assets/ui/poella.png" id="17_oopc8"]
 [ext_resource type="Script" uid="uid://dobrahev5cp1w" path="res://scenes/ui/chop.gd" id="17_ygedu"]
 [ext_resource type="Script" uid="uid://14blc3t44jt8" path="res://scenes/ui/sizzle.gd" id="20_oopc8"]
+[ext_resource type="Texture2D" uid="uid://n7usour6m1ut" path="res://assets/items/fruit.png" id="21_qmss2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -35,6 +36,10 @@ sources/0 = SubResource("TileSetAtlasSource_jcn1r")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_pfayw"]
 viewport_path = NodePath("minimap_view")
+
+[sub_resource type="Curve" id="Curve_qmss2"]
+_data = [Vector2(0.00280112, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="UI" type="Node2D"]
 script = ExtResource("1_g5kmx")
@@ -173,32 +178,64 @@ offset_right = 223.0
 offset_bottom = 143.0
 texture = ExtResource("16_ygedu")
 script = ExtResource("20_oopc8")
+hint_color = Color(0.92549, 0.909804, 0.760784, 1)
+done_color = Color(0.552941, 0.635294, 0.305882, 1)
+wrong_color = Color(0.576471, 0.223529, 0.258824, 1)
+
+[node name="arrows" type="Node2D" parent="sizzle"]
+position = Vector2(8, 6)
 
 [node name="Poella" type="Sprite2D" parent="sizzle"]
-position = Vector2(112, 75)
+position = Vector2(110, 80)
 texture = ExtResource("17_oopc8")
+
+[node name="item" type="TextureRect" parent="sizzle/Poella"]
+z_index = 1
+texture_filter = 1
+offset_left = -31.0
+offset_top = -52.0
+offset_right = 35.0
+offset_bottom = 14.0
+texture = ExtResource("21_qmss2")
 
 [node name="chop" type="TextureRect" parent="." groups=["chopping"]]
 visible = false
+texture_filter = 1
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("14_4w2x3")
 script = ExtResource("17_ygedu")
 
-[node name="label" type="Label" parent="chop"]
+[node name="item" type="TextureRect" parent="chop"]
+z_index = 1
+texture_filter = 1
 layout_mode = 0
-offset_left = 40.0
-offset_top = 81.0
-offset_right = 120.0
-offset_bottom = 113.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("1_u7n8c")
-theme_override_font_sizes/font_size = 32
-text = "| |"
+offset_left = 49.0
+offset_top = 23.0
+offset_right = 137.0
+offset_bottom = 111.0
+texture = ExtResource("21_qmss2")
 
 [node name="Choppa" type="Sprite2D" parent="chop"]
-position = Vector2(152, 75)
+z_index = 1
+position = Vector2(79, 72)
 texture = ExtResource("15_svq4k")
+
+[node name="particles" type="CPUParticles2D" parent="chop/Choppa"]
+position = Vector2(-80, -3)
+emitting = false
+lifetime = 0.1
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(2, 30)
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+scale_amount_curve = SubResource("Curve_qmss2")
 
 [connection signal="clicked" from="inventory_button" to="." method="_on_inventory_clicked"]
 [connection signal="clicked" from="recipe_button" to="." method="_on_recipe_button_clicked"]

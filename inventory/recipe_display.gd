@@ -19,31 +19,27 @@ func set_recipe(r:Recipe) :
 func cook() :
 	State.current = State.COOKING
 	if len(recipe.chopping_sequence) > 0 :
-		chopping.set_sequence(recipe.chopping_sequence)
+		chopping.set_sequence(recipe.chopping_sequence, recipe.ingredient1.texture)
 		chopping.finished.connect(chopped)
 	else :
-		sizzling.set_sequence(recipe.sizzling_sequence, 1)
+		sizzling.set_sequence(recipe.sizzling_sequence, recipe.ingredient2.texture, 1)
 		sizzling.finished.connect(sizzled)
 
 func chopped(score:float) :
 	chopping.finished.disconnect(chopped)
-	if len(recipe.sizzling_sequence) > 0 :
-		sizzling.set_sequence(recipe.sizzling_sequence, score)
+	if len(recipe.sizzling_sequence) > 0 and score > 0:
+		sizzling.set_sequence(recipe.sizzling_sequence, recipe.ingredient2.texture, score)
 		sizzling.finished.connect(sizzled)
 	else :
 		finished(score)
 
 func sizzled(score:float) :
 	sizzling.finished.disconnect(sizzled)
-	if score > 0 :
-		inventory.pickup(recipe.result, recipe.result_number)
-		State.current = State.RECIPE_MENU
-	else :
-		finished(score)
+	finished(score)
 
 func finished(score: float) :
 	if score > 0 :
-		log.add("Successful recipe ! ("+str(round(score*5))+")")
+		log.add("Successful recipe ! ("+str(int(round(score*5)))+" stars)")
 		inventory.pickup(recipe.result, recipe.result_number)
 		State.current = State.RECIPE_MENU
 	else :
