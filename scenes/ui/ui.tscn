@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=28 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://dobrahev5cp1w" path="res://scenes/ui/chop.gd" id="17_ygedu"]
 [ext_resource type="Script" uid="uid://14blc3t44jt8" path="res://scenes/ui/sizzle.gd" id="20_oopc8"]
 [ext_resource type="Texture2D" uid="uid://n7usour6m1ut" path="res://assets/items/fruit.png" id="21_qmss2"]
+[ext_resource type="Texture2D" uid="uid://cf2fi3323qqb2" path="res://assets/ui/intro.png" id="23_26a3v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -236,6 +237,11 @@ initial_velocity_max = 40.0
 scale_amount_min = 4.0
 scale_amount_max = 8.0
 scale_amount_curve = SubResource("Curve_qmss2")
+
+[node name="Intro" type="Sprite2D" parent="." groups=["intro"]]
+position = Vector2(112, 71)
+scale = Vector2(0.619792, 0.619792)
+texture = ExtResource("23_26a3v")
 
 [connection signal="clicked" from="inventory_button" to="." method="_on_inventory_clicked"]
 [connection signal="clicked" from="recipe_button" to="." method="_on_recipe_button_clicked"]
