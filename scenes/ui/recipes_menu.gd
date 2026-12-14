@@ -24,4 +24,5 @@ func _ready() -> void:
 		display.set_recipe(recipe)
 		button.clicked.connect(display.cook)
 		button.add_child(display)
-		button.custom_minimum_size = Vector2(200,40)
+		button.custom_minimum_size = Vector2(200, 40)
+		button.state_whitelist = [State.RECIPE_MENU]

@@ -24,6 +24,7 @@ func _ready() -> void:
 	get_tree().get_first_node_in_group("canvas").mouse_moved.connect(mouse_moved)
 
 func _process(delta: float) -> void:
+	if State.current != State.INVENTORY : return
 	if holding == -1 and hovering != -1:
 		if Input.is_action_just_pressed("click") :
 			holding = hovering
@@ -66,8 +67,7 @@ func update_display() :
 func mouse_moved(pos: Vector2i) :
 	hint.position = Vector2(-200, 0)
 	hovering = -1
-	if not get_parent().get_parent().visible :
-		return
+	if State.current != State.INVENTORY : return
 	if pos.x > 220 or pos.y > 200 :
 		return
 	var idx = round(pos.x*9/220) + round(pos.y/24)*9

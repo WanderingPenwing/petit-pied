@@ -9,6 +9,8 @@ var input_buffer: String = ""
 signal moved(Vector2i)
 
 func _physics_process(delta: float) -> void:
+	if State.current != State.EXPLORING : return
+	
 	var inputs: Array[String] = []
 	for name in ["ui_up", "ui_down", "ui_left", "ui_right", "side_left", "side_right"] :
 		if Input.is_action_just_pressed(name) :

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=25 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -19,6 +19,8 @@
 [ext_resource type="Script" uid="uid://6lkw2eks7cw4" path="res://scenes/ui/recipes_menu.gd" id="15_ygedu"]
 [ext_resource type="Texture2D" uid="uid://cdpln5a7v02q" path="res://assets/ui/fire.png" id="16_ygedu"]
 [ext_resource type="Texture2D" uid="uid://cwj1hnm0wxlyx" path="res://assets/ui/poella.png" id="17_oopc8"]
+[ext_resource type="Script" uid="uid://dobrahev5cp1w" path="res://scenes/ui/chop.gd" id="17_ygedu"]
+[ext_resource type="Script" uid="uid://14blc3t44jt8" path="res://scenes/ui/sizzle.gd" id="20_oopc8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -141,6 +143,7 @@ offset_bottom = 78.0
 texture = null
 
 [node name="recipes" type="TextureRect" parent="."]
+visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("13_mgwkc")
@@ -164,25 +167,38 @@ layout_mode = 2
 [node name="box" type="VBoxContainer" parent="recipes/margins/scroll"]
 layout_mode = 2
 
-[node name="chop" type="TextureRect" parent="."]
+[node name="sizzle" type="TextureRect" parent="." groups=["sizzling"]]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("14_4w2x3")
-
-[node name="Choppa" type="Sprite2D" parent="chop"]
-position = Vector2(94, 68)
-texture = ExtResource("15_svq4k")
-
-[node name="sizzle" type="TextureRect" parent="."]
-visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 223.0
+offset_bottom = 143.0
 texture = ExtResource("16_ygedu")
+script = ExtResource("20_oopc8")
 
 [node name="Poella" type="Sprite2D" parent="sizzle"]
 position = Vector2(112, 75)
 texture = ExtResource("17_oopc8")
+
+[node name="chop" type="TextureRect" parent="." groups=["chopping"]]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("14_4w2x3")
+script = ExtResource("17_ygedu")
+
+[node name="label" type="Label" parent="chop"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 81.0
+offset_right = 120.0
+offset_bottom = 113.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 32
+text = "| |"
+
+[node name="Choppa" type="Sprite2D" parent="chop"]
+position = Vector2(152, 75)
+texture = ExtResource("15_svq4k")
 
 [connection signal="clicked" from="inventory_button" to="." method="_on_inventory_clicked"]
 [connection signal="clicked" from="recipe_button" to="." method="_on_recipe_button_clicked"]
