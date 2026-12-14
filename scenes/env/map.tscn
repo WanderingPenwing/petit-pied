@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://bat7kj668scmf"]
+[gd_scene format=4 uid="uid://bat7kj668scmf"]
 
 [ext_resource type="PackedScene" uid="uid://b0ys1x0eulngr" path="res://scenes/env/world.tscn" id="1_dydvt"]
 [ext_resource type="Material" uid="uid://d3gd0aal6i8av" path="res://scenes/env/view_shader.tres" id="1_n61ef"]
@@ -23,11 +23,11 @@ texture_region_size = Vector2i(8, 8)
 tile_size = Vector2i(8, 8)
 sources/0 = SubResource("TileSetAtlasSource_n61ef")
 
-[node name="game" type="Node2D"]
+[node name="game" type="Node2D" unique_id=1652581467]
 
-[node name="game" type="CanvasLayer" parent="."]
+[node name="game" type="CanvasLayer" parent="." unique_id=99560882]
 
-[node name="canvas" type="TextureRect" parent="game" groups=["canvas"]]
+[node name="canvas" type="TextureRect" parent="game" unique_id=218360595 groups=["canvas"]]
 process_mode = 3
 material = ExtResource("1_n61ef")
 anchors_preset = 15
@@ -38,23 +38,23 @@ grow_vertical = 2
 texture = SubResource("ViewportTexture_n61ef")
 script = ExtResource("2_756f3")
 
-[node name="ui_view" type="SubViewport" parent="game"]
+[node name="ui_view" type="SubViewport" parent="game" unique_id=1589025035]
 size = Vector2i(320, 200)
 
-[node name="world_view" type="Sprite2D" parent="game/ui_view"]
+[node name="world_view" type="Sprite2D" parent="game/ui_view" unique_id=1436508908]
 position = Vector2(120, 75)
 texture = SubResource("ViewportTexture_dydvt")
 
-[node name="UI" parent="game/ui_view" instance=ExtResource("2_t2vk4")]
+[node name="UI" parent="game/ui_view" unique_id=1114176338 instance=ExtResource("2_t2vk4")]
 
-[node name="view" type="SubViewport" parent="game"]
+[node name="view" type="SubViewport" parent="game" unique_id=834358672]
 size = Vector2i(240, 150)
 
-[node name="world" parent="game/view" instance=ExtResource("1_dydvt")]
+[node name="world" parent="game/view" unique_id=41066660 instance=ExtResource("1_dydvt")]
 
-[node name="stuff" type="CanvasLayer" parent="."]
+[node name="stuff" type="CanvasLayer" parent="." unique_id=690900518]
 
-[node name="map_layout" type="TileMapLayer" parent="stuff" groups=["map_layout"]]
+[node name="map_layout" type="TileMapLayer" parent="stuff" unique_id=624760645 groups=["map_layout"]]
 position = Vector2(-158, 77)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAACAAAAAAAAAP//AAAAAAAAAAD//wAAAAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAACAAAAAAD+/wEAAAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAAAAAAAAAAAAAAEAP//AAACAAAAAAAEAAAAAAACAAAAAAAFAAAAAAACAAAAAAAFAP//AAACAAAAAAA=")
 tile_set = SubResource("TileSet_t2vk4")
