@@ -1,8 +1,45 @@
-[gd_scene load_steps=2 format=3 uid="uid://brdaitj36y16u"]
+[gd_scene load_steps=7 format=3 uid="uid://brdaitj36y16u"]
 
-[ext_resource type="PackedScene" uid="uid://k8pgblflws5b" path="res://assets/3d/wall.glb" id="1_sl8k7"]
+[ext_resource type="Texture2D" uid="uid://b82aj7cy3ucuo" path="res://assets/map/wall.png" id="1_sl8k7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_p5dfq"]
+size = Vector3(1, 0.3, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sl8k7"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("1_sl8k7")
+uv1_scale = Vector3(2, 2, 2)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_sl8k7"]
+size = Vector3(0.3, 0.2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5d5cd"]
+size = Vector3(1, 0.3, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dyg0x"]
+shading_mode = 0
+albedo_color = Color(0.384314, 0.439216, 0.341176, 1)
 
 [node name="wall" type="Node3D"]
 
-[node name="wall" parent="." instance=ExtResource("1_sl8k7")]
-transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("BoxMesh_p5dfq")
+surface_material_override/0 = SubResource("StandardMaterial3D_sl8k7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.5)
+mesh = SubResource("BoxMesh_p5dfq")
+surface_material_override/0 = SubResource("StandardMaterial3D_sl8k7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+visible = false
+mesh = SubResource("BoxMesh_sl8k7")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.495803)
+mesh = SubResource("BoxMesh_5d5cd")
+surface_material_override/0 = SubResource("StandardMaterial3D_dyg0x")

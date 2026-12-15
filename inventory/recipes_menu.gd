@@ -16,4 +16,6 @@ func _ready() -> void:
 		button.clicked.connect(display.cook)
 		button.add_child(display)
 		button.custom_minimum_size = Vector2(200, 40)
-		button.state_whitelist = [State.RECIPE_MENU]
+		var whitelist : Array[int] = [State.RECIPE_MENU]
+		button.state_whitelist = whitelist
+		button.name = recipe.result.name.replace(" ", "_") + "_recipe_button"

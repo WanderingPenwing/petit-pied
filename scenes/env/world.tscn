@@ -1,11 +1,28 @@
-[gd_scene load_steps=5 format=3 uid="uid://b0ys1x0eulngr"]
+[gd_scene load_steps=10 format=3 uid="uid://b0ys1x0eulngr"]
 
 [ext_resource type="PackedScene" uid="uid://d0fqiggihs6la" path="res://scenes/entities/player.tscn" id="1_rqvjn"]
+[ext_resource type="Texture2D" uid="uid://b7g08a6cnmd2r" path="res://assets/skybox/Panorama/Panorama_Sky_05-512x512.png" id="2_3nc3y"]
 [ext_resource type="Script" uid="uid://ch7henfnuyys4" path="res://scenes/env/walls.gd" id="2_qmrwb"]
 
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_k0ow4"]
+panorama = ExtResource("2_3nc3y")
+
+[sub_resource type="Sky" id="Sky_vvlkx"]
+sky_material = SubResource("PanoramaSkyMaterial_k0ow4")
+
 [sub_resource type="Environment" id="Environment_3vqd2"]
-background_mode = 1
+background_mode = 2
 background_color = Color(0.273187, 0.607663, 0.703523, 1)
+sky = SubResource("Sky_vvlkx")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3nc3y"]
+size = Vector2(1000, 1000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0ow4"]
+shading_mode = 0
+albedo_color = Color(0.196078, 0, 0.0666667, 1)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_l3tde"]
 
@@ -15,6 +32,11 @@ background_color = Color(0.273187, 0.607663, 0.703523, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_3vqd2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("PlaneMesh_3nc3y")
+surface_material_override/0 = SubResource("StandardMaterial3D_k0ow4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 

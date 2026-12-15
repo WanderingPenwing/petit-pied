@@ -1,18 +1,18 @@
 [gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://bj4w62t5v0e63"]
 
 [ext_resource type="Resource" uid="uid://bpwdlvm1ta5wc" path="res://inventory/items/trex_egg.tres" id="1_tpkes"]
-[ext_resource type="Resource" uid="uid://dfqytahct51or" path="res://inventory/items/veloci_berries.tres" id="2_wvldb"]
-[ext_resource type="Resource" uid="uid://cq0udoawenwro" path="res://inventory/items/mimic_flour.tres" id="3_xilid"]
+[ext_resource type="Resource" path="res://inventory/items/citrus.tres" id="2_tpkes"]
+[ext_resource type="Resource" path="res://inventory/items/mushroom.tres" id="3_wvldb"]
 [ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="4_rf0id"]
 
 [resource]
 script = ExtResource("4_rf0id")
 ingredient1 = ExtResource("1_tpkes")
 ingredient1_number = 2
-ingredient2 = ExtResource("2_wvldb")
+ingredient2 = ExtResource("2_tpkes")
 ingredient2_number = 1
 chopping_sequence = "| | | ||"
 sizzling_sequence = "<<>>^v"
-result = ExtResource("3_xilid")
+result = ExtResource("3_wvldb")
 result_number = 3
 metadata/_custom_type_script = "uid://bm0w2m4vlwu73"

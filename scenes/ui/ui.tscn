@@ -1,17 +1,22 @@
-[gd_scene load_steps=28 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=36 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
 [ext_resource type="FontFile" uid="uid://d1otpcu3rck40" path="res://assets/fonts/8px-Habbo8.ttf" id="1_u7n8c"]
 [ext_resource type="PackedScene" uid="uid://q86ofee2uhiv" path="res://scenes/ui/button.tscn" id="2_f5cxw"]
+[ext_resource type="Texture2D" uid="uid://c7opw0ayan1x3" path="res://assets/ui/hands/Knife.png" id="3_vnqvi"]
+[ext_resource type="Texture2D" uid="uid://brbvgyj5487gk" path="res://assets/ui/hands/left_thumb.png" id="4_7ygsn"]
 [ext_resource type="Script" uid="uid://dvkyqcf6gtslm" path="res://scenes/ui/log.gd" id="4_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://dtt07aw3vnhj3" path="res://assets/map/editor.png" id="5_pfayw"]
 [ext_resource type="Script" uid="uid://wieqkaydxg1g" path="res://scenes/ui/minimap.gd" id="6_7vp6q"]
+[ext_resource type="Texture2D" uid="uid://cskkl6cfpu3k3" path="res://assets/ui/hands/right_thumb.png" id="6_272wc"]
 [ext_resource type="Texture2D" uid="uid://lfft1kbgepb6" path="res://assets/ui/inventory.png" id="6_y220t"]
 [ext_resource type="Texture2D" uid="uid://kh6mna7t6sp2" path="res://assets/ui/button_outline.png" id="7_4kltc"]
 [ext_resource type="Texture2D" uid="uid://dlvhr6fxihudp" path="res://assets/ui/cook.png" id="7_4w2x3"]
 [ext_resource type="Script" uid="uid://bmfndfgwj3c2" path="res://inventory/inventory_grid.gd" id="7_7vp6q"]
+[ext_resource type="Texture2D" uid="uid://faoxw7br8dfp" path="res://assets/ennemies/t-rex.png" id="7_7ygsn"]
 [ext_resource type="PackedScene" uid="uid://dypq0as3055nc" path="res://inventory/hover.tscn" id="11_4kltc"]
+[ext_resource type="Texture2D" uid="uid://hhuxsdoqpeb7" path="res://assets/ui/kiss.png" id="11_fv78h"]
 [ext_resource type="PackedScene" uid="uid://djcv0uk2pi3wr" path="res://inventory/inventory_slot.tscn" id="12_hl07w"]
 [ext_resource type="Texture2D" uid="uid://dknsexlvfgrps" path="res://assets/ui/recipe.png" id="13_mgwkc"]
 [ext_resource type="Texture2D" uid="uid://c34fpwt6pu42v" path="res://assets/ui/plancha.png" id="14_4w2x3"]
@@ -23,6 +28,9 @@
 [ext_resource type="Script" uid="uid://14blc3t44jt8" path="res://scenes/ui/sizzle.gd" id="20_oopc8"]
 [ext_resource type="Texture2D" uid="uid://n7usour6m1ut" path="res://assets/items/fruit.png" id="21_qmss2"]
 [ext_resource type="Texture2D" uid="uid://cf2fi3323qqb2" path="res://assets/ui/intro.png" id="23_26a3v"]
+[ext_resource type="Texture2D" uid="uid://f4yy0tytthvn" path="res://assets/ui/cadre.png" id="25_o71gb"]
+[ext_resource type="Texture2D" uid="uid://chyvgvitnm1jo" path="res://assets/ui/hands/left.png" id="26_qhbcy"]
+[ext_resource type="Texture2D" uid="uid://ble1pyv0ot0np" path="res://assets/ui/hands/right.png" id="27_khplb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -42,10 +50,99 @@ viewport_path = NodePath("minimap_view")
 _data = [Vector2(0.00280112, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="UI" type="Node2D"]
+[node name="UI" type="Node2D" groups=["ui"]]
 script = ExtResource("1_g5kmx")
 
+[node name="mob_texture" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+offset_left = 2.0
+offset_right = 223.0
+offset_bottom = 161.0
+texture = ExtResource("7_7ygsn")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="particles" type="CPUParticles2D" parent="mob_texture"]
+position = Vector2(109, 80)
+emitting = false
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 20.0
+direction = Vector2(0, -1)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 5.0
+scale_amount_max = 20.0
+color = Color(0.47, 0.170218, 0.0517, 1)
+
+[node name="left_hand" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(112, 87)
+texture = ExtResource("26_qhbcy")
+
+[node name="weapon" type="Sprite2D" parent="left_hand"]
+visible = false
+position = Vector2(2, 0)
+rotation = -3.14159
+scale = Vector2(1, -1)
+texture = ExtResource("3_vnqvi")
+
+[node name="LeftThumb" type="Sprite2D" parent="left_hand"]
+texture = ExtResource("4_7ygsn")
+
+[node name="left_attack_button" parent="." groups=["left_attack"] instance=ExtResource("2_f5cxw")]
+visible = false
+offset_left = 11.0
+offset_top = 124.0
+offset_right = 43.0
+offset_bottom = 140.0
+state_whitelist = Array[int]([4])
+
+[node name="Label" type="Label" parent="left_attack_button"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 31.0
+offset_bottom = 13.0
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 8
+text = "attack"
+
+[node name="right_hand" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(112, 87)
+texture = ExtResource("27_khplb")
+
+[node name="weapon" type="Sprite2D" parent="right_hand"]
+visible = false
+texture = ExtResource("3_vnqvi")
+
+[node name="RightThumb" type="Sprite2D" parent="right_hand"]
+texture = ExtResource("6_272wc")
+
+[node name="right_attack_button" parent="." groups=["right_attack"] instance=ExtResource("2_f5cxw")]
+visible = false
+offset_left = 184.0
+offset_top = 124.0
+offset_right = 216.0
+offset_bottom = 140.0
+state_whitelist = Array[int]([4])
+
+[node name="Label" type="Label" parent="right_attack_button"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 31.0
+offset_bottom = 13.0
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 8
+text = "attack"
+
 [node name="Mock" type="Sprite2D" parent="."]
+texture_filter = 1
 position = Vector2(160, 100)
 texture = ExtResource("1_f5cxw")
 
@@ -92,7 +189,6 @@ transparent_bg = true
 size = Vector2i(42, 42)
 
 [node name="minimap" type="TileMapLayer" parent="minimap_view"]
-modulate = Color(0.4416, 0.64, 0.4416, 1)
 position = Vector2(18, 16)
 tile_set = SubResource("TileSet_uegxj")
 script = ExtResource("6_7vp6q")
@@ -102,7 +198,7 @@ offset_left = 20.0
 offset_top = 18.0
 offset_right = 24.0
 offset_bottom = 22.0
-color = Color(0.49375, 0.1975, 0.79, 1)
+color = Color(0.196078, 0, 0.0666667, 1)
 
 [node name="minimap" type="TextureRect" parent="."]
 offset_left = 251.0
@@ -110,6 +206,11 @@ offset_top = 148.0
 offset_right = 293.0
 offset_bottom = 190.0
 texture = SubResource("ViewportTexture_pfayw")
+
+[node name="Kiss" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(295.5, 19.5)
+texture = ExtResource("11_fv78h")
 
 [node name="inventory" type="ColorRect" parent="."]
 visible = false
@@ -129,17 +230,35 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 20
 
-[node name="inventory_grid" type="GridContainer" parent="inventory/MarginContainer" groups=["inventory"]]
+[node name="inventory_grid" type="GridContainer" parent="inventory/MarginContainer" node_paths=PackedStringArray("slot_left", "slot_right") groups=["inventory"]]
 process_mode = 3
 layout_mode = 2
 theme_override_constants/h_separation = 2
 theme_override_constants/v_separation = 2
 columns = 9
 script = ExtResource("7_7vp6q")
+slot_left = NodePath("../../slot_left")
+slot_right = NodePath("../../slot_right")
+
+[node name="slot_left" parent="inventory" instance=ExtResource("12_hl07w")]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 107.0
+offset_right = 64.0
+offset_bottom = 129.0
+
+[node name="slot_right" parent="inventory" instance=ExtResource("12_hl07w")]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 108.0
+offset_right = 180.0
+offset_bottom = 130.0
 
 [node name="hint" parent="." groups=["hint"] instance=ExtResource("11_4kltc")]
-offset_left = -60.0
-offset_right = 0.0
+offset_left = -135.0
+offset_top = 10.0
+offset_right = -35.0
+offset_bottom = 110.0
 
 [node name="slot" parent="." groups=["mouse_slot"] instance=ExtResource("12_hl07w")]
 offset_left = -35.0
@@ -208,7 +327,6 @@ texture = ExtResource("14_4w2x3")
 script = ExtResource("17_ygedu")
 
 [node name="item" type="TextureRect" parent="chop"]
-z_index = 1
 texture_filter = 1
 layout_mode = 0
 offset_left = 49.0
@@ -219,7 +337,7 @@ texture = ExtResource("21_qmss2")
 
 [node name="Choppa" type="Sprite2D" parent="chop"]
 z_index = 1
-position = Vector2(79, 72)
+position = Vector2(81, 72)
 texture = ExtResource("15_svq4k")
 
 [node name="particles" type="CPUParticles2D" parent="chop/Choppa"]
@@ -238,10 +356,17 @@ scale_amount_min = 4.0
 scale_amount_max = 8.0
 scale_amount_curve = SubResource("Curve_qmss2")
 
+[node name="Cadre" type="Sprite2D" parent="."]
+position = Vector2(295.5, 19.5)
+texture = ExtResource("25_o71gb")
+
 [node name="Intro" type="Sprite2D" parent="." groups=["intro"]]
+visible = false
 position = Vector2(112, 71)
 scale = Vector2(0.619792, 0.619792)
 texture = ExtResource("23_26a3v")
 
+[connection signal="clicked" from="left_attack_button" to="." method="_on_left_attack_clicked"]
+[connection signal="clicked" from="right_attack_button" to="." method="_on_right_attack_clicked"]
 [connection signal="clicked" from="inventory_button" to="." method="_on_inventory_clicked"]
 [connection signal="clicked" from="recipe_button" to="." method="_on_recipe_button_clicked"]

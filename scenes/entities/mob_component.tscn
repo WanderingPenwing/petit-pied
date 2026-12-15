@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://4grn78bc1lk7"]
+
+[ext_resource type="Script" uid="uid://ctvd8hjjvfxae" path="res://scenes/entities/mob_component.gd" id="1_tfuxe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkd1k"]
+
+[node name="mob_component" type="Area3D"]
+script = ExtResource("1_tfuxe")
+
+[node name="detect_box" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_lkd1k")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

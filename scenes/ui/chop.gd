@@ -34,7 +34,7 @@ func end_chop() :
 	self.hide()
 	var score = 0
 	for i in range(min(len(ref_sequence), len(input_sequence))) :
-		score += max(0, 8 - abs(ref_sequence[i] - input_sequence[i]))
+		score += min(8, max(0, 11 - abs(ref_sequence[i] - input_sequence[i])))
 	score =  1.25 * score / (8*len(ref_sequence)) - 0.25
 	finished.emit(score)
 	for bar in get_tree().get_nodes_in_group("chopping_bar") :
