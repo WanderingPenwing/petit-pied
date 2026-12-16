@@ -22,6 +22,5 @@ func _ready() -> void:
 		button.name = recipe.result.name.replace(" ", "_") + "_recipe_button"
 
 func update_recipes() :
-	print("updated recipes")
 	for i in range(len(recipes)) :
 		$margins/scroll/box.get_child(i).get_child(0).update_stock()

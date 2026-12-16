@@ -1,10 +1,11 @@
-[gd_scene load_steps=39 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=40 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
 [ext_resource type="FontFile" uid="uid://d1otpcu3rck40" path="res://assets/fonts/8px-Habbo8.ttf" id="1_u7n8c"]
 [ext_resource type="PackedScene" uid="uid://q86ofee2uhiv" path="res://scenes/ui/button.tscn" id="2_f5cxw"]
 [ext_resource type="Texture2D" uid="uid://c7opw0ayan1x3" path="res://assets/ui/hands/Knife.png" id="3_vnqvi"]
+[ext_resource type="Texture2D" uid="uid://d1j1kne7bjg7w" path="res://assets/items/mushroom.png" id="3_yy7ol"]
 [ext_resource type="Texture2D" uid="uid://brbvgyj5487gk" path="res://assets/ui/hands/left_thumb.png" id="4_7ygsn"]
 [ext_resource type="Script" uid="uid://dvkyqcf6gtslm" path="res://scenes/ui/log.gd" id="4_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://dtt07aw3vnhj3" path="res://assets/map/editor.png" id="5_pfayw"]
@@ -79,6 +80,36 @@ initial_velocity_min = 100.0
 initial_velocity_max = 100.0
 scale_amount_min = 5.0
 scale_amount_max = 20.0
+color = Color(0.47, 0.170218, 0.0517, 1)
+
+[node name="food_texture" type="TextureProgressBar" parent="mob_texture"]
+visible = false
+layout_mode = 0
+offset_left = 84.0
+offset_top = 70.0
+offset_right = 106.0
+offset_bottom = 92.0
+scale = Vector2(2, 2)
+step = 10.0
+value = 100.0
+fill_mode = 3
+texture_progress = ExtResource("3_yy7ol")
+
+[node name="particles" type="CPUParticles2D" parent="mob_texture/food_texture"]
+position = Vector2(12.5, 5)
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 3
+lifetime = 0.2
+one_shot = true
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 20.0
+direction = Vector2(0, -1)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
 color = Color(0.47, 0.170218, 0.0517, 1)
 
 [node name="left_hand" type="Sprite2D" parent="."]
@@ -164,6 +195,7 @@ offset_left = 241.0
 offset_top = 113.0
 offset_right = 264.0
 offset_bottom = 137.0
+state_whitelist = Array[int]([0, 1, 2, 4])
 
 [node name="Inventory" type="Sprite2D" parent="inventory_button"]
 position = Vector2(12, 12)
@@ -174,6 +206,7 @@ offset_left = 241.0
 offset_top = 83.0
 offset_right = 264.0
 offset_bottom = 107.0
+state_whitelist = Array[int]([0, 1, 2])
 
 [node name="recipe" type="Sprite2D" parent="recipe_button"]
 position = Vector2(12, 12)
@@ -219,7 +252,7 @@ texture = ExtResource("11_fv78h")
 visible = false
 offset_right = 223.0
 offset_bottom = 143.0
-color = Color(0, 0, 0, 1)
+color = Color(0.529412, 0.4, 0.447059, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="inventory"]
 layout_mode = 1
@@ -246,16 +279,26 @@ slot_right = NodePath("../../slot_right")
 [node name="slot_left" parent="inventory" instance=ExtResource("12_hl07w")]
 layout_mode = 0
 offset_left = 42.0
-offset_top = 107.0
+offset_top = 104.0
 offset_right = 64.0
-offset_bottom = 129.0
+offset_bottom = 126.0
 
 [node name="slot_right" parent="inventory" instance=ExtResource("12_hl07w")]
 layout_mode = 0
 offset_left = 158.0
-offset_top = 108.0
+offset_top = 105.0
 offset_right = 180.0
-offset_bottom = 130.0
+offset_bottom = 127.0
+
+[node name="hint" type="Label" parent="inventory"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 132.0
+offset_right = 197.0
+offset_bottom = 155.0
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 8
+text = "left click to move, right click to eat"
 
 [node name="hint" parent="." groups=["hint"] instance=ExtResource("11_4kltc")]
 offset_left = -135.0
@@ -270,7 +313,7 @@ offset_right = -13.0
 offset_bottom = 78.0
 texture = null
 
-[node name="recipes" type="TextureRect" parent="."]
+[node name="recipes" type="TextureRect" parent="." groups=["recipe_menu"]]
 visible = false
 offset_right = 40.0
 offset_bottom = 40.0

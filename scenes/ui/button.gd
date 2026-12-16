@@ -10,7 +10,7 @@ var mouse_pos: Vector2 = Vector2(0, 0)
 var hovered = false
 var enabled = true
 
-@export_enum("exploring", "inventory", "recipe_menu", "cooking", "combat") var state_whitelist: Array[int] = [0, 1, 2, 3]
+@export_enum("exploring", "inventory", "recipe_menu", "cooking", "combat") var state_whitelist: Array[int] = [0, 1, 2, 3, 4]
 
 signal clicked
 
