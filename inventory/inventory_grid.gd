@@ -100,3 +100,15 @@ func mouse_moved(pos: Vector2i) :
 	var slot = get_slot(idx)
 	hint.position = slot.position + Vector2(slot.size.x, 0)
 	hint.get_child(0).get_child(0).text = items[idx].name + "\n\n" + items[idx].description
+
+func has(item: InvItem, quantity: int) -> bool :
+	for i in range(len(items)) :
+		if items[i] != item : continue
+		return item_quantities[i] >= quantity
+	return false
+
+func drop(item: InvItem, quantity:int) :
+	for i in range(len(items)) :
+		if items[i] != item : continue
+		item_quantities[i] = max(0, item_quantities[i] - quantity)
+		break

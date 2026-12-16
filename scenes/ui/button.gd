@@ -28,7 +28,11 @@ func _process(delta: float) -> void:
 		tween.tween_callback(update_color)
 
 func mouse_moved(pos: Vector2i) :
-	if not State.current in state_whitelist : return
+	if not State.current in state_whitelist : 
+		if hovered :
+			hovered = false
+			update_color()
+		return
 	var new_hovered = not (pos.x < self.global_position.x or pos.x > self.global_position.x + self.size.x or pos.y < self.global_position.y or pos.y > self.global_position.y + self.size.y)
 	if new_hovered != hovered :
 		hovered = new_hovered

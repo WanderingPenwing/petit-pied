@@ -27,6 +27,7 @@ func _on_recipe_button_clicked() -> void:
 	if $recipes.visible :
 		$inventory.hide()
 		State.current = State.RECIPE_MENU
+		$recipes.update_recipes()
 	else :
 		State.current = State.EXPLORING
 
@@ -38,7 +39,7 @@ func player_moved(_dir) :
 	tween.parallel().tween_property($right_hand, "position:y", 87, player.anim_time/2)
 
 func start_combat_anim(mob: Texture) :
-	State.current = State.COMBAT
+	State.current = State.COMBAT_PLAYER_TURN
 	$mob_texture.texture = mob
 	$mob_texture.show()
 	$mob_texture.position = Vector2(2, 0)
@@ -84,6 +85,18 @@ func end_combat_anim() :
 
 func end_combat_state() :
 	State.current = State.EXPLORING
+
+func mob_attack(base_texture: Texture, attack_texture: Texture) :
+	var tween = get_tree().create_tween()
+	tween.tween_interval(0.8)
+	tween.tween_property($mob_texture, "position:y", -15, 0.3)
+	tween.tween_property($mob_texture, "position:y", 0, 0.1)
+	tween.tween_callback(change_mob_texture.bind(attack_texture))
+	tween.tween_interval(0.2)
+	tween.tween_callback(change_mob_texture.bind(base_texture))
+
+func change_mob_texture(img: Texture) :
+	$mob_texture.texture = img
 
 func _on_left_attack_clicked() -> void:
 	var tween = get_tree().create_tween()

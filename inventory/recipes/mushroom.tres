@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://bj4w62t5v0e63"]
 
 [ext_resource type="Resource" uid="uid://bpwdlvm1ta5wc" path="res://inventory/items/trex_egg.tres" id="1_tpkes"]
-[ext_resource type="Resource" path="res://inventory/items/citrus.tres" id="2_tpkes"]
+[ext_resource type="Resource" path="res://inventory/items/fruit.tres" id="2_tpkes"]
 [ext_resource type="Resource" path="res://inventory/items/mushroom.tres" id="3_wvldb"]
 [ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="4_rf0id"]
 

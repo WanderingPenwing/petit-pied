@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=4 format=3 uid="uid://t60ut4vwk02h"]
+
+[ext_resource type="Resource" uid="uid://de0l0ms8ibhth" path="res://inventory/items/fruit.tres" id="1_g7tqc"]
+[ext_resource type="Resource" uid="uid://srul56buxx0x" path="res://inventory/items/citrus.tres" id="2_xagym"]
+[ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="3_bbxdm"]
+
+[resource]
+script = ExtResource("3_bbxdm")
+ingredient1 = ExtResource("1_g7tqc")
+ingredient1_number = 1
+ingredient2 = ExtResource("1_g7tqc")
+ingredient2_number = 1
+chopping_sequence = ""
+sizzling_sequence = "<><><>v^"
+result = ExtResource("2_xagym")
+result_number = 2
+metadata/_custom_type_script = "uid://bm0w2m4vlwu73"

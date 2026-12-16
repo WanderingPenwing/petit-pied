@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" load_steps=0 format=3 uid="uid://dku0g04m8lndq"]
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://de0l0ms8ibhth"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_e1qdm"]
 [ext_resource type="Texture2D" uid="uid://n7usour6m1ut" path="res://assets/items/fruit.png" id="2_xp51c"]
@@ -8,4 +8,6 @@ script = ExtResource("1_e1qdm")
 name = "Fruit"
 texture = ExtResource("2_xp51c")
 description = "Pear"
+weapon = false
+consumed_effect = 1
 metadata/_custom_type_script = "uid://besj778lacvif"

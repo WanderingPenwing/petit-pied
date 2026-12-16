@@ -4,7 +4,8 @@ const BUTTON: Resource = preload("res://scenes/ui/button.tscn")
 const RECIPE_DISPLAY: Resource = preload("res://inventory/recipe_display.tscn")
 
 var recipes: Array[Recipe] = [
-	preload("res://inventory/recipes/mimic_flour.tres")
+	preload("res://inventory/recipes/mushroom.tres"),
+	preload("res://inventory/recipes/citrus.tres")
 ]
 
 func _ready() -> void:
@@ -19,3 +20,8 @@ func _ready() -> void:
 		var whitelist : Array[int] = [State.RECIPE_MENU]
 		button.state_whitelist = whitelist
 		button.name = recipe.result.name.replace(" ", "_") + "_recipe_button"
+
+func update_recipes() :
+	print("updated recipes")
+	for i in range(len(recipes)) :
+		$margins/scroll/box.get_child(i).get_child(0).update_stock()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=39 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -31,6 +31,9 @@
 [ext_resource type="Texture2D" uid="uid://f4yy0tytthvn" path="res://assets/ui/cadre.png" id="25_o71gb"]
 [ext_resource type="Texture2D" uid="uid://chyvgvitnm1jo" path="res://assets/ui/hands/left.png" id="26_qhbcy"]
 [ext_resource type="Texture2D" uid="uid://ble1pyv0ot0np" path="res://assets/ui/hands/right.png" id="27_khplb"]
+[ext_resource type="Texture2D" uid="uid://bohni0bfp45h5" path="res://assets/ui/health_bar/empty.png" id="32_knhlc"]
+[ext_resource type="Texture2D" uid="uid://dqtotvcg4gia" path="res://assets/ui/health_bar/full.png" id="33_o2sfg"]
+[ext_resource type="Texture2D" uid="uid://s8em55lykyvm" path="res://assets/ui/health_bar/full_food.png" id="34_o2sfg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -365,6 +368,26 @@ visible = false
 position = Vector2(112, 71)
 scale = Vector2(0.619792, 0.619792)
 texture = ExtResource("23_26a3v")
+
+[node name="health_bar" type="TextureProgressBar" parent="." groups=["health_bar"]]
+offset_left = 236.0
+offset_top = 4.0
+offset_right = 276.0
+offset_bottom = 44.0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("32_knhlc")
+texture_progress = ExtResource("33_o2sfg")
+
+[node name="food_bar" type="TextureProgressBar" parent="." groups=["food_bar"]]
+offset_left = 249.0
+offset_top = 4.0
+offset_right = 289.0
+offset_bottom = 44.0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("32_knhlc")
+texture_progress = ExtResource("34_o2sfg")
 
 [connection signal="clicked" from="left_attack_button" to="." method="_on_left_attack_clicked"]
 [connection signal="clicked" from="right_attack_button" to="." method="_on_right_attack_clicked"]

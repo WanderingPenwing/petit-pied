@@ -1,22 +1,39 @@
 extends MarginContainer
 
+const LACKS_ITEM_COLOR = Color("c66f5e")
+
 @onready var chopping = get_tree().get_first_node_in_group("chopping")
 @onready var sizzling = get_tree().get_first_node_in_group("sizzling")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
 @onready var log = get_tree().get_first_node_in_group("log")
 
 var recipe: Recipe
+var possible = false
 
 func set_recipe(r:Recipe) :
 	recipe = r
 	$box/label1.text = str(r.ingredient1_number)
 	$box/ing1.texture = r.ingredient1.texture
-	$box/label2.text = " + " + str(r.ingredient2_number)
+	$box/label3.text = str(r.ingredient2_number)
 	$box/ing2.texture = r.ingredient2.texture
-	$box/label3.text = " = " + str(r.result_number)
+	$box/label4.text = " = " + str(r.result_number)
 	$box/result.texture = r.result.texture
 
+func update_stock() :
+	possible = true
+	$box/label1.set("theme_override_colors/font_color", Color.WHITE)
+	$box/label3.set("theme_override_colors/font_color", Color.WHITE)
+	if not inventory.has(recipe.ingredient1, recipe.ingredient1_number) :
+		$box/label1.set("theme_override_colors/font_color", LACKS_ITEM_COLOR)
+		possible = false
+	if not inventory.has(recipe.ingredient2, recipe.ingredient2_number) :
+		$box/label3.set("theme_override_colors/font_color", LACKS_ITEM_COLOR)
+		possible = false
+
 func cook() :
+	if not possible: return
+	inventory.drop(recipe.ingredient1, recipe.ingredient1_number)
+	inventory.drop(recipe.ingredient2, recipe.ingredient2_number)
 	State.current = State.COOKING
 	if len(recipe.chopping_sequence) > 0 :
 		chopping.set_sequence(recipe.chopping_sequence, recipe.ingredient1.texture)
