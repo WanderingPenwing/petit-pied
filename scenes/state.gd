@@ -1,5 +1,7 @@
 extends Node
 
+## GERE L'ETAT GLOBAL DU JEU
+
 const INTRO = -1
 const EXPLORING = 0
 const INVENTORY = 1
@@ -10,38 +12,55 @@ const COMBAT_MOB_TURN = 5
 const COMBAT_INVENTORY = 6
 const DEAD = 100
 
-var current = INTRO
+var current = INTRO # on demarre a l'intro lol
+# on peut demander l'etat en faisant State.current == State.INTRO n'importe ou
 
 var health: float = 100
 var food: float = 100
-var log_name = "Player"
+var log_name = "Player" # pour gerer les effets, voir res://scenes/entities/effect_component.gd
+
 
 func _input(event: InputEvent) -> void:
+	# c'est juste pour cacher le tuto d'intro des qu'on fait un truc
 	if current != INTRO : return
 	if event is InputEventKey or event is InputEventMouseButton :
 		get_tree().get_first_node_in_group("intro").hide()
 		current = EXPLORING
 
+
 func hurt(damage: float) :
+	# applique de degats au joueur, utilise par les mobs (res://scenes/entities/mob_component.gd)
+	# et par les effets res://scenes/entities/effect_component.gd
 	health -= damage
-	if health <= 0 :
+	if health <= 0 : # FIIIIIIINNNNN
 		get_tree().get_first_node_in_group("log").add("You died ! Game Over...")
 		health = 0
 		current = DEAD
+		# j'ai pas gere plus que ca, le state DEAD, met en pause tout
+	
+	# mets a jour la barre de vie
 	get_tree().get_first_node_in_group("health_bar").value = health
 
 func tire(amount: float) :
+	# fait diminuer la barre de nourriture du joueur (utilise quand on bouge par res://scenes/entities/player.gd)
 	food -= amount
-	if food <= 0 :
+	if food <= 0 : # FIIIIINNNN
 		get_tree().get_first_node_in_group("log").add("You are exhausted ! Game Over...")
 		food = 0
 		current = DEAD
+		# cf mort dans hurt()
+	
+	# mets a jour la barre de bouffe
 	get_tree().get_first_node_in_group("food_bar").value = food
 
+
 func heal(amount: float) :
+	# regenere le joueur (gestion des effets de bouffe)
 	health = min(100, health + amount)
 	get_tree().get_first_node_in_group("health_bar").value = health
 
+
 func feed(amount: float) :
+	# nourris le joueur (gestion des effets de bouffe)
 	food = min(100, food + amount)
 	get_tree().get_first_node_in_group("food_bar").value = food

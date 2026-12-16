@@ -1,5 +1,7 @@
 extends Node2D
 
+## GERES LES ANIMATIONS DE L'INTERFACE
+
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
 @onready var hint = get_tree().get_first_node_in_group("hint")
@@ -8,81 +10,116 @@ const KNIFE_TEXTURE = preload("res://assets/ui/hands/Knife.png")
 const FORK_TEXTURE = preload("res://assets/ui/hands/Fork.png")
 const MALLET_TEXTURE = preload("res://assets/ui/hands/Mallet.png")
 
+const WEAPON_TEXTURE = {"Knife": KNIFE_TEXTURE, "Fork": FORK_TEXTURE, "Mallet": MALLET_TEXTURE}
+
+# pour communiquer les attaques aux mobs pendant le combat
 signal left_attack
 signal right_attack
 
 func _ready() -> void:
-	player.moved.connect(player_moved)
-	$Intro.show()
+	player.moved.connect(player_moved) # pour le bobbing
+	$Intro.show() # pour etre sur de l'afficher au debut
+
 
 func _on_inventory_clicked() -> void:
+	# ouvre/ferme l'inventaire
 	$inventory.visible = not $inventory.visible
+	
 	if $inventory.visible :
+		# et ferme le menu des recettes si on ouvre l'inventaire
 		$recipes.hide()
+		
+		# si on est en combat on ouvre un inventaire de COMBAT x)  voir res://scenes/state.gd pour la gestion de l'etat du jeu
 		if State.current != State.COMBAT_PLAYER_TURN :
 			State.current = State.INVENTORY
 		else :
 			State.current = State.COMBAT_INVENTORY
 	else :
+		# si on ferme l'inventaire, on reset le menu hover
 		hint.position = Vector2(-200, 0)
+		
+		# si on est en inventaire de COMBAT on revient au combat, voir res://scenes/state.gd pour la gestion de l'etat du jeu
 		if State.current == State.INVENTORY :
 			State.current = State.EXPLORING
 		else :
 			State.current = State.COMBAT_PLAYER_TURN
 
+
 func _on_recipe_button_clicked() -> void:
+	#on ouvre/ferme le menu des recettes
 	$recipes.visible = not $recipes.visible
+	
 	if $recipes.visible :
+		#si on ouvre le menu des recettes on cache l'inventaire
 		$inventory.hide()
-		State.current = State.RECIPE_MENU
-		$recipes.update_recipes()
-		hint.position = Vector2(-200, 0)
+		
+		State.current = State.RECIPE_MENU	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
+		
+		$recipes.update_recipes() # mise a jour des recettes (au cas ou)
 	else :
-		State.current = State.EXPLORING
+		State.current = State.EXPLORING # si on ferme le menu on passe en exploration
+
 
 func player_moved(_dir) :
+	# animation de bobbing
 	var tween = get_tree().create_tween()
+	# monte
 	tween.tween_property($left_hand, "position:y", 72, player.anim_time/2)
 	tween.parallel().tween_property($right_hand, "position:y", 72, player.anim_time/2)
+	# descend
 	tween.tween_property($left_hand, "position:y", 87, player.anim_time/2)
 	tween.parallel().tween_property($right_hand, "position:y", 87, player.anim_time/2)
 
+
 func start_combat_anim(mob: Texture) :
-	State.current = State.COMBAT_PLAYER_TURN
+	# animation de debut de combat
+
+	# on passe en combat
+	State.current = State.COMBAT_PLAYER_TURN # voir res://scenes/state.gd pour la gestion de l'etat du jeu
+	
+	# on setup le sprite du mob
 	$mob_texture.texture = mob
 	$mob_texture.show()
 	$mob_texture.position = Vector2(2, 0)
 	$mob_texture.rotation = 0
-	if inventory.items[0].name == "Knife" :
-		$left_hand/weapon.texture = KNIFE_TEXTURE
-	if inventory.items[0].name == "Mallet" :
-		$left_hand/weapon.texture = MALLET_TEXTURE
-	if inventory.items[0].name == "Fork" :
-		$left_hand/weapon.texture = FORK_TEXTURE
-	if inventory.items[1].name == "Knife" :
-		$right_hand/weapon.texture = KNIFE_TEXTURE
-	if inventory.items[1].name == "Mallet" :
-		$right_hand/weapon.texture = MALLET_TEXTURE
-	if inventory.items[1].name == "Fork" :
-		$right_hand/weapon.texture = FORK_TEXTURE
+	
+	# 0 c'est le slot arme gauche, 1 c'est le slot arme droite
+	var hands = [$left_hand/weapon, $right_hand/weapon]
+	for i in range(len(hands)) :
+		hands[i].texture = WEAPON_TEXTURE[inventory.items[i].name]
+	
+	# disparition des mains
 	var tween = get_tree().create_tween()
 	tween.tween_property($left_hand, "position:y", 240, 0.8)
 	tween.parallel().tween_property($right_hand, "position:y", 240, 0.8)
+	
+	# si des armes dans les slots on les affiches
 	if inventory.items[0].name != "" :
 		tween.tween_callback($left_hand/weapon.show)
 	if inventory.items[1].name != "" :
 		tween.tween_callback($right_hand/weapon.show)
+	
+	# apparition bieeen lente des mains
 	tween.tween_property($left_hand, "position:y", 72, 0.8)
 	tween.parallel().tween_property($right_hand, "position:y", 72, 0.8)
+	# on affiche les boutons
 	tween.tween_callback($left_attack_button.show)
 	tween.tween_callback($right_attack_button.show)
 
+
 func end_combat_anim() :
+	# animation de fin de combat
+	
+	#on cache les boutons
 	$left_attack_button.hide()
 	$right_attack_button.hide()
+	
 	var tween = get_tree().create_tween()
+	# animation de la mort du mob
 	tween.tween_property($mob_texture, "position", Vector2(20, 100), 0.8)
 	tween.parallel().tween_property($mob_texture, "rotation", PI/4, 0.8)
+	
+	# animation des mains qui range les armes
 	tween.tween_property($right_hand, "position:y", 240, 0.8)
 	tween.parallel().tween_property($left_hand, "position:y", 240, 0.8)
 	tween.tween_callback($left_hand/weapon.hide)
@@ -93,9 +130,13 @@ func end_combat_anim() :
 	tween.tween_callback(end_combat_state)
 
 func end_combat_state() :
-	State.current = State.EXPLORING
+	# on repasse en exploration
+	State.current = State.EXPLORING # voir res://scenes/state.gd pour la gestion de l'etat du jeu
+
 
 func mob_attack(base_texture: Texture, attack_texture: Texture) :
+	# ! attention animation synchronisee avec mob_attack() de res://scenes/entities/mob_component.gd
+	# animation de l'attaque d'un mob sur le joueur
 	var tween = get_tree().create_tween()
 	tween.tween_interval(0.8)
 	tween.tween_property($mob_texture, "position:y", -15, 0.3)
@@ -105,29 +146,38 @@ func mob_attack(base_texture: Texture, attack_texture: Texture) :
 	tween.tween_callback(change_mob_texture.bind(base_texture))
 
 func mob_eat(food_texture: Texture) :
+	# ! attention animation synchronisee avec mob_attack() de res://scenes/entities/mob_component.gd
+	
+	# animation du mob qui mange son giga burger
 	$mob_texture/food_texture.texture_progress = food_texture
 	$mob_texture/food_texture.value = 100
+	
 	var tween = get_tree().create_tween()
 	tween.tween_interval(0.4)
 	tween.tween_callback($mob_texture/food_texture.show)
 	tween.tween_interval(0.2)
+	
+	# pour faire 4 etapes de grignotage
 	for i in range(4) :
 		tween.tween_callback($mob_texture/food_texture/particles.restart)
 		tween.tween_property($mob_texture/food_texture, "value", 75 - i*25, 0.3)
+	
 	tween.tween_interval(0.2)
 	tween.tween_callback($mob_texture/food_texture.hide)
 
 func change_mob_texture(img: Texture) :
+	# pour marcher avec les tween
 	$mob_texture.texture = img
 
 func _on_left_attack_clicked() -> void:
+	# animation de l'attaque de la main gauche
 	var tween = get_tree().create_tween()
 	$left_attack_button.enabled = false
 	tween.tween_property($left_hand, "position:x", 80, 0.4)
 	tween.parallel().tween_property($left_hand, "rotation", -PI/6, 0.4)
 	tween.tween_property($left_hand, "position", Vector2(112, 107), 0.1)
 	tween.parallel().tween_property($left_hand, "rotation", PI/6, 0.1)
-	tween.tween_callback(left_attack.emit)
+	tween.tween_callback(left_attack.emit) # evennt de l'attaque
 	tween.tween_callback($mob_texture/particles.restart)
 	tween.tween_property($left_hand, "rotation", 0, 0.2)
 	tween.parallel().tween_property($left_hand, "position", Vector2(112, 87), 0.2)
@@ -135,13 +185,14 @@ func _on_left_attack_clicked() -> void:
 
 
 func _on_right_attack_clicked() -> void:
+	# animation de l'attaque de la main droite
 	var tween = get_tree().create_tween()
 	$right_attack_button.enabled = false
 	tween.tween_property($right_hand, "position:x", 144, 0.4)
 	tween.parallel().tween_property($right_hand, "rotation", PI/6, 0.4)
 	tween.tween_property($right_hand, "position", Vector2(112, 107), 0.1)
 	tween.parallel().tween_property($right_hand, "rotation", -PI/6, 0.1)
-	tween.tween_callback(right_attack.emit)
+	tween.tween_callback(right_attack.emit) # evennt de l'attaque
 	tween.tween_callback($mob_texture/particles.restart)
 	tween.tween_property($right_hand, "rotation", 0, 0.2)
 	tween.parallel().tween_property($right_hand, "position", Vector2(112, 87), 0.2)

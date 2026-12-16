@@ -17,6 +17,7 @@ var prev_score: float = 0
 signal finished(float)
 
 func set_sequence(sequence: String, item: Texture, chop_score:float) :
+	# appel par res://inventory/recipe_display.gd
 	prev_score = chop_score
 	len_sequence = len(sequence)
 	timer = 0
@@ -42,6 +43,7 @@ func set_sequence(sequence: String, item: Texture, chop_score:float) :
 			ref_sequence.append("ui_right")
 
 func _process(delta: float) -> void:
+	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	if State.current != State.COOKING or not visible :
 		return
 	timer += delta

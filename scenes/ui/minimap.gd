@@ -1,6 +1,9 @@
 extends TileMapLayer
 
+## GERES LA MINIMAP SUR L'UI
+
 func _ready() -> void:
+	# au demarrage, copie le layout dans sa tilemap
 	var layout = get_tree().get_first_node_in_group("map_layout")
 	var limits: Rect2i = layout.get_used_rect()
 	
@@ -10,8 +13,10 @@ func _ready() -> void:
 			if layout.get_cell_atlas_coords(pos) != Vector2i(-1, -1) :
 				self.set_cell(pos, 0, Vector2i(0, 0))
 	
+	# lie l'event d'un mouvement de joueur a sa fonction player_moved
 	get_tree().get_first_node_in_group("player").moved.connect(player_moved)
 
 
 func player_moved(move: Vector2i) :
+	# bouge la map dans l'affichage
 	self.position -= Vector2(move.x*8, move.y*8)

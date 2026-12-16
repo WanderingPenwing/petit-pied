@@ -1,5 +1,7 @@
 extends Resource
 
+## ENUMERE LES STATS D'un MOB
+
 class_name MobStats
 
 @export var name: String

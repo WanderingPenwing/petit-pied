@@ -78,6 +78,7 @@ point_count = 2
 script = ExtResource("1_g5kmx")
 
 [node name="mob_texture" type="TextureRect" parent="." groups=["mob_combat_texture"]]
+visible = false
 texture_filter = 1
 offset_left = 2.0
 offset_right = 223.0

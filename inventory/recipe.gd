@@ -1,5 +1,7 @@
 extends Resource
 
+## DEFINIS LES PARAMETRES D'UNE RECETTE
+
 class_name Recipe
 
 @export var ingredient1: InvItem

@@ -1,6 +1,9 @@
 extends Area3D
 
-@export var stats: MobStats
+## GERE LE COMBAT AVEC UN MOB
+# (detection du joueur puis combat), script d'un noeud a mettre dans les mobs
+
+@export var stats: MobStats # stats de nous
 @onready var log = get_tree().get_first_node_in_group("log")
 @onready var ui = get_tree().get_first_node_in_group("ui")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
@@ -13,20 +16,28 @@ var attack_number: int = 0
 var log_name: String = ""
 
 func _ready() :
+	# on connecte les boutons d'attaque
 	ui.left_attack.connect(left_attack)
 	ui.right_attack.connect(right_attack)
-	health = float(stats.health)
-	log_name = stats.name
+	
+	health = float(stats.health) # on initialise la vie du mob
+	log_name = stats.name # on definit son log_name pour gerer les effets apres (voir res://scenes/entities/effect_component.gd)
+
 
 func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group("player") :
-		log.add("It's dinner time !")
-		in_combat = true
-		attack_number = 0
+	# quand on detecte un truc
+	if body.is_in_group("player") : # si c'est le joueur alors on demarre un combat
+		log.add("It's dinner time !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+		in_combat = true # pour savoir si c'est nous qui somme en combat (touts es mobs recoivent les events)
+		attack_number = 0 # pour compter les attaques avant un un effet de bouffe
+		
+		# lance l'animation de demarrage de combat (voir res://scenes/ui/ui.gd)
 		ui.start_combat_anim(stats.base_texture)
-		get_parent().hide()
+		get_parent().hide() # on cache le mob 3d
 
-func compute_resistance(item:InvItem) :
+
+func compute_resistance(item: InvItem) :
+	# selon l'arme utilise on renvoit la bonne stat (0 = resistant, 1 = neutre , 2 = faible)
 	if item.name == "Knife" :
 		return stats.cutting
 	elif item.name == "Mallet" :
@@ -35,22 +46,23 @@ func compute_resistance(item:InvItem) :
 		return stats.piercing
 
 func left_attack() :
-	if not in_combat : return
-	var resistance = compute_resistance(inventory.items[0])
-	log.add(inventory.items[0].name + " attack" + ATTACK_HINTS[resistance])
-	hurt(2**(resistance -1))
+	if not in_combat : return # c'est pas pour nous l'event
+	var resistance = compute_resistance(inventory.items[0]) #index 0 c'est le slot arme gauche, voir res://inventory/inventory_grid.gd
+	log.add(inventory.items[0].name + " attack" + ATTACK_HINTS[resistance]) # voir res://scenes/ui/log.gd pour l'implementation du log texte
+	hurt(2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
 	if health > 0 :
-		mob_attack()
+		mob_attack() # si on est encore en vie on replique
 
 func right_attack() :
-	if not in_combat : return
-	var resistance = compute_resistance(inventory.items[1])
-	log.add(inventory.items[1].name + " attack" + ATTACK_HINTS[resistance])
-	hurt(2**(resistance -1))
+	if not in_combat : return # c'est pas pour nous l'event
+	var resistance = compute_resistance(inventory.items[1]) # index 1 c'est le slot arme droite, voir res://inventory/inventory_grid.gd
+	log.add(inventory.items[1].name + " attack" + ATTACK_HINTS[resistance]) # voir res://scenes/ui/log.gd pour l'implementation du log texte
+	hurt(2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
 	if health > 0 :
-		mob_attack()
+		mob_attack() # si on est encore en vie on replique
 
 func mob_attack() :
+	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	State.current = State.COMBAT_MOB_TURN
 	$effect_component.start_turn_effect()
 	if health <= 0 : return
@@ -58,28 +70,30 @@ func mob_attack() :
 	tween.tween_interval(1.2)
 	if stats.attacks_before_item >= 0 and attack_number % (stats.attacks_before_item + 1) == stats.attacks_before_item :
 		tween.tween_interval(0.6)
-		ui.mob_eat(stats.attack_item.texture)
+		ui.mob_eat(stats.attack_item.texture) # voir res://scenes/ui/ui.gd
 		tween.tween_callback(stats.attack_item.use.bind($effect_component, player_effect_component))
-		tween.tween_callback(log.add.bind(stats.name + " ate " + stats.attack_item.name))
+		tween.tween_callback(log.add.bind(stats.name + " ate " + stats.attack_item.name)) # voir res://scenes/ui/log.gd pour l'implementation du log texte
 	else :
-		ui.mob_attack(stats.base_texture, stats.attack_texture)
+		ui.mob_attack(stats.base_texture, stats.attack_texture)  # voir res://scenes/ui/ui.gd
 		tween.tween_callback(damage_player)
 	tween.tween_interval(0.3)
 	tween.tween_callback(end_attack)
 	attack_number += 1
 
 func damage_player() :
-	log.add(stats.name + " dealt " + str(stats.attack_damage) + " points of damage")
-	State.hurt(stats.attack_damage)
+	log.add(stats.name + " dealt " + str(stats.attack_damage) + " points of damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+	State.hurt(stats.attack_damage) # voir res://scenes/state.gd pour la gestion de l'etat du jeu
+	
 
 func end_attack() :
+	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	if State.current == State.DEAD : return
 	State.current = State.COMBAT_PLAYER_TURN
 
 func hurt(amount:int) :
 	health -= amount
 	if health <= 0 :
-		log.add(stats.name + " defeated !")
+		log.add(stats.name + " defeated !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(stats.dropped_item, stats.dropped_quantity)
 		self.queue_free()
 		ui.end_combat_anim()

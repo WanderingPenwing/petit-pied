@@ -1,43 +1,52 @@
 extends CharacterBody3D
 
+## GERE LE MOUVEMENT 3D DU JOUEUR
+
 const SPEED = 3.0
 
 var anim_time: float = 0.2
 var anim_cooldown: float = 0
-var input_buffer: String = ""
+var input_buffer: String = "" # input buffering
 
 signal moved(Vector2i)
 
 func _physics_process(delta: float) -> void:
-	if State.current != State.EXPLORING : return
+	# si on pas est en exploration, on s'interrompt
+	if State.current != State.EXPLORING : return # voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	
+	# on gere le fais qu'un joueur puisse appuyer sur plein de touches
 	var inputs: Array[String] = []
-	for name in ["ui_up", "ui_down", "ui_left", "ui_right", "side_left", "side_right"] :
+	for name in ["ui_up", "ui_down", "ui_left", "ui_right", "side_left", "side_right"] : 
 		if Input.is_action_just_pressed(name) :
 			inputs.append(name)
-	if anim_cooldown > 0 :
+	
+	if anim_cooldown > 0 : # on est entre 2 mouvements
 		anim_cooldown -= delta
-		if len(inputs) > 0 :
+		if len(inputs) > 0 : # si on a un input on met a jour le buffer
 			input_buffer = inputs[0]
 		return
+	
+	# a partir d'ici on a finit le mouvement
 	var move = ""
-	if len(inputs) > 0 :
+	if len(inputs) > 0 : # si on a un input on le gere
 		move = inputs[0]
 	else :
-		move = input_buffer
+		move = input_buffer # sinon on vide le buffer
 		input_buffer = ""
 	
 	if move == "" :
 		return
-	anim_cooldown = anim_time*1.1
 	
-	if move in ["ui_left", "ui_right"] :
+	anim_cooldown = anim_time*1.1 # un peu de marge
+	
+	if move in ["ui_left", "ui_right"] : # on tourne
 		var tween = get_tree().create_tween()
 		if move == "ui_left" :
 			tween.tween_property(self, "rotation", rotation + Vector3(0, PI/2, 0), anim_time)
 		else :
 			tween.tween_property(self, "rotation", rotation + Vector3(0, -PI/2, 0), anim_time)
-	if move in ["ui_up", "ui_down", "side_left", "side_right"] :
+	
+	if move in ["ui_up", "ui_down", "side_left", "side_right"] : # on translate
 		var step = Vector3i(0, 0, 0)
 		if move == "ui_up" :
 			step = Vector3(0, 0, -1)
@@ -49,16 +58,19 @@ func _physics_process(delta: float) -> void:
 			step = Vector3(1, 0, 0)
 		
 		var new_pos = position + transform.basis * step
-		if valid_pos(new_pos) :
+		if valid_pos(new_pos) : # si on peut bouger sur la position potentielle
+			# on anime le mouvement 
 			var tween = get_tree().create_tween()
 			tween.tween_property(self, "position", new_pos, anim_time)
-			update_2d_pos(new_pos - position)
-			State.tire(1)
+			
+			update_2d_pos(new_pos - position) # met a jour la minimap (res://scenes/ui/minimap.gd)
+			State.tire(1) # on epuise le joueur (descent la barre de bouffe), voir res://scenes/state.gd
 
 
 func valid_pos(pos_3d: Vector3) -> bool :
+	# renvoie "est ce que la case sous cette position 3d potentielle est une tuile qui n'est pas vide"
 	return get_tree().get_first_node_in_group("map_layout").get_cell_atlas_coords(Vector2i(round(pos_3d.x), round(pos_3d.z))) != Vector2i(-1, -1)
 
 func update_2d_pos(move: Vector3) :
+	# on indique a tout le monde qu'on a bouge (sert pour al minmap : res://scenes/ui/minimap.gd)
 	moved.emit(Vector2i(round(move.x), round(move.z)))
-	#get_tree().get_first_node_in_group("2d_player").position += Vector2(move.x, move.z) * 16
