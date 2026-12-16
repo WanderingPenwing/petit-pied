@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://damd2i8ryq06g"]
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://damd2i8ryq06g"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_0n47f"]
 [ext_resource type="Texture2D" uid="uid://ca7pk0dtj7rxg" path="res://assets/items/carrotcake.png" id="2_pjrxj"]
@@ -8,5 +8,8 @@ script = ExtResource("1_0n47f")
 name = "Carrot Cake"
 texture = ExtResource("2_pjrxj")
 description = "A fluffy carrot cake, its flavor is incredible !"
+weapon = false
 consumed_effect = 5
+strength = 0.0
+duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

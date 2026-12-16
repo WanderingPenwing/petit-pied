@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://ce0bfym7dp1ws"]
+[gd_resource type="Resource" script_class="Recipe" load_steps=4 format=3 uid="uid://ce0bfym7dp1ws"]
 
 [ext_resource type="Resource" uid="uid://dl642mcwuyyse" path="res://inventory/items/mushroom.tres" id="1_vq1rs"]
 [ext_resource type="Resource" uid="uid://bcuf3teqlxamj" path="res://inventory/items/pie.tres" id="2_f8jp3"]

@@ -86,11 +86,12 @@ func update_display() :
 	
 
 func mouse_moved(pos: Vector2i) :
-	hint.position = Vector2(-200, 0)
 	hovering = -1
 	if State.current != State.INVENTORY : return
+	hint.position = Vector2(-200, 0)
 	if pos.x > 220 or pos.y > 200 :
 		return
+		
 	var idx = round(pos.x*9/220) + round(pos.y/24)*9
 	if idx > N_SLOTS :
 		if pos.x > slot_left.global_position.x and pos.x < slot_left.global_position.x + slot_left.size.x and pos.y > slot_left.global_position.y and pos.y < slot_left.global_position.y + slot_left.size.y :
@@ -105,7 +106,7 @@ func mouse_moved(pos: Vector2i) :
 	if hovering == holding : return
 	var slot = get_slot(idx)
 	hint.position = slot.position + Vector2(slot.size.x + 2, 2)
-	hint.get_child(0).get_child(0).text = items[idx].name + "\n\n" + items[idx].get_description()
+	hint.display(items[idx])
 
 func has(item: InvItem, quantity: int) -> bool :
 	for i in range(len(items)) :

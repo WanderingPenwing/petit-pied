@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://xlap2av6v0y3"]
+[gd_resource type="Resource" script_class="Recipe" load_steps=4 format=3 uid="uid://xlap2av6v0y3"]
 
 [ext_resource type="Resource" uid="uid://de0l0ms8ibhth" path="res://inventory/items/fruit.tres" id="1_8aewl"]
 [ext_resource type="Resource" uid="uid://cco86jkt0fupt" path="res://inventory/items/fruitsalad.tres" id="2_jb6mi"]

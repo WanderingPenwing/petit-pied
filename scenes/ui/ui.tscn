@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=45 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -49,6 +49,26 @@ sources/0 = SubResource("TileSetAtlasSource_jcn1r")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_pfayw"]
 viewport_path = NodePath("minimap_view")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yy7ol"]
+bg_color = Color(0.529412, 0.4, 0.447059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydrdt"]
+bg_color = Color(0.92549, 0.909804, 0.760784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lkvmi"]
+bg_color = Color(0.92549, 0.909804, 0.760784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67jad"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.196078, 0, 0.0666667, 1)
+
+[sub_resource type="Theme" id="Theme_0xdx3"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_yy7ol")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_ydrdt")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_lkvmi")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_67jad")
 
 [sub_resource type="Curve" id="Curve_qmss2"]
 _data = [Vector2(0.00280112, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -248,6 +268,30 @@ texture_filter = 1
 position = Vector2(295.5, 19.5)
 texture = ExtResource("11_fv78h")
 
+[node name="Cadre" type="Sprite2D" parent="."]
+position = Vector2(295.5, 19.5)
+texture = ExtResource("25_o71gb")
+
+[node name="health_bar" type="TextureProgressBar" parent="." groups=["health_bar"]]
+offset_left = 236.0
+offset_top = 4.0
+offset_right = 276.0
+offset_bottom = 44.0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("32_knhlc")
+texture_progress = ExtResource("33_o2sfg")
+
+[node name="food_bar" type="TextureProgressBar" parent="." groups=["food_bar"]]
+offset_left = 249.0
+offset_top = 4.0
+offset_right = 289.0
+offset_bottom = 44.0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("32_knhlc")
+texture_progress = ExtResource("34_o2sfg")
+
 [node name="inventory" type="ColorRect" parent="."]
 visible = false
 offset_right = 223.0
@@ -300,12 +344,6 @@ theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 8
 text = "left click to move, right click to eat"
 
-[node name="hint" parent="." groups=["hint"] instance=ExtResource("11_4kltc")]
-offset_left = -135.0
-offset_top = 10.0
-offset_right = -35.0
-offset_bottom = 110.0
-
 [node name="slot" parent="." groups=["mouse_slot"] instance=ExtResource("12_hl07w")]
 offset_left = -35.0
 offset_top = 56.0
@@ -334,9 +372,16 @@ theme_override_constants/margin_bottom = 2
 
 [node name="scroll" type="ScrollContainer" parent="recipes/margins"]
 layout_mode = 2
+theme = SubResource("Theme_0xdx3")
 
 [node name="box" type="VBoxContainer" parent="recipes/margins/scroll"]
 layout_mode = 2
+
+[node name="hint" parent="." groups=["hint"] instance=ExtResource("11_4kltc")]
+offset_left = -135.0
+offset_top = 10.0
+offset_right = -27.0
+offset_bottom = 62.0
 
 [node name="sizzle" type="TextureRect" parent="." groups=["sizzling"]]
 visible = false
@@ -402,35 +447,11 @@ scale_amount_min = 4.0
 scale_amount_max = 8.0
 scale_amount_curve = SubResource("Curve_qmss2")
 
-[node name="Cadre" type="Sprite2D" parent="."]
-position = Vector2(295.5, 19.5)
-texture = ExtResource("25_o71gb")
-
 [node name="Intro" type="Sprite2D" parent="." groups=["intro"]]
 visible = false
 position = Vector2(112, 71)
 scale = Vector2(0.619792, 0.619792)
 texture = ExtResource("23_26a3v")
-
-[node name="health_bar" type="TextureProgressBar" parent="." groups=["health_bar"]]
-offset_left = 236.0
-offset_top = 4.0
-offset_right = 276.0
-offset_bottom = 44.0
-value = 100.0
-fill_mode = 3
-texture_under = ExtResource("32_knhlc")
-texture_progress = ExtResource("33_o2sfg")
-
-[node name="food_bar" type="TextureProgressBar" parent="." groups=["food_bar"]]
-offset_left = 249.0
-offset_top = 4.0
-offset_right = 289.0
-offset_bottom = 44.0
-value = 100.0
-fill_mode = 3
-texture_under = ExtResource("32_knhlc")
-texture_progress = ExtResource("34_o2sfg")
 
 [connection signal="clicked" from="left_attack_button" to="." method="_on_left_attack_clicked"]
 [connection signal="clicked" from="right_attack_button" to="." method="_on_right_attack_clicked"]

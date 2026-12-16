@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://c5rj1mlk2rl20"]
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://c5rj1mlk2rl20"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_01xa0"]
 [ext_resource type="Texture2D" uid="uid://bn47ypxkqop7g" path="res://assets/items/wheat.png" id="2_yv81m"]
@@ -8,4 +8,8 @@ script = ExtResource("1_01xa0")
 name = "Wheat"
 texture = ExtResource("2_yv81m")
 description = "Wheat"
+weapon = false
+consumed_effect = 0
+strength = 0.0
+duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
+@onready var hint = get_tree().get_first_node_in_group("hint")
 
 const KNIFE_TEXTURE = preload("res://assets/ui/hands/Knife.png")
 const FORK_TEXTURE = preload("res://assets/ui/hands/Fork.png")
@@ -20,6 +21,7 @@ func _on_inventory_clicked() -> void:
 		$recipes.hide()
 		State.current = State.INVENTORY
 	else :
+		hint.position = Vector2(-200, 0)
 		State.current = State.EXPLORING
 
 func _on_recipe_button_clicked() -> void:
@@ -28,6 +30,7 @@ func _on_recipe_button_clicked() -> void:
 		$inventory.hide()
 		State.current = State.RECIPE_MENU
 		$recipes.update_recipes()
+		hint.position = Vector2(-200, 0)
 	else :
 		State.current = State.EXPLORING
 

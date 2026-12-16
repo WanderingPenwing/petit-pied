@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://ddwstyjyhop06"]
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://ddwstyjyhop06"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_2ot2k"]
 [ext_resource type="Texture2D" uid="uid://dgexipo6dia57" path="res://assets/items/soup.png" id="2_xp4ht"]
@@ -8,5 +8,8 @@ script = ExtResource("1_2ot2k")
 name = "Soup"
 texture = ExtResource("2_xp4ht")
 description = "A delicious soup made with citrus and carrots, keeps the ills away !"
+weapon = false
 consumed_effect = 8
+strength = 0.0
+duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

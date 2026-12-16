@@ -13,10 +13,16 @@ const EFFECT_NAMES: Array[String] = ["", "Feed", "Heal", "Poison", "Burning", "S
 @export var duration: float = 0
 var quality: int = 0
 
-func get_description() -> String :
+func hint_text() -> String :
 	if consumed_effect == 0 :
-		return description
-	return description + "\n\nEffect : " + EFFECT_NAMES[consumed_effect]
+		if weapon :
+			return "weapon"
+		else :
+			return "ingredient"
+	var text = "effect : " + EFFECT_NAMES[consumed_effect]
+	if strength > 0 :
+		text += " " + str(strength)
+	return text
 
 func use(eater: Node, target: Node) :
 	State.feed(5)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://1w4o7ah8twfx"]
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://1w4o7ah8twfx"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_8vp7m"]
 [ext_resource type="Texture2D" uid="uid://by8s5idwsrufw" path="res://assets/items/tortilla.png" id="2_5e5ul"]
@@ -8,5 +8,8 @@ script = ExtResource("1_8vp7m")
 name = "Tortilla"
 texture = ExtResource("2_5e5ul")
 description = "It's so hot, I feel like I could breath flames !!!"
+weapon = false
 consumed_effect = 4
+strength = 0.0
+duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

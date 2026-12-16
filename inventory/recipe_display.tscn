@@ -4,9 +4,10 @@
 [ext_resource type="FontFile" uid="uid://d1otpcu3rck40" path="res://assets/fonts/8px-Habbo8.ttf" id="2_eb3yd"]
 
 [node name="recipe_display" type="MarginContainer"]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 114.0
+offset_bottom = 26.0
 size_flags_horizontal = 3
+size_flags_vertical = 4
 theme_override_constants/margin_left = 5
 script = ExtResource("1_unpxt")
 

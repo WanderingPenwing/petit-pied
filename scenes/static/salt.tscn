@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://urweunf7r445"]
+[gd_scene load_steps=0 format=3 uid="uid://urweunf7r445"]
 
 [ext_resource type="Script" uid="uid://d3jstuufdkql7" path="res://scenes/static/egg.gd" id="1_86nc3"]
 [ext_resource type="Resource" uid="uid://by2j3gr2e7joh" path="res://inventory/items/salt.tres" id="2_iqdu1"]
