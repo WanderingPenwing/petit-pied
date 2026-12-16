@@ -17,6 +17,8 @@ var hovering: int = -1
 @onready var hint = get_tree().get_first_node_in_group("hint")
 @onready var mouse_slot = get_tree().get_first_node_in_group("mouse_slot")
 @onready var canvas = get_tree().get_first_node_in_group("canvas")
+@onready var player_effect_component = get_tree().get_first_node_in_group("player_effect_component")
+
 
 func _ready() -> void:
 	self.add_child(SLOT.instantiate())
@@ -42,6 +44,10 @@ func _process(delta: float) -> void:
 			holding = hovering
 			get_slot(holding).update_display(EMPTY, 0)
 			mouse_slot.update_display(items[holding], item_quantities[holding])
+		if Input.is_action_just_pressed("right_click") and items[hovering].consumed_effect != 0 :
+			log.add("Ate " + items[hovering].name)
+			if items[hovering].use(get_tree().get_first_node_in_group("ennemy_effect_component"), player_effect_component) :
+				drop(items[hovering], 1)
 	elif holding != -1 :
 		mouse_slot.position = Vector2(canvas.mouse_pos) - Vector2(12, 12)
 		if Input.is_action_just_pressed("click") :
@@ -98,8 +104,8 @@ func mouse_moved(pos: Vector2i) :
 	if items[idx] == EMPTY : return
 	if hovering == holding : return
 	var slot = get_slot(idx)
-	hint.position = slot.position + Vector2(slot.size.x, 0)
-	hint.get_child(0).get_child(0).text = items[idx].name + "\n\n" + items[idx].description
+	hint.position = slot.position + Vector2(slot.size.x + 2, 2)
+	hint.get_child(0).get_child(0).text = items[idx].name + "\n\n" + items[idx].get_description()
 
 func has(item: InvItem, quantity: int) -> bool :
 	for i in range(len(items)) :
@@ -111,4 +117,7 @@ func drop(item: InvItem, quantity:int) :
 	for i in range(len(items)) :
 		if items[i] != item : continue
 		item_quantities[i] = max(0, item_quantities[i] - quantity)
+		if item_quantities[i] == 0 :
+			items[i] = EMPTY
 		break
+	update_display()

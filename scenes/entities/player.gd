@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 			var tween = get_tree().create_tween()
 			tween.tween_property(self, "position", new_pos, anim_time)
 			update_2d_pos(new_pos - position)
-			State.tire_player(1)
+			State.tire(1)
 
 
 func valid_pos(pos_3d: Vector3) -> bool :

@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://brbc70xmu2rjy"]
+[gd_scene load_steps=3 format=3 uid="uid://brbc70xmu2rjy"]
 
 [ext_resource type="Script" uid="uid://6ukx4w1yc1ly" path="res://scenes/state.gd" id="1_ihbxb"]
+[ext_resource type="PackedScene" uid="uid://b2vhrbbh168ls" path="res://scenes/entities/effect_component.tscn" id="2_y761p"]
 
 [node name="state" type="Node"]
 script = ExtResource("1_ihbxb")
+
+[node name="effect_component" parent="." groups=["player_effect_component"] instance=ExtResource("2_y761p")]

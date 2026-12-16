@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2vhrbbh168ls"]
+
+[ext_resource type="Script" uid="uid://jo2n8xm54tvs" path="res://scenes/entities/effect_component.gd" id="1_4yddf"]
+
+[node name="effect_component" type="Node"]
+script = ExtResource("1_4yddf")

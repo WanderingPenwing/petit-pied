@@ -95,6 +95,19 @@ func mob_attack(base_texture: Texture, attack_texture: Texture) :
 	tween.tween_interval(0.2)
 	tween.tween_callback(change_mob_texture.bind(base_texture))
 
+func mob_eat(food_texture: Texture) :
+	$mob_texture/food_texture.texture_progress = food_texture
+	$mob_texture/food_texture.value = 100
+	var tween = get_tree().create_tween()
+	tween.tween_interval(0.4)
+	tween.tween_callback($mob_texture/food_texture.show)
+	tween.tween_interval(0.2)
+	for i in range(4) :
+		tween.tween_callback($mob_texture/food_texture/particles.restart)
+		tween.tween_property($mob_texture/food_texture, "value", 75 - i*25, 0.3)
+	tween.tween_interval(0.2)
+	tween.tween_callback($mob_texture/food_texture.hide)
+
 func change_mob_texture(img: Texture) :
 	$mob_texture.texture = img
 

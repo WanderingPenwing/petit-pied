@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://bhchiac6blxqr"]
+[gd_scene load_steps=8 format=3 uid="uid://bhchiac6blxqr"]
 
 [ext_resource type="Texture2D" uid="uid://8khocjf7ecy0" path="res://assets/ennemies/strawberrysaurus.png" id="1_gjhpe"]
 [ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_r8s6t"]
 [ext_resource type="Texture2D" uid="uid://deb786s4t7d57" path="res://assets/ennemies/strawberrysaurus_attak.png" id="3_1gi1v"]
 [ext_resource type="Script" uid="uid://cewjdswqh6dbq" path="res://scenes/entities/mob_resource.gd" id="3_gjhpe"]
+[ext_resource type="Resource" uid="uid://dl642mcwuyyse" path="res://inventory/items/mushroom.tres" id="3_jwa2n"]
 [ext_resource type="Resource" path="res://inventory/items/berries.tres" id="3_r8s6t"]
 
 [sub_resource type="Resource" id="Resource_r8s6t"]
@@ -17,8 +18,9 @@ cutting = 0
 piercing = 0
 dropped_item = ExtResource("3_r8s6t")
 dropped_quantity = 1
+attack_item = ExtResource("3_jwa2n")
 attack_damage = 2.0
-attacks_before_item = 0
+attacks_before_item = 6
 metadata/_custom_type_script = "uid://cewjdswqh6dbq"
 
 [node name="dino2" type="Node3D"]

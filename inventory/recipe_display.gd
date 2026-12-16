@@ -5,6 +5,7 @@ const LACKS_ITEM_COLOR = Color("c66f5e")
 @onready var chopping = get_tree().get_first_node_in_group("chopping")
 @onready var sizzling = get_tree().get_first_node_in_group("sizzling")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
+@onready var recipe_menu = get_tree().get_first_node_in_group("recipe_menu")
 @onready var log = get_tree().get_first_node_in_group("log")
 
 var recipe: Recipe
@@ -34,6 +35,7 @@ func cook() :
 	if not possible: return
 	inventory.drop(recipe.ingredient1, recipe.ingredient1_number)
 	inventory.drop(recipe.ingredient2, recipe.ingredient2_number)
+	recipe_menu.update_recipes()
 	State.current = State.COOKING
 	if len(recipe.chopping_sequence) > 0 :
 		chopping.set_sequence(recipe.chopping_sequence, recipe.ingredient1.texture)
