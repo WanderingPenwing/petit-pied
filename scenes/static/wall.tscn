@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://brdaitj36y16u"]
+[gd_scene format=3 uid="uid://brdaitj36y16u"]
 
 [ext_resource type="Texture2D" uid="uid://b82aj7cy3ucuo" path="res://assets/map/wall.png" id="1_sl8k7"]
 
@@ -22,24 +22,24 @@ size = Vector3(1, 0.3, 0.05)
 shading_mode = 0
 albedo_color = Color(0.384314, 0.439216, 0.341176, 1)
 
-[node name="wall" type="Node3D"]
+[node name="wall" type="Node3D" unique_id=1945610109]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=141700093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 mesh = SubResource("BoxMesh_p5dfq")
 surface_material_override/0 = SubResource("StandardMaterial3D_sl8k7")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1873797190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.5)
 mesh = SubResource("BoxMesh_p5dfq")
 surface_material_override/0 = SubResource("StandardMaterial3D_sl8k7")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1867605271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
 visible = false
 mesh = SubResource("BoxMesh_sl8k7")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1387042564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.495803)
 mesh = SubResource("BoxMesh_5d5cd")
 surface_material_override/0 = SubResource("StandardMaterial3D_dyg0x")

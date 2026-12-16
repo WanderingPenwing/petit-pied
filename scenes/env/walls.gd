@@ -5,10 +5,11 @@ const FLOOR: Resource = preload("res://scenes/static/floor.tscn")
 const EGG: Resource = preload("res://scenes/static/egg.tscn")
 const STRAWBERRYSAURUS: Resource = preload("res://scenes/entities/mobs/strawberrysaurus.tscn")
 const CARROT_REX: Resource = preload("res://scenes/entities/mobs/carrot-rex.tscn")
+const SALT: Resource = preload("res://scenes/static/salt.tscn")
 
 const CELL_EMPTY: Vector2i = Vector2i(-1, -1)
 
-const SPAWN_DICT = {Vector2i(1, 0): EGG, Vector2i(2, 0): CARROT_REX, Vector2i(3, 0): STRAWBERRYSAURUS}
+const SPAWN_DICT = {Vector2i(1, 0): EGG, Vector2i(2, 0): CARROT_REX, Vector2i(3, 0): STRAWBERRYSAURUS, Vector2i(4, 0): SALT}
 
 func _ready() -> void:
 	var layout: TileMapLayer = get_tree().get_first_node_in_group("map_layout")

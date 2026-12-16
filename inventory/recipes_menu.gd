@@ -5,7 +5,14 @@ const RECIPE_DISPLAY: Resource = preload("res://inventory/recipe_display.tscn")
 
 var recipes: Array[Recipe] = [
 	preload("res://inventory/recipes/mushroom.tres"),
-	preload("res://inventory/recipes/citrus.tres")
+	preload("res://inventory/recipes/citrus.tres"),
+	preload("res://inventory/recipes/toast-rex.tres"),
+	preload("res://inventory/recipes/soup.tres"),
+	preload("res://inventory/recipes/fruit_salad.tres"),
+	preload("res://inventory/recipes/carrotcake.tres"),
+	preload("res://inventory/recipes/tortilla.tres"),
+	preload("res://inventory/recipes/borger.tres"),
+	preload("res://inventory/recipes/pie.tres")
 ]
 
 func _ready() -> void:

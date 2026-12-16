@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://dev7oevd8vsu3"]
+
+[ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_d4ync"]
+[ext_resource type="Texture2D" uid="uid://di7kwb77nhwsh" path="res://assets/items/borger.png" id="2_lr8rb"]
+
+[resource]
+script = ExtResource("1_d4ync")
+name = "Borger"
+texture = ExtResource("2_lr8rb")
+description = "A big borger ! I feel so full just looking at it... HA ! Just kidding !"
+consumed_effect = 1
+metadata/_custom_type_script = "uid://besj778lacvif"

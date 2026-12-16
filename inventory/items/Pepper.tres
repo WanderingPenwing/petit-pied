@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://j2g76pemoqjk"]
+
+[ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_ybpmq"]
+[ext_resource type="Texture2D" uid="uid://dmlvj21vcuwlj" path="res://assets/items/pepper.png" id="2_me3hc"]
+
+[resource]
+script = ExtResource("1_ybpmq")
+name = "Pepper"
+texture = ExtResource("2_me3hc")
+description = "Spicy, hot, this pepper got quite a punch !"
+metadata/_custom_type_script = "uid://besj778lacvif"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" load_steps=0 format=3 uid="uid://by2j3gr2e7joh"]
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://by2j3gr2e7joh"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_lmrbv"]
 [ext_resource type="Texture2D" uid="uid://b5t2tux8u0cqy" path="res://assets/items/salt.png" id="2_web0v"]

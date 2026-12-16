@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://378mfqo8etv7"]
+
+[ext_resource type="Resource" uid="uid://skltf4uau1io" path="res://inventory/items/carrot.tres" id="1_ti812"]
+[ext_resource type="Resource" uid="uid://c5rj1mlk2rl20" path="res://inventory/items/wheat.tres" id="2_tpsvy"]
+[ext_resource type="Resource" uid="uid://damd2i8ryq06g" path="res://inventory/items/carrotcake.tres" id="3_gxqlh"]
+[ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="4_klu0q"]
+
+[resource]
+script = ExtResource("4_klu0q")
+ingredient1 = ExtResource("1_ti812")
+ingredient1_number = 1
+ingredient2 = ExtResource("2_tpsvy")
+ingredient2_number = 2
+chopping_sequence = "| || | ||"
+sizzling_sequence = "<><>^^"
+result = ExtResource("3_gxqlh")
+result_number = 1
+metadata/_custom_type_script = "uid://bm0w2m4vlwu73"

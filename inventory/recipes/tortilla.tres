@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://cvsju3aubsyad"]
+
+[ext_resource type="Resource" uid="uid://j2g76pemoqjk" path="res://inventory/items/Pepper.tres" id="1_ucv21"]
+[ext_resource type="Resource" uid="uid://skltf4uau1io" path="res://inventory/items/carrot.tres" id="2_in0gs"]
+[ext_resource type="Resource" uid="uid://1w4o7ah8twfx" path="res://inventory/items/Tortilla.tres" id="3_detxi"]
+[ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="4_bhg2o"]
+
+[resource]
+script = ExtResource("4_bhg2o")
+ingredient1 = ExtResource("1_ucv21")
+ingredient1_number = 2
+ingredient2 = ExtResource("2_in0gs")
+ingredient2_number = 1
+chopping_sequence = "||| |||"
+sizzling_sequence = "^v^v^v"
+result = ExtResource("3_detxi")
+result_number = 2
+metadata/_custom_type_script = "uid://bm0w2m4vlwu73"

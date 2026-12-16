@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://vm2m823q7mop"]
+[gd_scene format=3 uid="uid://vm2m823q7mop"]
 
 [ext_resource type="Script" uid="uid://d3jstuufdkql7" path="res://scenes/static/egg.gd" id="1_dj8rl"]
+[ext_resource type="Resource" uid="uid://bpwdlvm1ta5wc" path="res://inventory/items/trex_egg.tres" id="2_303ao"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7grba"]
 radius = 0.05
@@ -11,17 +12,18 @@ shading_mode = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_303ao"]
 
-[node name="egg" type="Node3D"]
+[node name="egg" type="Node3D" unique_id=1197563322]
 script = ExtResource("1_dj8rl")
+item = ExtResource("2_303ao")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1633134353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.106571, 0)
 mesh = SubResource("CapsuleMesh_7grba")
 surface_material_override/0 = SubResource("StandardMaterial3D_dj8rl")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=1561076516]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=21741662]
 shape = SubResource("BoxShape3D_303ao")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

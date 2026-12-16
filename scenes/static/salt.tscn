@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://urweunf7r445"]
+
+[ext_resource type="Script" uid="uid://d3jstuufdkql7" path="res://scenes/static/egg.gd" id="1_86nc3"]
+[ext_resource type="Resource" uid="uid://by2j3gr2e7joh" path="res://inventory/items/salt.tres" id="2_iqdu1"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7grba"]
+radius = 0.05
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dj8rl"]
+shading_mode = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_303ao"]
+
+[node name="salt" type="Node3D" unique_id=337028779]
+script = ExtResource("1_86nc3")
+item = ExtResource("2_iqdu1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1609586812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.106571, 0)
+mesh = SubResource("CapsuleMesh_7grba")
+surface_material_override/0 = SubResource("StandardMaterial3D_dj8rl")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=46395333]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1395889767]
+shape = SubResource("BoxShape3D_303ao")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
