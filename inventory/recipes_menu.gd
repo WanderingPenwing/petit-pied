@@ -50,7 +50,7 @@ func mouse_moved(pos:Vector2i) :
 	if pos.x > 150 or pos.x < 120 :
 		return
 	var scroll_y = $margins/scroll.get_v_scroll_bar().value
-	var idx = int(floor((pos.y + scroll_y + 3)/31))
-	hint.position = Vector2(160, idx*31 + 3 - scroll_y)
+	var idx = int(floor((pos.y + scroll_y + 3)/30))
+	hint.position = Vector2(160, idx*30 - scroll_y + 2)
 	hint.display(recipes[idx].result)
 	

@@ -7,6 +7,7 @@ const RECIPE_MENU = 2
 const COOKING = 3
 const COMBAT_PLAYER_TURN = 4
 const COMBAT_MOB_TURN = 5
+const COMBAT_INVENTORY = 6
 const DEAD = 100
 
 var current = INTRO

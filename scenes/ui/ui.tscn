@@ -77,8 +77,7 @@ point_count = 2
 [node name="UI" type="Node2D" groups=["ui"]]
 script = ExtResource("1_g5kmx")
 
-[node name="mob_texture" type="TextureRect" parent="."]
-visible = false
+[node name="mob_texture" type="TextureRect" parent="." groups=["mob_combat_texture"]]
 texture_filter = 1
 offset_left = 2.0
 offset_right = 223.0
@@ -215,7 +214,7 @@ offset_left = 241.0
 offset_top = 113.0
 offset_right = 264.0
 offset_bottom = 137.0
-state_whitelist = Array[int]([0, 1, 2, 4])
+state_whitelist = Array[int]([0, 1, 2, 4, 6])
 
 [node name="Inventory" type="Sprite2D" parent="inventory_button"]
 position = Vector2(12, 12)
@@ -377,11 +376,11 @@ theme = SubResource("Theme_0xdx3")
 [node name="box" type="VBoxContainer" parent="recipes/margins/scroll"]
 layout_mode = 2
 
-[node name="hint" parent="." groups=["hint"] instance=ExtResource("11_4kltc")]
-offset_left = -135.0
-offset_top = 10.0
-offset_right = -27.0
-offset_bottom = 62.0
+[node name="hint" parent="." instance=ExtResource("11_4kltc")]
+offset_left = -155.0
+offset_top = 29.0
+offset_right = -47.0
+offset_bottom = 81.0
 
 [node name="sizzle" type="TextureRect" parent="." groups=["sizzling"]]
 visible = false

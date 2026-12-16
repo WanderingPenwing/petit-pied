@@ -1,6 +1,8 @@
 extends Node
 
 @onready var log = get_tree().get_first_node_in_group("log")
+@onready var mob_combat_texture = get_tree().get_first_node_in_group("mob_combat_texture")
+
 
 var effects: Array[String] = []
 var effect_timers: Array[int] = []
@@ -18,6 +20,7 @@ func add_effect(effect: String, strength: float, duration: float) :
 	
 	if effect == "Heal" :
 		get_parent().heal(strength)
+		#mob_combat_texture.modulate = Color.RED
 	
 	if effect in effects :
 		var idx = effects.find(effect)
@@ -33,4 +36,5 @@ func start_turn_effect() :
 		var idx = effects.find("Poison")
 		get_parent().hurt(effect_strength[idx])
 		effect_timers[idx] -= 1
+		# log_name == "Player" ou "NomDuMob"
 		log.add(get_parent().log_name + " took " + str(effect_strength) + " poison damage")

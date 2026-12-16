@@ -19,10 +19,16 @@ func _on_inventory_clicked() -> void:
 	$inventory.visible = not $inventory.visible
 	if $inventory.visible :
 		$recipes.hide()
-		State.current = State.INVENTORY
+		if State.current != State.COMBAT_PLAYER_TURN :
+			State.current = State.INVENTORY
+		else :
+			State.current = State.COMBAT_INVENTORY
 	else :
 		hint.position = Vector2(-200, 0)
-		State.current = State.EXPLORING
+		if State.current == State.INVENTORY :
+			State.current = State.EXPLORING
+		else :
+			State.current = State.COMBAT_PLAYER_TURN
 
 func _on_recipe_button_clicked() -> void:
 	$recipes.visible = not $recipes.visible

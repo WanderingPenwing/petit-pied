@@ -15,7 +15,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="hint" type="PanelContainer" node_paths=PackedStringArray("name_label", "description_label", "effect_label")]
+[node name="hint" type="PanelContainer" node_paths=PackedStringArray("name_label", "description_label", "effect_label") groups=["hint"]]
 offset_right = 108.0
 offset_bottom = 52.0
 size_flags_vertical = 0

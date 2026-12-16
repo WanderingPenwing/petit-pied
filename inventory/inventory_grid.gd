@@ -100,6 +100,7 @@ func mouse_moved(pos: Vector2i) :
 			idx = 1
 	else :
 		idx += 2
+	
 	if idx >= len(items) or idx < 0 : return
 	hovering = idx
 	if items[idx] == EMPTY : return
