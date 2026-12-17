@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://b04var0anxvew"]
+
+[ext_resource type="Texture2D" uid="uid://pbiwpos7u2oh" path="res://assets/ennemies/dino_sus.png" id="1_hfytv"]
+[ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_hfytv"]
+[ext_resource type="Resource" uid="uid://c5rj1mlk2rl20" path="res://inventory/items/wheat.tres" id="3_2q55w"]
+[ext_resource type="Texture2D" uid="uid://byl8frccgtf3p" path="res://assets/ennemies/dino_sus_attack.png" id="3_uohyi"]
+[ext_resource type="Script" uid="uid://cewjdswqh6dbq" path="res://scenes/entities/mob_resource.gd" id="6_1p7cp"]
+
+[sub_resource type="Resource" id="Resource_r8s6t"]
+script = ExtResource("6_1p7cp")
+name = "100% a dinosaur"
+base_texture = ExtResource("1_hfytv")
+attack_texture = ExtResource("3_uohyi")
+health = 15.0
+blunting = 2
+cutting = 2
+piercing = 2
+dropped_item = ExtResource("3_2q55w")
+dropped_quantity = 5
+attack_damage = 50.0
+attacks_before_item = -1
+metadata/_custom_type_script = "uid://cewjdswqh6dbq"
+
+[node name="dino2" type="Node3D"]
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0, 0.337819, 0)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_hfytv")
+
+[node name="mob_component" parent="." instance=ExtResource("2_hfytv")]
+stats = SubResource("Resource_r8s6t")

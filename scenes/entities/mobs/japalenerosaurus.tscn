@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://drgiqxbbi7s2y"]
+
+[ext_resource type="Texture2D" uid="uid://db04k6xchyqso" path="res://assets/ennemies/japalenerosaurus.png" id="1_mfl0h"]
+[ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_mfl0h"]
+[ext_resource type="Resource" uid="uid://1w4o7ah8twfx" path="res://inventory/items/Tortilla.tres" id="3_yxhh0"]
+[ext_resource type="Resource" uid="uid://j2g76pemoqjk" path="res://inventory/items/Pepper.tres" id="4_a2eah"]
+[ext_resource type="Script" uid="uid://cewjdswqh6dbq" path="res://scenes/entities/mob_resource.gd" id="6_136j1"]
+
+[sub_resource type="Resource" id="Resource_r8s6t"]
+script = ExtResource("6_136j1")
+name = "japalenerosaurus"
+base_texture = ExtResource("1_mfl0h")
+attack_texture = ExtResource("1_mfl0h")
+health = 40.0
+blunting = 0
+cutting = 1
+piercing = 2
+dropped_item = ExtResource("4_a2eah")
+dropped_quantity = 1
+attack_item = ExtResource("3_yxhh0")
+attack_damage = 5.0
+attacks_before_item = 2
+metadata/_custom_type_script = "uid://cewjdswqh6dbq"
+
+[node name="dino2" type="Node3D"]
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.195352, 0)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_mfl0h")
+
+[node name="mob_component" parent="." instance=ExtResource("2_mfl0h")]
+stats = SubResource("Resource_r8s6t")
