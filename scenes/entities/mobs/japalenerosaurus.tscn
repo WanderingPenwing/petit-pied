@@ -1,16 +1,17 @@
-[gd_scene load_steps=7 format=3 uid="uid://drgiqxbbi7s2y"]
+[gd_scene load_steps=8 format=3 uid="uid://drgiqxbbi7s2y"]
 
 [ext_resource type="Texture2D" uid="uid://db04k6xchyqso" path="res://assets/ennemies/japalenerosaurus.png" id="1_mfl0h"]
 [ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_mfl0h"]
 [ext_resource type="Resource" uid="uid://1w4o7ah8twfx" path="res://inventory/items/Tortilla.tres" id="3_yxhh0"]
 [ext_resource type="Resource" uid="uid://j2g76pemoqjk" path="res://inventory/items/Pepper.tres" id="4_a2eah"]
+[ext_resource type="Texture2D" uid="uid://sng6dl3pfdp" path="res://assets/ennemies/japalenerosaurus_attak_.png" id="4_mfl0h"]
 [ext_resource type="Script" uid="uid://cewjdswqh6dbq" path="res://scenes/entities/mob_resource.gd" id="6_136j1"]
 
 [sub_resource type="Resource" id="Resource_r8s6t"]
 script = ExtResource("6_136j1")
 name = "japalenerosaurus"
 base_texture = ExtResource("1_mfl0h")
-attack_texture = ExtResource("1_mfl0h")
+attack_texture = ExtResource("4_mfl0h")
 health = 40.0
 blunting = 0
 cutting = 1

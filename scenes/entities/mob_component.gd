@@ -48,17 +48,21 @@ func compute_resistance(item: InvItem) :
 
 func left_attack() :
 	if not in_combat : return # c'est pas pour nous l'event
-	var resistance = compute_resistance(inventory.items[0]) #index 0 c'est le slot arme gauche, voir res://inventory/inventory_grid.gd
-	log.add(inventory.items[0].name + " attack" + ATTACK_HINTS[resistance]) # voir res://scenes/ui/log.gd pour l'implementation du log texte
-	hurt(10*2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
-	mob_attack() # si on est encore en vie on replique
+	player_attack(inventory.items[0].name, compute_resistance(inventory.items[0]))  #index 0 c'est le slot arme gauche, voir res://inventory/inventory_grid.gd
 
 func right_attack() :
 	if not in_combat : return # c'est pas pour nous l'event
-	var resistance = compute_resistance(inventory.items[1]) # index 1 c'est le slot arme droite, voir res://inventory/inventory_grid.gd
-	log.add(inventory.items[1].name + " attack" + ATTACK_HINTS[resistance]) # voir res://scenes/ui/log.gd pour l'implementation du log texte
-	hurt(10*2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
+	player_attack(inventory.items[1].name, compute_resistance(inventory.items[1]))  #index 1 c'est le slot arme droite, voir res://inventory/inventory_grid.gd
+
+func player_attack(item_name: String, resistance: int) :
+	var damages = player_effect_component.attack_effect(10, 2**(resistance -1))
+	var text = item_name + " attack"
+	if damages != 10 : # si les degats on ete modifie par une resistance
+		text += ATTACK_HINTS[resistance]
+	log.add(text) # voir res://scenes/ui/log.gd pour l'implementation du log texte
+	hurt($effect_component.damaged_effect(damages)) # 0.5 si resistant, 1 si neutre, 2 si faible
 	mob_attack() # si on est encore en vie on replique
+
 
 func mob_attack() :
 	# attaque du monstre
@@ -83,9 +87,10 @@ func mob_attack() :
 	attack_number += 1
 
 func damage_player() :
-	log.add(stats.name + " dealt " + str(stats.attack_damage) + " points of damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
-	State.hurt(stats.attack_damage) # voir res://scenes/state.gd pour la gestion de l'etat du jeu
+	var damages = $effect_component.attack_effect(stats.attack_damage, 1)
+	log.add(stats.name + " dealt " + str(damages) + " points of damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 	
+	State.hurt(player_effect_component.damaged_effect(damages)) # voir res://scenes/state.gd pour la gestion de l'etat du jeu
 
 func end_attack() :
 	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
@@ -93,12 +98,14 @@ func end_attack() :
 	$effect_component.end_turn_effect()
 	player_effect_component.start_turn_effect()
 	State.current = State.COMBAT_PLAYER_TURN
+	print("end of turn, player", player_effect_component.effects, ", mob", $effect_component.effects)
 
 func hurt(amount:float) :
 	health -= amount
 	if health < 0.5*stats.health :
 		ui.mob_splatter()
 	if health <= 0 :
+		player_effect_component.clear_combat_effects()
 		log.add(stats.name + " defeated !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(stats.dropped_item, stats.dropped_quantity)
 		self.queue_free()
@@ -109,6 +116,8 @@ func heal(amount:float) :
 
 func escape_combat() :
 	# appele quand le joueur fuit un combat
+	player_effect_component.clear_combat_effects()
+	$effect_component.clear_combat_effects()
 	self.remove_from_group("ennemy")
 	$effect_component.remove_from_group("ennemy_effect_component")
 	in_combat = false

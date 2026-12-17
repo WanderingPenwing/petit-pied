@@ -39,7 +39,6 @@ func update_stock() :
 	# check si on a pas assez de l'ingredient 2
 	var ingredient2_in_stock = false
 	if recipe.ingredient1.name == recipe.ingredient2.name : # si cest 2 fois le meme ingredient on regarde la quantitee totale
-		print(recipe.result.name, " same ing ?")
 		ingredient2_in_stock = inventory.has(recipe.ingredient1, recipe.ingredient1_number + recipe.ingredient2_number)
 	else : # sinon check normal
 		ingredient2_in_stock = inventory.has(recipe.ingredient2, recipe.ingredient2_number)

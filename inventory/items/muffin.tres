@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" load_steps=0 format=3 uid="uid://cjftrmvfn86s6"]
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://cjftrmvfn86s6"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_axk1n"]
 [ext_resource type="Texture2D" uid="uid://c646uef7hpcw3" path="res://assets/items/muffin.png" id="2_mv0ja"]
@@ -8,5 +8,8 @@ script = ExtResource("1_axk1n")
 name = "Muffin"
 texture = ExtResource("2_mv0ja")
 description = "A muffin made with veloci-berries, which makes your heart beats faster, you're so quick !"
+weapon = false
 consumed_effect = 7
+strength = 25.0
+duration = 5.0
 metadata/_custom_type_script = "uid://besj778lacvif"

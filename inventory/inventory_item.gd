@@ -21,9 +21,16 @@ func hint_text() -> String :
 			return "weapon"
 		else :
 			return "ingredient"
-	var text = "effect : " + EFFECT_NAMES[consumed_effect]
+	
+	var text = EFFECT_NAMES[consumed_effect]
 	if strength > 0 :
 		text += " " + str(strength)
+	if duration > 0 : 
+		text += " (" + str(int(duration)) + " turns)"
+	elif duration == 0 :
+		text += " (instant)"
+	else :
+		text += " (1 combat)"
 	return text
 
 func use(eater: Node, target: Node) :
@@ -35,12 +42,12 @@ func use(eater: Node, target: Node) :
 		return true
 
 	# je verifie qu'il y a une target pour les effets negatifs
-	if target and EFFECT_NAMES[consumed_effect] in ["Poison", "Burning", "Weak", "Tendered", "Seasoned", "Basic"] :
+	if target and EFFECT_NAMES[consumed_effect] in ["Poison", "Burning", "Weak", "Tendered", "Seasoned"] :
 		# applique l'effet, voir res://scenes/entities/effect_component.gd pour l'implementation
 		target.add_effect(EFFECT_NAMES[consumed_effect], strength, duration)
 		return true
 	
-	if EFFECT_NAMES[consumed_effect] in ["Heal", "Strong", "Clense", "Quick"] :
+	if EFFECT_NAMES[consumed_effect] in ["Heal", "Strong", "Clense", "Quick", "Basic"] :
 		# applique l'effet, voir res://scenes/entities/effect_component.gd pour l'implementation
 		eater.add_effect(EFFECT_NAMES[consumed_effect], strength, duration)
 		if eater.get_parent().log_name == "Player" : # si c'est le player qui mange

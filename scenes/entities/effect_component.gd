@@ -14,7 +14,7 @@ func add_effect(effect: String, strength: float, duration: float) :
 	log.add(get_parent().log_name + " got " + effect + " " + str(strength))
 	
 	if effect == "Cleansed" :
-		for bad_effect in ["Poison", "Burning", "Weak", "Tendered", "Seasoned", "Basic"] :
+		for bad_effect in ["Poison", "Burning", "Weak", "Tendered", "Seasoned"] :
 			if not bad_effect in effects : continue # si on a pas l'effet on l'enleve pas
 			var idx = effects.find(bad_effect)
 			effects.pop_at(idx)
@@ -74,14 +74,44 @@ func end_turn_effect() :
 	
 	update_effects() # enleve les effets termines
 
+func attack_effect(base: float, coef: float) -> float :
+	if "Strong" in effects :
+		var idx = effects.find("Strong")
+		return base*coef + effect_strength[idx]
+	if "Weak" in effects :
+		var idx = effects.find("Strong")
+		return max(0, base*coef - effect_strength[idx])
+	if "Basic" in effects :
+		return base
+	return base * coef
 
-func damaged_effect() :
-	# fonction pour gerer les effets qui s'appliquent/decomptent quand l'entitee prend un degat
+func damaged_effect(damages: float) -> float :
+	var new_damages = damages
 	
-	update_effects() # enleve les effets termines
-
-
-func attack_effect() :
-	# fonction pour gerer les effets qui s'appliquent/decomptent quand l'entitee attaque
+	if "Tendered" in effects :
+		var idx = effects.find("Seasoned")
+		effect_timers[idx] = 0
+		log.add(get_parent().log_name + " is well tendered, double damages")
+		new_damages *= 2
 	
-	update_effects() # enleve les effets termines
+	if "Seasoned" in effects :
+		var idx = effects.find("Seasoned")
+		effect_timers[idx] = 0
+		log.add(get_parent().log_name + " is well seasoned, +" + str(effect_strength[idx])+ " damages")
+		new_damages += effect_strength[idx]
+		
+	if "Quick" in effects :
+		var idx = effects.find("Quick")
+		effect_timers[idx] -= 1
+		if randf() > effect_strength[idx]/100.0 :
+			log.add(get_parent().log_name + " dodged the attack !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+			new_damages = 0
+	update_effects()
+	return new_damages
+
+
+func clear_combat_effects() :
+	for effect in ["Strong", "Weak", "Basic"] :
+		if not effect in effects : continue
+		effect_timers[effects.find(effect)] = 0
+	update_effects()
