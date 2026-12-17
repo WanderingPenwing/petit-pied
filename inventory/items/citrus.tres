@@ -10,4 +10,6 @@ texture = ExtResource("2_hdx35")
 description = "Citrus"
 weapon = false
 consumed_effect = 3
+strength = 0.5
+duration = 4.0
 metadata/_custom_type_script = "uid://besj778lacvif"

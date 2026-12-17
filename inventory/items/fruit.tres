@@ -10,4 +10,6 @@ texture = ExtResource("2_xp51c")
 description = "Pear"
 weapon = false
 consumed_effect = 1
+strength = 20.0
+duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

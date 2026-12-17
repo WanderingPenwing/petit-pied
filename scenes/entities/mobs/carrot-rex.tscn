@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://n17v305xigdc"]
+[gd_scene load_steps=7 format=3 uid="uid://n17v305xigdc"]
 
 [ext_resource type="Texture2D" uid="uid://faoxw7br8dfp" path="res://assets/ennemies/t-rex.png" id="1_s6a1b"]
 [ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_liapd"]
 [ext_resource type="Resource" uid="uid://de0l0ms8ibhth" path="res://inventory/items/fruit.tres" id="3_liapd"]
+[ext_resource type="Resource" uid="uid://dl642mcwuyyse" path="res://inventory/items/mushroom.tres" id="3_mwx5a"]
 [ext_resource type="Script" uid="uid://cewjdswqh6dbq" path="res://scenes/entities/mob_resource.gd" id="3_s6a1b"]
 
 [sub_resource type="Resource" id="Resource_liapd"]
@@ -10,12 +11,13 @@ script = ExtResource("3_s6a1b")
 name = "Carrot-rex"
 base_texture = ExtResource("1_s6a1b")
 attack_texture = ExtResource("1_s6a1b")
-health = 5.0
+health = 50.0
 blunting = 0
 cutting = 2
 piercing = 1
 dropped_item = ExtResource("3_liapd")
 dropped_quantity = 1
+attack_item = ExtResource("3_mwx5a")
 attack_damage = 10.0
 attacks_before_item = -1
 metadata/_custom_type_script = "uid://cewjdswqh6dbq"

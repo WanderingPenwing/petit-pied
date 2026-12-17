@@ -62,8 +62,11 @@ func _process(delta: float) -> void:
 			# voir res://inventory/inventory_item.gd pour l'implementation de use()
 			# le if sert a verifier que l'item a bien ete utilise avant de l'enlever
 			if items[hovering].use(player_effect_component, get_tree().get_first_node_in_group("ennemy_effect_component")) :
-				log.add("Ate " + items[hovering].name) # voir res://scenes/ui/log.gd pour l'implementation du log texte
 				drop(items[hovering], 1)
+				if State.current == State.COMBAT_INVENTORY : # si on est en combat on passe au tour du mob
+					hint.position = Vector2(-200, 0)
+					get_parent().get_parent().hide()
+					get_tree().get_first_node_in_group("ennemy").mob_attack()
 	
 	elif holding != -1 : # si on tient quelque chose
 		mouse_slot.position = Vector2(canvas.mouse_pos) - Vector2(12, 12) # on met a jour la position du slot qui suit la souris

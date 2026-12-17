@@ -34,7 +34,8 @@ func _on_body_entered(body: Node3D) -> void:
 		# lance l'animation de demarrage de combat (voir res://scenes/ui/ui.gd)
 		ui.start_combat_anim(stats.base_texture)
 		get_parent().hide() # on cache le mob 3d
-
+		$effect_component.add_to_group("ennemy_effect_component") # on rend l'effect component public
+		self.add_to_group("ennemy")
 
 func compute_resistance(item: InvItem) :
 	# selon l'arme utilise on renvoit la bonne stat (0 = resistant, 1 = neutre , 2 = faible)
@@ -49,20 +50,21 @@ func left_attack() :
 	if not in_combat : return # c'est pas pour nous l'event
 	var resistance = compute_resistance(inventory.items[0]) #index 0 c'est le slot arme gauche, voir res://inventory/inventory_grid.gd
 	log.add(inventory.items[0].name + " attack" + ATTACK_HINTS[resistance]) # voir res://scenes/ui/log.gd pour l'implementation du log texte
-	hurt(2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
-	if health > 0 :
-		mob_attack() # si on est encore en vie on replique
+	hurt(10*2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
+	mob_attack() # si on est encore en vie on replique
 
 func right_attack() :
 	if not in_combat : return # c'est pas pour nous l'event
 	var resistance = compute_resistance(inventory.items[1]) # index 1 c'est le slot arme droite, voir res://inventory/inventory_grid.gd
 	log.add(inventory.items[1].name + " attack" + ATTACK_HINTS[resistance]) # voir res://scenes/ui/log.gd pour l'implementation du log texte
-	hurt(2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
-	if health > 0 :
-		mob_attack() # si on est encore en vie on replique
+	hurt(10*2**(resistance -1)) # 0.5 si resistant, 1 si neutre, 2 si faible
+	mob_attack() # si on est encore en vie on replique
 
 func mob_attack() :
+	# attaque du monstre
+	if health <= 0 : return
 	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
+	player_effect_component.end_turn_effect()
 	State.current = State.COMBAT_MOB_TURN
 	$effect_component.start_turn_effect()
 	if health <= 0 : return
@@ -88,10 +90,14 @@ func damage_player() :
 func end_attack() :
 	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	if State.current == State.DEAD : return
+	$effect_component.end_turn_effect()
+	player_effect_component.start_turn_effect()
 	State.current = State.COMBAT_PLAYER_TURN
 
-func hurt(amount:int) :
+func hurt(amount:float) :
 	health -= amount
+	if health < 0.5*stats.health :
+		ui.mob_splatter()
 	if health <= 0 :
 		log.add(stats.name + " defeated !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(stats.dropped_item, stats.dropped_quantity)
@@ -100,3 +106,10 @@ func hurt(amount:int) :
 
 func heal(amount:float) :
 	health = max(stats.health, health + amount)
+
+func escape_combat() :
+	# appele quand le joueur fuit un combat
+	self.remove_from_group("ennemy")
+	$effect_component.remove_from_group("ennemy_effect_component")
+	in_combat = false
+	get_parent().show()

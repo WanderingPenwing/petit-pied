@@ -11,6 +11,6 @@ description = "the spawn of the mightiest of creatures
 (it makes an excellent omelet)"
 weapon = false
 consumed_effect = 1
-strength = 0.0
+strength = 25.0
 duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

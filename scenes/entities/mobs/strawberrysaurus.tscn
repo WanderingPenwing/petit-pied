@@ -12,14 +12,14 @@ script = ExtResource("3_gjhpe")
 name = "Strawberrysaurus"
 base_texture = ExtResource("1_gjhpe")
 attack_texture = ExtResource("3_1gi1v")
-health = 10.0
+health = 100.0
 blunting = 2
 cutting = 0
 piercing = 0
 dropped_item = ExtResource("3_r8s6t")
 dropped_quantity = 1
 attack_item = ExtResource("3_jwa2n")
-attack_damage = 2.0
+attack_damage = 5.0
 attacks_before_item = 6
 metadata/_custom_type_script = "uid://cewjdswqh6dbq"
 

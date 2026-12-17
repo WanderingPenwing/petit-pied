@@ -10,6 +10,6 @@ texture = ExtResource("2_lr8rb")
 description = "A big borger ! I feel so full just looking at it... HA ! Just kidding !"
 weapon = false
 consumed_effect = 1
-strength = 0.0
+strength = 100.0
 duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

@@ -31,13 +31,20 @@ func update_stock() :
 	$box/label1.set("theme_override_colors/font_color", Color.WHITE)
 	$box/label3.set("theme_override_colors/font_color", Color.WHITE)
 	
-	# si on a pas assez de l'ingredient 1
+	# check si on a pas assez de l'ingredient 1
 	if not inventory.has(recipe.ingredient1, recipe.ingredient1_number) : # demande a l'inventaire (res://inventory/inventory_grid.gd)
 		$box/label1.set("theme_override_colors/font_color", LACKS_ITEM_COLOR)
 		possible = false
 	
-	# si on a pas assez de l'ingredient 2
-	if not inventory.has(recipe.ingredient2, recipe.ingredient2_number) : # demande a l'inventaire (res://inventory/inventory_grid.gd) 
+	# check si on a pas assez de l'ingredient 2
+	var ingredient2_in_stock = false
+	if recipe.ingredient1.name == recipe.ingredient2.name : # si cest 2 fois le meme ingredient on regarde la quantitee totale
+		print(recipe.result.name, " same ing ?")
+		ingredient2_in_stock = inventory.has(recipe.ingredient1, recipe.ingredient1_number + recipe.ingredient2_number)
+	else : # sinon check normal
+		ingredient2_in_stock = inventory.has(recipe.ingredient2, recipe.ingredient2_number)
+	
+	if not ingredient2_in_stock :
 		$box/label3.set("theme_override_colors/font_color", LACKS_ITEM_COLOR)
 		possible = false
 

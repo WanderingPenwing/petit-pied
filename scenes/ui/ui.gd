@@ -2,6 +2,7 @@ extends Node2D
 
 ## GERES LES ANIMATIONS DE L'INTERFACE
 
+@onready var log = get_tree().get_first_node_in_group("log")
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
 @onready var hint = get_tree().get_first_node_in_group("hint")
@@ -82,6 +83,7 @@ func start_combat_anim(mob: Texture) :
 	$mob_texture.show()
 	$mob_texture.position = Vector2(2, 0)
 	$mob_texture.rotation = 0
+	$mob_texture/splatter.hide()
 	
 	# 0 c'est le slot arme gauche, 1 c'est le slot arme droite
 	var hands = [$left_hand/weapon, $right_hand/weapon]
@@ -106,6 +108,12 @@ func start_combat_anim(mob: Texture) :
 	tween.tween_callback($left_attack_button.show)
 	tween.tween_callback($right_attack_button.show)
 
+func mob_splatter() :
+	# affiche les tache de sang quand le mob est a moins de 50% de sa vie
+	$mob_texture/splatter.show()
+	$mob_texture/splatter.size = Vector2(120, 120)
+	var tween = get_tree().create_tween()
+	tween.tween_property($mob_texture/splatter, "size", Vector2(100, 100), 0.2)
 
 func end_combat_anim() :
 	# animation de fin de combat
@@ -197,3 +205,38 @@ func _on_right_attack_clicked() -> void:
 	tween.tween_property($right_hand, "rotation", 0, 0.2)
 	tween.parallel().tween_property($right_hand, "position", Vector2(112, 87), 0.2)
 	tween.tween_callback($right_attack_button.enable)
+
+
+func _on_flee_button_clicked() -> void:
+	# fuite du joueur
+	if not State.current in [State.COMBAT_INVENTORY, State.COMBAT_PLAYER_TURN] :
+		# si on est pas en combat, on recule
+		player.move_player("ui_down")
+		return
+	if State.food <= 50 : 
+		log.add("Need at least half the stamina to flee...")
+		return # on verifie que le joueur a assez de stamina
+	State.tire(50) # on retire 50 de stamina
+	log.add("Player fled combat")
+	
+	#on cache les boutons
+	$left_attack_button.hide()
+	$right_attack_button.hide()
+	$mob_texture.hide()
+	
+	# on dit au mob adversaire de se reset
+	get_tree().get_first_node_in_group("ennemy").escape_combat()
+	
+	var tween = get_tree().create_tween()
+	# animation on fait revenir le joueur sur sa case
+	tween.tween_property(player, "position", player.last_pos, 0.4)
+	player.update_2d_pos(player.last_pos - player.position)
+	
+	# animation des mains qui range les armes
+	tween.parallel().tween_property($right_hand, "position:y", 240, 0.4)
+	tween.parallel().tween_property($left_hand, "position:y", 240, 0.4)
+	tween.tween_callback($left_hand/weapon.hide)
+	tween.tween_callback($right_hand/weapon.hide)
+	tween.tween_property($left_hand, "position:y", 72, 0.4)
+	tween.parallel().tween_property($right_hand, "position:y", 72, 0.4)
+	tween.tween_callback(end_combat_state)

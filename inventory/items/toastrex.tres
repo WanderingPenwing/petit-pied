@@ -10,6 +10,6 @@ texture = ExtResource("2_4vdyw")
 description = "A delicious toast made with CarroTrex eggs, perfectly seasoned !"
 weapon = false
 consumed_effect = 2
-strength = 0.0
+strength = 25.0
 duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

@@ -7,6 +7,7 @@ const SPEED = 3.0
 var anim_time: float = 0.2
 var anim_cooldown: float = 0
 var input_buffer: String = "" # input buffering
+var last_pos = Vector3(0, 0, 0)
 
 signal moved(Vector2i)
 
@@ -34,10 +35,16 @@ func _physics_process(delta: float) -> void:
 		move = input_buffer # sinon on vide le buffer
 		input_buffer = ""
 	
+	move_player(move)
+
+
+func move_player(move: String) :
+	# on le fait dans une fonction a part pour que d'autres trucs puisse bouger le joueur (genre le bouton fuite)
+	
 	if move == "" :
 		return
 	
-	anim_cooldown = anim_time*1.1 # un peu de marge
+	anim_cooldown = anim_time*1.1 # on reset le cooldown avec un peu de marge
 	
 	if move in ["ui_left", "ui_right"] : # on tourne
 		var tween = get_tree().create_tween()
@@ -58,8 +65,9 @@ func _physics_process(delta: float) -> void:
 			step = Vector3(1, 0, 0)
 		
 		var new_pos = position + transform.basis * step
-		if valid_pos(new_pos) : # si on peut bouger sur la position potentielle
-			# on anime le mouvement 
+		# on anime le mouvement 
+		if valid_pos(new_pos) :
+			last_pos = self.position
 			var tween = get_tree().create_tween()
 			tween.tween_property(self, "position", new_pos, anim_time)
 			

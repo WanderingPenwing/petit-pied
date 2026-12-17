@@ -6,11 +6,12 @@ extends Node
 @onready var mob_combat_texture = get_tree().get_first_node_in_group("mob_combat_texture")
 
 var effects: Array[String] = []
-var effect_timers: Array[int] = [] # compteur de temps, peut etre nombre de round, nombre de combats, etc... selon l'effet
-var effect_strength: Array[int] = []
+var effect_timers: Array[float] = [] # compteur de temps, peut etre nombre de round, nombre de combats, etc... selon l'effet
+var effect_strength: Array[float] = []
 
 func add_effect(effect: String, strength: float, duration: float) :
 	# ajoute un effet, utilise par res://inventory/inventory_item.gd
+	log.add(get_parent().log_name + " got " + effect + " " + str(strength))
 	
 	if effect == "Cleansed" :
 		for bad_effect in ["Poison", "Burning", "Weak", "Tendered", "Seasoned", "Basic"] :
@@ -22,7 +23,7 @@ func add_effect(effect: String, strength: float, duration: float) :
 		return
 	
 	if effect == "Heal" :
-		get_parent().heal(strength) 
+		get_parent().heal(strength)
 		# voir res://scenes/state.gd et res://scenes/entities/mob_component.gd pour les implementations de heal
 		return
 	
@@ -37,6 +38,16 @@ func add_effect(effect: String, strength: float, duration: float) :
 		effect_timers.append(duration)
 		effect_strength.append(strength)
 
+func update_effects() :
+	var i = 0
+	while i < len(effects) :
+		if effect_timers[i] <= 0 :
+			log.add("End of the " + effects[i] + " effect")
+			effects.pop_at(i)
+			effect_strength.pop_at(i)
+			effect_timers.pop_at(i)
+		else :
+			i += 1
 
 func start_turn_effect() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent en debut de tour
@@ -46,16 +57,31 @@ func start_turn_effect() :
 		# voir res://scenes/state.gd et res://scenes/entities/mob_component.gd pour les implementations de hurt
 		effect_timers[idx] -= 1 # on reduit le compteur
 		# on affiche que le parent a recut des ticks de poison
-		log.add(get_parent().log_name + " took " + str(effect_strength) + " poison damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+		log.add(get_parent().log_name + " took " + str(effect_strength[idx]) + " poison damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+	
+	update_effects() # enleve les effets termines
+
 
 func end_turn_effect() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent en fin de tour
-	pass
+	if "Burning" in effects :
+		var idx = effects.find("Burning")
+		get_parent().hurt(effect_strength[idx]) # on applique les degats
+		# voir res://scenes/state.gd et res://scenes/entities/mob_component.gd pour les implementations de hurt
+		effect_timers[idx] -= 1 # on reduit le compteur
+		# on affiche que le parent a recut des ticks de poison
+		log.add(get_parent().log_name + " took " + str(effect_strength[idx]) + " burn damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+	
+	update_effects() # enleve les effets termines
+
 
 func damaged_effect() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent quand l'entitee prend un degat
-	pass
+	
+	update_effects() # enleve les effets termines
+
 
 func attack_effect() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent quand l'entitee attaque
-	pass
+	
+	update_effects() # enleve les effets termines
