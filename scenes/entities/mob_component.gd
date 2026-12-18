@@ -5,6 +5,7 @@ extends Area3D
 
 const HURT_SOUND = preload("res://assets/sound/hurt_mob.wav")
 const DEATH_SOUND = preload("res://assets/sound/death.wav")
+const COMBAT_MUSIC = preload("res://assets/sound/music/combat_song.wav")
 @export var roar_sound: AudioStream
 
 @export var stats: MobStats # stats de nous
@@ -32,6 +33,8 @@ func _ready() :
 func _on_body_entered(body: Node3D) -> void:
 	# quand on detecte un truc
 	if body.is_in_group("player") : # si c'est le joueur alors on demarre un combat
+		SoundsManager.clear_music()
+		SoundsManager.play_sound(COMBAT_MUSIC, "Music", false, 1.5, SoundsManager, true, true)
 		log.add("It's dinner time !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		in_combat = true # pour savoir si c'est nous qui somme en combat (touts es mobs recoivent les events)
 		attack_number = 0 # pour compter les attaques avant un un effet de bouffe
@@ -122,23 +125,27 @@ func hurt(amount:float) :
 		ui.mob_splatter()
 	if health <= 0 :
 		SoundsManager.play_sound(DEATH_SOUND, "Sfx", true, 3)
-		player_effect_component.clear_combat_effects()
-		player_effect_component.end_turn_effects()
 		log.add(stats.name + " defeated !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(stats.dropped_item, stats.dropped_quantity)
-		effects_container.update_effects_list([], [])
+		end_combat()
 		self.queue_free()
 		ui.end_combat_anim()
 
 func heal(amount:float) :
 	health = max(stats.health, health + amount)
 
-func escape_combat() :
-	# appele quand le joueur fuit un combat
+func end_combat() :
 	player_effect_component.clear_combat_effects()
+	player_effect_component.end_turn_effects()
+	effects_container.clear()
 	$effect_component.clear_combat_effects()
-	effects_container.update_effects_list([], [])
 	self.remove_from_group("ennemy")
 	$effect_component.remove_from_group("ennemy_effect_component")
 	in_combat = false
+	SoundsManager.clear_music()
+	SoundsManager.play_sound(SoundsManager.Music, "Music", false, 1.5, SoundsManager, true, true)
+
+func escape_combat() :
+	# appele quand le joueur fuit un combat
 	get_parent().show()
+	end_combat()

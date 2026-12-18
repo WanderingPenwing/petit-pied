@@ -21,10 +21,12 @@ func _ready() -> void:
 	for child in get_children() :
 		child.queue_free()
 
-
-func update_effects_list(effects: Array[String], effect_timers: Array[float]) :
+func clear() :
 	for child in get_children() :
 		child.queue_free()
+
+func update_effects_list(effects: Array[String], effect_timers: Array[float]) :
+	clear()
 	
 	for i in range(len(effects)) :
 		var slot = EFFECT_SLOT.instantiate()

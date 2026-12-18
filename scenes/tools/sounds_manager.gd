@@ -5,11 +5,10 @@ extends Node
 const player : Resource = preload('res://scenes/tools/default_sound_player.tscn')
 const player_3d : Resource = preload('res://scenes/tools/3d_sound_player.tscn')
 
-const Music : Resource = preload("res://assets/sound/happy_adveture.mp3")
+const Music : Resource = preload("res://assets/sound/music/songv1 (1).wav")
 
 func _ready() -> void:
 	play_sound(Music, "Music", false, 1.5, self, true, true)
-
 
 
 func play_sound(audio : AudioStream, bus : String = "Master", randomize_sound: bool = false, volume : float = 1.0, parent : Node = self, fade_in : bool = false, loop : bool = false) -> void :
