@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dysll3hxxbwrg"]
+
+[ext_resource type="PackedScene" uid="uid://dkgwq1e3upnrs" path="res://scenes/ui/effect.tscn" id="1_eexwb"]
+[ext_resource type="Script" uid="uid://dgawp8osoaohk" path="res://scenes/ui/effects_container.gd" id="1_ewtav"]
+
+[node name="effects_container" type="GridContainer"]
+offset_right = 89.0
+offset_bottom = 38.0
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 5
+script = ExtResource("1_ewtav")
+
+[node name="effect" parent="." instance=ExtResource("1_eexwb")]
+layout_mode = 2
+
+[node name="effect2" parent="." instance=ExtResource("1_eexwb")]
+layout_mode = 2
+
+[node name="effect3" parent="." instance=ExtResource("1_eexwb")]
+layout_mode = 2

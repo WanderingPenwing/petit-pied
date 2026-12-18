@@ -2,6 +2,9 @@ extends Node
 
 ## GERE L'ETAT GLOBAL DU JEU
 
+const HURT_SOUND = preload("res://assets/sound/hurt_player.wav")
+const SCROLL_SOUND = preload("res://assets/sound/page.wav")
+
 const INTRO = -1
 const EXPLORING = 0
 const INVENTORY = 1
@@ -18,6 +21,7 @@ var current = INTRO # on demarre a l'intro lol
 var health: float = 100
 var food: float = 100
 var log_name = "Player" # pour gerer les effets, voir res://scenes/entities/effect_component.gd
+var effects_container: Node
 
 
 func _input(event: InputEvent) -> void:
@@ -25,13 +29,16 @@ func _input(event: InputEvent) -> void:
 	if current != INTRO : return
 	if event is InputEventKey or event is InputEventMouseButton :
 		get_tree().get_first_node_in_group("intro").hide()
+		SoundsManager.play_sound(SCROLL_SOUND, "Sfx", false, 0.7)
 		current = EXPLORING
+		effects_container = get_tree().get_first_node_in_group("player_effects_container")
 
 
 func hurt(damage: float) :
 	# applique de degats au joueur, utilise par les mobs (res://scenes/entities/mob_component.gd)
 	# et par les effets res://scenes/entities/effect_component.gd
 	health -= damage
+	SoundsManager.play_sound(HURT_SOUND, "Sfx", true)
 	if health <= 0 : # FIIIIIIINNNNN
 		get_tree().get_first_node_in_group("log").add("You died ! Game Over...")
 		health = 0

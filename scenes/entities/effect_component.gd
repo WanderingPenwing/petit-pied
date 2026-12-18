@@ -37,6 +37,7 @@ func add_effect(effect: String, strength: float, duration: float) :
 		effects.append(effect)
 		effect_timers.append(duration)
 		effect_strength.append(strength)
+	get_parent().effects_container.update_effects_list(effects, effect_timers)
 
 func update_effects() :
 	var i = 0
@@ -48,6 +49,8 @@ func update_effects() :
 			effect_timers.pop_at(i)
 		else :
 			i += 1
+	
+	get_parent().effects_container.update_effects_list(effects, effect_timers)
 
 func start_turn_effect() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent en debut de tour

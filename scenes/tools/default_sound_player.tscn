@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dd27k08m2uayh"]
+
+[ext_resource type="Script" uid="uid://eg3b8yycyy1i" path="res://scenes/tools/default_sound_player.gd" id="1_56qys"]
+
+[node name="DefaultSoundPlayer" type="AudioStreamPlayer"]
+script = ExtResource("1_56qys")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

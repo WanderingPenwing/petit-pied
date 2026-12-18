@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk8jxfxptt7he"]
+
+[ext_resource type="Script" uid="uid://ilfwfio27i1p" path="res://3d_sound_player.gd" id="1_ov1cf"]
+
+[node name="3DSoundPlayer" type="AudioStreamPlayer3D"]
+script = ExtResource("1_ov1cf")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

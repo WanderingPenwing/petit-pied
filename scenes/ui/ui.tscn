@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=48 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://brbvgyj5487gk" path="res://assets/ui/hands/left_thumb.png" id="4_7ygsn"]
 [ext_resource type="Script" uid="uid://dvkyqcf6gtslm" path="res://scenes/ui/log.gd" id="4_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://xra5r7mjsumn" path="res://assets/ui/combat/splatter.png" id="4_ydrdt"]
+[ext_resource type="PackedScene" uid="uid://dysll3hxxbwrg" path="res://scenes/ui/effects_container.tscn" id="5_67jad"]
 [ext_resource type="Texture2D" uid="uid://dtt07aw3vnhj3" path="res://assets/map/editor.png" id="5_pfayw"]
 [ext_resource type="Script" uid="uid://wieqkaydxg1g" path="res://scenes/ui/minimap.gd" id="6_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://cskkl6cfpu3k3" path="res://assets/ui/hands/right_thumb.png" id="6_272wc"]
@@ -150,6 +151,15 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_ydrdt")
+
+[node name="MarginContainer" type="MarginContainer" parent="mob_texture"]
+layout_mode = 0
+offset_right = 221.0
+offset_bottom = 41.0
+
+[node name="mob_effects_container2" parent="mob_texture/MarginContainer" groups=["mob_effects_container"] instance=ExtResource("5_67jad")]
+layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="left_hand" type="Sprite2D" parent="."]
 texture_filter = 1
@@ -488,6 +498,12 @@ visible = false
 position = Vector2(112, 71)
 scale = Vector2(0.619792, 0.619792)
 texture = ExtResource("23_26a3v")
+
+[node name="player_effects_container" parent="." groups=["player_effects_container"] instance=ExtResource("5_67jad")]
+offset_left = 231.0
+offset_top = 43.0
+offset_right = 320.0
+offset_bottom = 81.0
 
 [connection signal="clicked" from="left_attack_button" to="." method="_on_left_attack_clicked"]
 [connection signal="clicked" from="right_attack_button" to="." method="_on_right_attack_clicked"]

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkgwq1e3upnrs"]
+
+[ext_resource type="Texture2D" uid="uid://dwsuxui14ixk6" path="res://assets/ui/effects/burning.png" id="1_e6gab"]
+[ext_resource type="Texture2D" uid="uid://btiqge753hkfc" path="res://assets/ui/effects/3.png" id="2_71wqd"]
+
+[node name="effect" type="MarginContainer"]
+offset_right = 14.0
+offset_bottom = 14.0
+
+[node name="effect" type="TextureRect" parent="."]
+layout_mode = 2
+texture = ExtResource("1_e6gab")
+stretch_mode = 3
+
+[node name="number" type="TextureRect" parent="."]
+layout_mode = 2
+texture = ExtResource("2_71wqd")
+stretch_mode = 3

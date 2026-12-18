@@ -2,6 +2,7 @@ extends ColorRect
 
 ## MON BOUTON CUSTOM
 
+const CLICKD_SOUND = preload("res://assets/sound/select.wav")
 const CLICKED_ANIM = 0.1
 
 var mouse_pos: Vector2 = Vector2(0, 0)
@@ -27,6 +28,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("click") and hovered and enabled :
 		# on transmet l'event
 		clicked.emit()
+		SoundsManager.play_sound(CLICKD_SOUND, "Sfx", false, 0.2)
 		# on anime le bouton pour faire l'effet du click
 		self.color = base_color
 		var tween = get_tree().create_tween()

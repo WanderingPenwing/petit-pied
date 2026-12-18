@@ -3,11 +3,15 @@ extends Area3D
 ## GERE LE COMBAT AVEC UN MOB
 # (detection du joueur puis combat), script d'un noeud a mettre dans les mobs
 
+const HURT_SOUND = preload("res://assets/sound/hurt_mob.wav")
+const DEATH_SOUND = preload("res://assets/sound/death.wav")
+
 @export var stats: MobStats # stats de nous
 @onready var log = get_tree().get_first_node_in_group("log")
 @onready var ui = get_tree().get_first_node_in_group("ui")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
 @onready var player_effect_component = get_tree().get_first_node_in_group("player_effect_component")
+@onready var effects_container = get_tree().get_first_node_in_group("mob_effects_container")
 
 const ATTACK_HINTS: Array[String] = [", it is not very effective...", "", ", it is very effective !"]
 var in_combat: bool = false
@@ -102,9 +106,11 @@ func end_attack() :
 
 func hurt(amount:float) :
 	health -= amount
+	SoundsManager.play_sound(HURT_SOUND, "Sfx", true)
 	if health < 0.5*stats.health :
 		ui.mob_splatter()
 	if health <= 0 :
+		SoundsManager.play_sound(DEATH_SOUND, "Sfx", true)
 		player_effect_component.clear_combat_effects()
 		log.add(stats.name + " defeated !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(stats.dropped_item, stats.dropped_quantity)

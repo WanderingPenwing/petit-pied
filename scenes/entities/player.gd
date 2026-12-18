@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 ## GERE LE MOUVEMENT 3D DU JOUEUR
 
+const JUMP_SOUND = preload("res://assets/sound/jump.wav")
 const SPEED = 3.0
 
 var anim_time: float = 0.2
@@ -67,6 +68,7 @@ func move_player(move: String) :
 		var new_pos = position + transform.basis * step
 		# on anime le mouvement 
 		if valid_pos(new_pos) :
+			SoundsManager.play_sound(JUMP_SOUND,"Sfx", true, 0.3)
 			last_pos = self.position
 			var tween = get_tree().create_tween()
 			tween.tween_property(self, "position", new_pos, anim_time)
