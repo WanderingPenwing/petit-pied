@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://bat7kj668scmf"]
+[gd_scene format=4 uid="uid://bat7kj668scmf"]
 
 [ext_resource type="PackedScene" uid="uid://b0ys1x0eulngr" path="res://scenes/env/world.tscn" id="1_dydvt"]
 [ext_resource type="Material" uid="uid://d3gd0aal6i8av" path="res://scenes/env/view_shader.tres" id="1_n61ef"]
@@ -28,11 +28,12 @@ texture_region_size = Vector2i(8, 8)
 tile_size = Vector2i(8, 8)
 sources/0 = SubResource("TileSetAtlasSource_n61ef")
 
-[node name="game" type="Node2D"]
+[node name="game" type="Node2D" unique_id=1410020407]
+position = Vector2(-10, 4)
 
-[node name="game" type="CanvasLayer" parent="."]
+[node name="game" type="CanvasLayer" parent="." unique_id=1385734556]
 
-[node name="canvas" type="TextureRect" parent="game" groups=["canvas"]]
+[node name="canvas" type="TextureRect" parent="game" unique_id=971818471 groups=["canvas"]]
 process_mode = 3
 texture_filter = 1
 texture_repeat = 1
@@ -45,25 +46,25 @@ grow_vertical = 2
 texture = SubResource("ViewportTexture_n61ef")
 script = ExtResource("2_756f3")
 
-[node name="ui_view" type="SubViewport" parent="game"]
+[node name="ui_view" type="SubViewport" parent="game" unique_id=1439976069]
 size = Vector2i(320, 200)
 
-[node name="world_view" type="Sprite2D" parent="game/ui_view"]
+[node name="world_view" type="Sprite2D" parent="game/ui_view" unique_id=1139113421]
 texture_filter = 1
 texture_repeat = 1
 position = Vector2(120, 75)
 texture = SubResource("ViewportTexture_dydvt")
 
-[node name="UI" parent="game/ui_view" instance=ExtResource("2_t2vk4")]
+[node name="UI" parent="game/ui_view" unique_id=1604101340 instance=ExtResource("2_t2vk4")]
 
-[node name="view" type="SubViewport" parent="game"]
+[node name="view" type="SubViewport" parent="game" unique_id=1145855545]
 size = Vector2i(240, 150)
 
-[node name="world" parent="game/view" instance=ExtResource("1_dydvt")]
+[node name="world" parent="game/view" unique_id=1489144737 instance=ExtResource("1_dydvt")]
 
-[node name="stuff" type="CanvasLayer" parent="."]
+[node name="stuff" type="CanvasLayer" parent="." unique_id=1375218417]
 
-[node name="map_layout" type="TileMapLayer" parent="stuff" groups=["map_layout"]]
+[node name="map_layout" type="TileMapLayer" parent="stuff" unique_id=1868902780 groups=["map_layout"]]
 position = Vector2(-158, 77)
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAACAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAABAAAAAAAAAP//AAAAAAAAAAD//wAAAAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAHAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAACAAAAAAD+/wEAAAABAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAAAAAAAAAAAAAAEAP//AAABAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAP//AAABAAAAAAAAAPz/AAAAAAAAAAD///z/AAAAAAAAAAD+//z/AAAAAAAAAAD+//v/AAADAAAAAAD+//r/AAABAAAAAAD9//r/AAABAAAAAAD8//r/AAABAAAAAAD8//n/AAABAAAAAAD9//n/AAABAAAAAAD+//n/AAABAAAAAAD///n/AAABAAAAAAD///r/AAABAAAAAAAAAPr/AAABAAAAAAAAAPn/AAABAAAAAAAEAAEAAAAEAAAAAAAFAAEAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAAAAAAAAAAAAAAGAAAAAAAFAAAAAAAEAP3/AAAGAAAAAAAGAP3/AAAGAAAAAAAFAP3/AAAAAAAAAAAIAP3/AAADAAAAAAAHAP3/AAAAAAAAAAAJAPz/AAAEAAAAAAAJAP3/AAAEAAAAAAAJAP7/AAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAEAAAAAAAAAP//AAAAAAAAAAD/////AAABAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAAAAAAAAACAAAAAAAHAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAFAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAADAAUAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAYAAAAGAAAAAAAEAAcAAAAGAAAAAAADAAgAAAAEAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAABAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAADAAoAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAsAAAADAAAAAAAEAAwAAAAAAAAAAAADAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAFAA0AAAAAAAAAAAAFAA4AAAAAAAAAAAAFAA8AAAAAAAAAAAAEAA8AAAAAAAAAAAADAA8AAAAAAAAAAAADAA4AAAAAAAAAAAAEAA4AAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_t2vk4")

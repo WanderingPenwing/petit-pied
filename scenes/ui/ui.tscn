@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -11,12 +11,16 @@
 [ext_resource type="Texture2D" uid="uid://xra5r7mjsumn" path="res://assets/ui/combat/splatter.png" id="4_ydrdt"]
 [ext_resource type="PackedScene" uid="uid://dysll3hxxbwrg" path="res://scenes/ui/effects_container.tscn" id="5_67jad"]
 [ext_resource type="Texture2D" uid="uid://dtt07aw3vnhj3" path="res://assets/map/editor.png" id="5_pfayw"]
+[ext_resource type="Texture2D" uid="uid://capcp7mnw5v7a" path="res://assets/ui/effects/animations/anim_poison_damage_player.png" id="6_0xdx3"]
 [ext_resource type="Script" uid="uid://wieqkaydxg1g" path="res://scenes/ui/minimap.gd" id="6_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://cskkl6cfpu3k3" path="res://assets/ui/hands/right_thumb.png" id="6_272wc"]
+[ext_resource type="Texture2D" uid="uid://c1glcxyroe41e" path="res://assets/ui/effects/animations/anim_burning_damage_player.png" id="6_y0kyo"]
 [ext_resource type="Texture2D" uid="uid://lfft1kbgepb6" path="res://assets/ui/inventory.png" id="6_y220t"]
 [ext_resource type="Texture2D" uid="uid://kh6mna7t6sp2" path="res://assets/ui/button_outline.png" id="7_4kltc"]
 [ext_resource type="Script" uid="uid://bmfndfgwj3c2" path="res://inventory/inventory_grid.gd" id="7_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://faoxw7br8dfp" path="res://assets/ennemies/t-rex.png" id="7_7ygsn"]
+[ext_resource type="Texture2D" uid="uid://blegm6fc14whh" path="res://assets/ui/effects/animations/anim_burning_damage_mob.png" id="8_lw3t2"]
+[ext_resource type="Texture2D" uid="uid://jpx1gmudvgg5" path="res://assets/ui/effects/animations/anim_poison_damage_mob.png" id="8_pa3n2"]
 [ext_resource type="PackedScene" uid="uid://dypq0as3055nc" path="res://inventory/hover.tscn" id="11_4kltc"]
 [ext_resource type="Texture2D" uid="uid://hhuxsdoqpeb7" path="res://assets/ui/kiss.png" id="11_fv78h"]
 [ext_resource type="PackedScene" uid="uid://djcv0uk2pi3wr" path="res://inventory/inventory_slot.tscn" id="12_hl07w"]
@@ -38,6 +42,376 @@
 [ext_resource type="Texture2D" uid="uid://bohni0bfp45h5" path="res://assets/ui/health_bar/empty.png" id="32_knhlc"]
 [ext_resource type="Texture2D" uid="uid://dqtotvcg4gia" path="res://assets/ui/health_bar/full.png" id="33_o2sfg"]
 [ext_resource type="Texture2D" uid="uid://s8em55lykyvm" path="res://assets/ui/health_bar/full_food.png" id="34_o2sfg"]
+
+[sub_resource type="Animation" id="Animation_y0kyo"]
+resource_name = "anim_poison_damage_player"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pa3n2"]
+_data = {
+&"anim_poison_damage_player": SubResource("Animation_y0kyo")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa3n2"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(0, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrs2h"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(223, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vkjh"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(446, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcnx2"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(669, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1434a"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(892, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiasp"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(1115, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hy8im"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(1338, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwd52"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(1561, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8xpw"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(1784, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o31fj"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(2007, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1tbm"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(2230, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sould"]
+atlas = ExtResource("6_y0kyo")
+region = Rect2(2453, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lw3t2"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(0, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odea8"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(223, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puycq"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(446, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7igw"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(669, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxwg8"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(892, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcuwi"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(1115, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2adqd"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(1338, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcaq3"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(1561, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vftb"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(1784, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyxrf"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(2007, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3gkt"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(2230, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovbcf"]
+atlas = ExtResource("6_0xdx3")
+region = Rect2(2453, 0, 223, 143)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mrs2h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa3n2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrs2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vkjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcnx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1434a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiasp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hy8im")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwd52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8xpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o31fj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1tbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sould")
+}],
+"loop": false,
+"name": &"anim_burning_damage_player",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lw3t2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odea8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puycq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7igw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxwg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcuwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2adqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcaq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vftb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyxrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3gkt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovbcf")
+}],
+"loop": false,
+"name": &"anim_poison_damage_player",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88txi"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(0, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2e38"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(223, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix805"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(446, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukkee"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(669, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4tbw"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(892, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm473"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(1115, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xtsj"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(1338, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx4f8"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(1561, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liqdh"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(1784, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpo4u"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(2007, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6uqg"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(2230, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quyhp"]
+atlas = ExtResource("8_lw3t2")
+region = Rect2(2453, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp37x"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(0, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jta2t"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(223, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1ei5"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(446, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kagxr"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(669, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_823xw"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(892, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ub5jt"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(1115, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brfj3"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(1338, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs1s7"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(1561, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3qqx"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(1784, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ueqsl"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(2007, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnxsu"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(2230, 0, 223, 143)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0l05f"]
+atlas = ExtResource("8_pa3n2")
+region = Rect2(2453, 0, 223, 143)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0xdx3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88txi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2e38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ix805")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukkee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4tbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lm473")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xtsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx4f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_liqdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpo4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6uqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quyhp")
+}],
+"loop": false,
+"name": &"anim_burning_damage_mob",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp37x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jta2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1ei5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kagxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_823xw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ub5jt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brfj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs1s7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3qqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ueqsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnxsu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0l05f")
+}],
+"loop": false,
+"name": &"anim_poison_damage_mob",
+"speed": 10.0
+}]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
 texture = ExtResource("5_pfayw")
@@ -77,10 +451,10 @@ VScrollBar/styles/scroll = SubResource("StyleBoxFlat_67jad")
 _data = [Vector2(0.00280112, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="UI" type="Node2D" groups=["ui"]]
+[node name="UI" type="Node2D" unique_id=2073899826 groups=["ui"]]
 script = ExtResource("1_g5kmx")
 
-[node name="mob_texture" type="TextureRect" parent="." groups=["mob_combat_texture"]]
+[node name="mob_texture" type="TextureRect" parent="." unique_id=732374038 groups=["mob_combat_texture"]]
 visible = false
 texture_filter = 1
 offset_left = 2.0
@@ -90,7 +464,7 @@ texture = ExtResource("7_7ygsn")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="particles" type="CPUParticles2D" parent="mob_texture"]
+[node name="particles" type="CPUParticles2D" parent="mob_texture" unique_id=1506569140]
 position = Vector2(109, 80)
 emitting = false
 lifetime = 0.7
@@ -105,7 +479,7 @@ scale_amount_min = 5.0
 scale_amount_max = 20.0
 color = Color(0.47, 0.170218, 0.0517, 1)
 
-[node name="food_texture" type="TextureProgressBar" parent="mob_texture"]
+[node name="food_texture" type="TextureProgressBar" parent="mob_texture" unique_id=847176303]
 visible = false
 layout_mode = 0
 offset_left = 84.0
@@ -118,7 +492,7 @@ value = 100.0
 fill_mode = 3
 texture_progress = ExtResource("3_yy7ol")
 
-[node name="particles" type="CPUParticles2D" parent="mob_texture/food_texture"]
+[node name="particles" type="CPUParticles2D" parent="mob_texture/food_texture" unique_id=623011436]
 position = Vector2(12.5, 5)
 scale = Vector2(0.5, 0.5)
 emitting = false
@@ -135,7 +509,7 @@ scale_amount_min = 5.0
 scale_amount_max = 10.0
 color = Color(0.47, 0.170218, 0.0517, 1)
 
-[node name="splatter" type="TextureRect" parent="mob_texture"]
+[node name="splatter" type="TextureRect" parent="mob_texture" unique_id=2062575193]
 visible = false
 modulate = Color(0.47, 0.170218, 0.0517, 1)
 layout_mode = 1
@@ -152,31 +526,44 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_ydrdt")
 
-[node name="MarginContainer" type="MarginContainer" parent="mob_texture"]
+[node name="MarginContainer" type="MarginContainer" parent="mob_texture" unique_id=535358971]
 layout_mode = 0
 offset_right = 221.0
 offset_bottom = 41.0
 
-[node name="mob_effects_container2" parent="mob_texture/MarginContainer" groups=["mob_effects_container"] instance=ExtResource("5_67jad")]
+[node name="mob_effects_container2" parent="mob_texture/MarginContainer" unique_id=1616620001 groups=["mob_effects_container"] instance=ExtResource("5_67jad")]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="left_hand" type="Sprite2D" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=994622285]
+libraries/ = SubResource("AnimationLibrary_pa3n2")
+
+[node name="anim_player" type="AnimatedSprite2D" parent="AnimationPlayer" unique_id=846583945 groups=["anim_player"]]
+position = Vector2(112, 72)
+sprite_frames = SubResource("SpriteFrames_mrs2h")
+animation = &"anim_poison_damage_player"
+
+[node name="anim_mob" type="AnimatedSprite2D" parent="AnimationPlayer" unique_id=925950858 groups=["anim_mob"]]
+position = Vector2(112, 72)
+sprite_frames = SubResource("SpriteFrames_0xdx3")
+animation = &"anim_poison_damage_mob"
+
+[node name="left_hand" type="Sprite2D" parent="." unique_id=147696544]
 texture_filter = 1
 position = Vector2(112, 87)
 texture = ExtResource("26_qhbcy")
 
-[node name="weapon" type="Sprite2D" parent="left_hand"]
+[node name="weapon" type="Sprite2D" parent="left_hand" unique_id=1277796574]
 visible = false
 position = Vector2(2, 0)
 rotation = -3.14159
 scale = Vector2(1, -1)
 texture = ExtResource("3_vnqvi")
 
-[node name="LeftThumb" type="Sprite2D" parent="left_hand"]
+[node name="LeftThumb" type="Sprite2D" parent="left_hand" unique_id=1902551367]
 texture = ExtResource("4_7ygsn")
 
-[node name="left_attack_button" parent="." groups=["left_attack"] instance=ExtResource("2_f5cxw")]
+[node name="left_attack_button" parent="." unique_id=1792895428 groups=["left_attack"] instance=ExtResource("2_f5cxw")]
 visible = false
 offset_left = 11.0
 offset_top = 124.0
@@ -184,7 +571,7 @@ offset_right = 43.0
 offset_bottom = 140.0
 state_whitelist = Array[int]([4])
 
-[node name="Label" type="Label" parent="left_attack_button"]
+[node name="Label" type="Label" parent="left_attack_button" unique_id=2098842589]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 4.0
@@ -194,19 +581,19 @@ theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 8
 text = "attack"
 
-[node name="right_hand" type="Sprite2D" parent="."]
+[node name="right_hand" type="Sprite2D" parent="." unique_id=808579840]
 texture_filter = 1
 position = Vector2(112, 87)
 texture = ExtResource("27_khplb")
 
-[node name="weapon" type="Sprite2D" parent="right_hand"]
+[node name="weapon" type="Sprite2D" parent="right_hand" unique_id=207232343]
 visible = false
 texture = ExtResource("3_vnqvi")
 
-[node name="RightThumb" type="Sprite2D" parent="right_hand"]
+[node name="RightThumb" type="Sprite2D" parent="right_hand" unique_id=1377846952]
 texture = ExtResource("6_272wc")
 
-[node name="right_attack_button" parent="." groups=["right_attack"] instance=ExtResource("2_f5cxw")]
+[node name="right_attack_button" parent="." unique_id=1356528243 groups=["right_attack"] instance=ExtResource("2_f5cxw")]
 visible = false
 offset_left = 184.0
 offset_top = 124.0
@@ -214,7 +601,7 @@ offset_right = 216.0
 offset_bottom = 140.0
 state_whitelist = Array[int]([4])
 
-[node name="Label" type="Label" parent="right_attack_button"]
+[node name="Label" type="Label" parent="right_attack_button" unique_id=966469549]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 4.0
@@ -224,12 +611,12 @@ theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 8
 text = "attack"
 
-[node name="Mock" type="Sprite2D" parent="."]
+[node name="Mock" type="Sprite2D" parent="." unique_id=969985597]
 texture_filter = 1
 position = Vector2(160, 100)
 texture = ExtResource("1_f5cxw")
 
-[node name="log" type="Label" parent="." groups=["log"]]
+[node name="log" type="Label" parent="." unique_id=1686120169 groups=["log"]]
 offset_left = 8.0
 offset_top = 150.0
 offset_right = 220.0
@@ -239,86 +626,86 @@ theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 8
 script = ExtResource("4_jcn1r")
 
-[node name="inventory_button" parent="." instance=ExtResource("2_f5cxw")]
+[node name="inventory_button" parent="." unique_id=86165117 instance=ExtResource("2_f5cxw")]
 offset_left = 241.0
 offset_top = 113.0
 offset_right = 264.0
 offset_bottom = 137.0
 state_whitelist = Array[int]([0, 1, 2, 4, 6])
 
-[node name="Inventory" type="Sprite2D" parent="inventory_button"]
+[node name="Inventory" type="Sprite2D" parent="inventory_button" unique_id=239680159]
 position = Vector2(12, 12)
 texture = ExtResource("6_y220t")
 
-[node name="recipe_button" parent="." instance=ExtResource("2_f5cxw")]
+[node name="recipe_button" parent="." unique_id=203033640 instance=ExtResource("2_f5cxw")]
 offset_left = 241.0
 offset_top = 83.0
 offset_right = 264.0
 offset_bottom = 107.0
 state_whitelist = Array[int]([0, 1, 2])
 
-[node name="recipe" type="Sprite2D" parent="recipe_button"]
+[node name="recipe" type="Sprite2D" parent="recipe_button" unique_id=666198277]
 texture_filter = 1
 position = Vector2(11.5, 12)
 texture = ExtResource("15_lkvmi")
 
-[node name="flee_button" parent="." instance=ExtResource("2_f5cxw")]
+[node name="flee_button" parent="." unique_id=1813561345 instance=ExtResource("2_f5cxw")]
 offset_left = 278.0
 offset_top = 83.0
 offset_right = 301.0
 offset_bottom = 107.0
 state_whitelist = Array[int]([4, 6, 0])
 
-[node name="flee" type="Sprite2D" parent="flee_button"]
+[node name="flee" type="Sprite2D" parent="flee_button" unique_id=1916724836]
 texture_filter = 1
 position = Vector2(11.5, 12)
 texture = ExtResource("16_67jad")
 
-[node name="ButtonOutline" type="Sprite2D" parent="."]
+[node name="ButtonOutline" type="Sprite2D" parent="." unique_id=1644465730]
 position = Vector2(252.5, 125)
 texture = ExtResource("7_4kltc")
 
-[node name="ButtonOutline2" type="Sprite2D" parent="."]
+[node name="ButtonOutline2" type="Sprite2D" parent="." unique_id=101090097]
 position = Vector2(252.5, 95)
 texture = ExtResource("7_4kltc")
 
-[node name="ButtonOutline3" type="Sprite2D" parent="."]
+[node name="ButtonOutline3" type="Sprite2D" parent="." unique_id=1438641203]
 position = Vector2(289.5, 95)
 texture = ExtResource("7_4kltc")
 
-[node name="minimap_view" type="SubViewport" parent="."]
+[node name="minimap_view" type="SubViewport" parent="." unique_id=874309300]
 transparent_bg = true
 size = Vector2i(42, 42)
 
-[node name="minimap" type="TileMapLayer" parent="minimap_view"]
+[node name="minimap" type="TileMapLayer" parent="minimap_view" unique_id=21848106]
 position = Vector2(18, 16)
 tile_set = SubResource("TileSet_uegxj")
 script = ExtResource("6_7vp6q")
 
-[node name="ColorRect" type="ColorRect" parent="minimap_view"]
+[node name="ColorRect" type="ColorRect" parent="minimap_view" unique_id=1195853379]
 offset_left = 20.0
 offset_top = 18.0
 offset_right = 24.0
 offset_bottom = 22.0
 color = Color(0.196078, 0, 0.0666667, 1)
 
-[node name="minimap" type="TextureRect" parent="."]
+[node name="minimap" type="TextureRect" parent="." unique_id=318503206]
 offset_left = 251.0
 offset_top = 148.0
 offset_right = 293.0
 offset_bottom = 190.0
 texture = SubResource("ViewportTexture_pfayw")
 
-[node name="Kiss" type="Sprite2D" parent="."]
+[node name="Kiss" type="Sprite2D" parent="." unique_id=961314438]
 texture_filter = 1
 position = Vector2(295.5, 19.5)
 texture = ExtResource("11_fv78h")
 
-[node name="Cadre" type="Sprite2D" parent="."]
+[node name="Cadre" type="Sprite2D" parent="." unique_id=114072436]
 position = Vector2(295.5, 19.5)
 texture = ExtResource("25_o71gb")
 
-[node name="health_bar" type="TextureProgressBar" parent="." groups=["health_bar"]]
+[node name="health_bar" type="TextureProgressBar" parent="." unique_id=108324679 groups=["health_bar"]]
 offset_left = 236.0
 offset_top = 4.0
 offset_right = 276.0
@@ -328,7 +715,7 @@ fill_mode = 3
 texture_under = ExtResource("32_knhlc")
 texture_progress = ExtResource("33_o2sfg")
 
-[node name="food_bar" type="TextureProgressBar" parent="." groups=["food_bar"]]
+[node name="food_bar" type="TextureProgressBar" parent="." unique_id=1444548714 groups=["food_bar"]]
 offset_left = 249.0
 offset_top = 4.0
 offset_right = 289.0
@@ -338,13 +725,13 @@ fill_mode = 3
 texture_under = ExtResource("32_knhlc")
 texture_progress = ExtResource("34_o2sfg")
 
-[node name="inventory" type="ColorRect" parent="."]
+[node name="inventory" type="ColorRect" parent="." unique_id=1775805908]
 visible = false
 offset_right = 223.0
 offset_bottom = 143.0
 color = Color(0.529412, 0.4, 0.447059, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="inventory"]
+[node name="MarginContainer" type="MarginContainer" parent="inventory" unique_id=1534748349]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -356,7 +743,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 20
 
-[node name="inventory_grid" type="GridContainer" parent="inventory/MarginContainer" node_paths=PackedStringArray("slot_left", "slot_right") groups=["inventory"]]
+[node name="inventory_grid" type="GridContainer" parent="inventory/MarginContainer" unique_id=1159478152 node_paths=PackedStringArray("slot_left", "slot_right") groups=["inventory"]]
 process_mode = 3
 layout_mode = 2
 theme_override_constants/h_separation = 2
@@ -366,21 +753,21 @@ script = ExtResource("7_7vp6q")
 slot_left = NodePath("../../slot_left")
 slot_right = NodePath("../../slot_right")
 
-[node name="slot_left" parent="inventory" instance=ExtResource("12_hl07w")]
+[node name="slot_left" parent="inventory" unique_id=2043875709 instance=ExtResource("12_hl07w")]
 layout_mode = 0
 offset_left = 42.0
 offset_top = 104.0
 offset_right = 64.0
 offset_bottom = 126.0
 
-[node name="slot_right" parent="inventory" instance=ExtResource("12_hl07w")]
+[node name="slot_right" parent="inventory" unique_id=1796590096 instance=ExtResource("12_hl07w")]
 layout_mode = 0
 offset_left = 158.0
 offset_top = 105.0
 offset_right = 180.0
 offset_bottom = 127.0
 
-[node name="hint" type="Label" parent="inventory"]
+[node name="hint" type="Label" parent="inventory" unique_id=288175047]
 layout_mode = 0
 offset_left = 27.0
 offset_top = 132.0
@@ -390,21 +777,21 @@ theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 8
 text = "left click to move, right click to eat"
 
-[node name="slot" parent="." groups=["mouse_slot"] instance=ExtResource("12_hl07w")]
+[node name="slot" parent="." unique_id=923715659 groups=["mouse_slot"] instance=ExtResource("12_hl07w")]
 offset_left = -35.0
 offset_top = 56.0
 offset_right = -13.0
 offset_bottom = 78.0
 texture = null
 
-[node name="recipes" type="TextureRect" parent="." groups=["recipe_menu"]]
+[node name="recipes" type="TextureRect" parent="." unique_id=1392810927 groups=["recipe_menu"]]
 visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("13_mgwkc")
 script = ExtResource("15_ygedu")
 
-[node name="margins" type="MarginContainer" parent="recipes"]
+[node name="margins" type="MarginContainer" parent="recipes" unique_id=48748799]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -416,20 +803,20 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="scroll" type="ScrollContainer" parent="recipes/margins"]
+[node name="scroll" type="ScrollContainer" parent="recipes/margins" unique_id=1283470654]
 layout_mode = 2
 theme = SubResource("Theme_0xdx3")
 
-[node name="box" type="VBoxContainer" parent="recipes/margins/scroll"]
+[node name="box" type="VBoxContainer" parent="recipes/margins/scroll" unique_id=108948375]
 layout_mode = 2
 
-[node name="hint" parent="." instance=ExtResource("11_4kltc")]
+[node name="hint" parent="." unique_id=786733956 instance=ExtResource("11_4kltc")]
 offset_left = -155.0
 offset_top = 29.0
 offset_right = -47.0
 offset_bottom = 81.0
 
-[node name="sizzle" type="TextureRect" parent="." groups=["sizzling"]]
+[node name="sizzle" type="TextureRect" parent="." unique_id=1665642916 groups=["sizzling"]]
 visible = false
 offset_right = 223.0
 offset_bottom = 143.0
@@ -439,14 +826,14 @@ hint_color = Color(0.92549, 0.909804, 0.760784, 1)
 done_color = Color(0.552941, 0.635294, 0.305882, 1)
 wrong_color = Color(0.576471, 0.223529, 0.258824, 1)
 
-[node name="arrows" type="Node2D" parent="sizzle"]
+[node name="arrows" type="Node2D" parent="sizzle" unique_id=1955109186]
 position = Vector2(8, 6)
 
-[node name="Poella" type="Sprite2D" parent="sizzle"]
+[node name="Poella" type="Sprite2D" parent="sizzle" unique_id=363598266]
 position = Vector2(110, 80)
 texture = ExtResource("17_oopc8")
 
-[node name="item" type="TextureRect" parent="sizzle/Poella"]
+[node name="item" type="TextureRect" parent="sizzle/Poella" unique_id=400172422]
 z_index = 1
 texture_filter = 1
 offset_left = -31.0
@@ -455,7 +842,7 @@ offset_right = 35.0
 offset_bottom = 14.0
 texture = ExtResource("21_qmss2")
 
-[node name="chop" type="TextureRect" parent="." groups=["chopping"]]
+[node name="chop" type="TextureRect" parent="." unique_id=1575755396 groups=["chopping"]]
 visible = false
 texture_filter = 1
 offset_right = 40.0
@@ -463,7 +850,7 @@ offset_bottom = 40.0
 texture = ExtResource("14_4w2x3")
 script = ExtResource("17_ygedu")
 
-[node name="item" type="TextureRect" parent="chop"]
+[node name="item" type="TextureRect" parent="chop" unique_id=323128315]
 texture_filter = 1
 layout_mode = 0
 offset_left = 49.0
@@ -472,12 +859,12 @@ offset_right = 137.0
 offset_bottom = 111.0
 texture = ExtResource("21_qmss2")
 
-[node name="Choppa" type="Sprite2D" parent="chop"]
+[node name="Choppa" type="Sprite2D" parent="chop" unique_id=1111066067]
 z_index = 1
 position = Vector2(81, 72)
 texture = ExtResource("15_svq4k")
 
-[node name="particles" type="CPUParticles2D" parent="chop/Choppa"]
+[node name="particles" type="CPUParticles2D" parent="chop/Choppa" unique_id=229442294]
 position = Vector2(-80, -3)
 emitting = false
 lifetime = 0.1
@@ -493,13 +880,13 @@ scale_amount_min = 4.0
 scale_amount_max = 8.0
 scale_amount_curve = SubResource("Curve_qmss2")
 
-[node name="Intro" type="Sprite2D" parent="." groups=["intro"]]
+[node name="Intro" type="Sprite2D" parent="." unique_id=1199084459 groups=["intro"]]
 visible = false
 position = Vector2(112, 71)
 scale = Vector2(0.619792, 0.619792)
 texture = ExtResource("23_26a3v")
 
-[node name="player_effects_container" parent="." groups=["player_effects_container"] instance=ExtResource("5_67jad")]
+[node name="player_effects_container" parent="." unique_id=131973409 groups=["player_effects_container"] instance=ExtResource("5_67jad")]
 offset_left = 231.0
 offset_top = 43.0
 offset_right = 320.0

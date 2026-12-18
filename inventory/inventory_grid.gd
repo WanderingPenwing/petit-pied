@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 				if State.current == State.COMBAT_INVENTORY : # si on est en combat on passe au tour du mob
 					hint.position = Vector2(-200, 0)
 					get_parent().get_parent().hide()
-					get_tree().get_first_node_in_group("ennemy").mob_attack()
+					get_tree().get_first_node_in_group("ennemy").player_end_turn()
 	
 	elif holding != -1 : # si on tient quelque chose
 		mouse_slot.position = Vector2(canvas.mouse_pos) - Vector2(12, 12) # on met a jour la position du slot qui suit la souris
