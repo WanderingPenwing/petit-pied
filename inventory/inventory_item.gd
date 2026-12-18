@@ -28,10 +28,11 @@ func hint_text() -> String :
 			text += " " + str(int(strength))
 		else :
 			text += " " + str(strength)
-	if duration > 0 : 
-		text += " (" + str(int(duration)) + " turns)"
-	elif duration == 0 :
+	
+	if duration == 0 :
 		text += " (instant)"
+	elif duration < 101 : 
+		text += " (" + str(int(duration)) + " turns)"
 	else :
 		text += " (1 combat)"
 	return text

@@ -84,3 +84,6 @@ script = ExtResource("6_tmahq")
 containers = Dictionary[Vector2i, ExtResource("7_wb21x")]({
 Vector2i(-1, -1): SubResource("Resource_m756p")
 })
+panos = Dictionary[Vector2i, String]({
+Vector2i(-1, 1): "AAAAAAHHHH"
+})
