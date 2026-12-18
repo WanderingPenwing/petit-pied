@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://bohni0bfp45h5" path="res://assets/ui/health_bar/empty.png" id="32_knhlc"]
 [ext_resource type="Texture2D" uid="uid://dqtotvcg4gia" path="res://assets/ui/health_bar/full.png" id="33_o2sfg"]
 [ext_resource type="Texture2D" uid="uid://s8em55lykyvm" path="res://assets/ui/health_bar/full_food.png" id="34_o2sfg"]
+[ext_resource type="FontFile" uid="uid://qsywqf2nsk8s" path="res://assets/fonts/16px-Royalati.ttf" id="39_0xdx3"]
 
 [sub_resource type="Animation" id="Animation_y0kyo"]
 resource_name = "anim_poison_damage_player"
@@ -891,6 +892,18 @@ offset_left = 231.0
 offset_top = 43.0
 offset_right = 320.0
 offset_bottom = 81.0
+
+[node name="game_over" type="Label" parent="." groups=["game_over"]]
+visible = false
+offset_left = 36.0
+offset_top = 54.0
+offset_right = 196.0
+offset_bottom = 86.0
+theme_override_colors/font_outline_color = Color(0.372549, 0.227451, 0.376471, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("39_0xdx3")
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
 
 [connection signal="clicked" from="left_attack_button" to="." method="_on_left_attack_clicked"]
 [connection signal="clicked" from="right_attack_button" to="." method="_on_right_attack_clicked"]

@@ -85,8 +85,8 @@ func mob_attack() :
 	if stats.attacks_before_item >= 0 and attack_number % (stats.attacks_before_item + 1) == stats.attacks_before_item :
 		tween.tween_interval(0.6)
 		ui.mob_eat(stats.attack_item.texture) # voir res://scenes/ui/ui.gd
-		tween.tween_callback(stats.attack_item.use.bind($effect_component, player_effect_component))
 		tween.tween_callback(log.add.bind(stats.name + " ate " + stats.attack_item.name)) # voir res://scenes/ui/log.gd pour l'implementation du log texte
+		tween.tween_callback(stats.attack_item.use.bind($effect_component, player_effect_component))
 	else :
 		ui.mob_attack(stats.base_texture, stats.attack_texture)  # voir res://scenes/ui/ui.gd
 		tween.tween_callback(damage_player)
