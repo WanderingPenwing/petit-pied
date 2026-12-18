@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://b0ys1x0eulngr"]
+[gd_scene load_steps=11 format=3 uid="uid://b0ys1x0eulngr"]
 
 [ext_resource type="PackedScene" uid="uid://d0fqiggihs6la" path="res://scenes/entities/player.tscn" id="1_rqvjn"]
 [ext_resource type="Texture2D" uid="uid://b7g08a6cnmd2r" path="res://assets/skybox/Panorama/Panorama_Sky_05-512x512.png" id="2_3nc3y"]
 [ext_resource type="Script" uid="uid://ch7henfnuyys4" path="res://scenes/env/walls.gd" id="2_qmrwb"]
+[ext_resource type="Texture2D" uid="uid://cmuh1wytoiot0" path="res://assets/map/mountain.png" id="4_k0ow4"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_k0ow4"]
 panorama = ExtResource("2_3nc3y")
@@ -48,3 +49,13 @@ transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 
 
 [node name="walls" type="Node3D" parent="."]
 script = ExtResource("2_qmrwb")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 19.6483, 100)
+texture_filter = 0
+texture = ExtResource("4_k0ow4")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 9.1469, -100)
+texture_filter = 0
+texture = ExtResource("4_k0ow4")

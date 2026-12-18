@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://dtt07aw3vnhj3" path="res://assets/map/editor.png" id="5_pfayw"]
 [ext_resource type="Script" uid="uid://wieqkaydxg1g" path="res://scenes/ui/minimap.gd" id="6_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://cskkl6cfpu3k3" path="res://assets/ui/hands/right_thumb.png" id="6_272wc"]
-[ext_resource type="Texture2D" uid="uid://lfft1kbgepb6" path="res://assets/ui/inventory.png" id="6_y220t"]
-[ext_resource type="Texture2D" uid="uid://kh6mna7t6sp2" path="res://assets/ui/button_outline.png" id="7_4kltc"]
+[ext_resource type="Texture2D" uid="uid://dic7jhe0x55l3" path="res://assets/ui/buttons/inventory.png" id="6_y220t"]
+[ext_resource type="Texture2D" uid="uid://kh6mna7t6sp2" path="res://assets/ui/buttons/button_outline.png" id="7_4kltc"]
 [ext_resource type="Script" uid="uid://bmfndfgwj3c2" path="res://inventory/inventory_grid.gd" id="7_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://faoxw7br8dfp" path="res://assets/ennemies/t-rex.png" id="7_7ygsn"]
 [ext_resource type="PackedScene" uid="uid://dypq0as3055nc" path="res://inventory/hover.tscn" id="11_4kltc"]
@@ -404,6 +404,8 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("13_mgwkc")
 script = ExtResource("15_ygedu")
+button_color = Color(0.529412, 0.4, 0.447059, 1)
+button_clicked_color = Color(0.372549, 0.227451, 0.376471, 1)
 
 [node name="margins" type="MarginContainer" parent="recipes"]
 layout_mode = 1
@@ -513,7 +515,7 @@ offset_top = 54.0
 offset_right = 196.0
 offset_bottom = 86.0
 theme_override_colors/font_outline_color = Color(0.372549, 0.227451, 0.376471, 1)
-theme_override_constants/outline_size = 5
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("39_0xdx3")
 theme_override_font_sizes/font_size = 32
 text = "GAME OVER"

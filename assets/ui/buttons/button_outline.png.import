@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lfft1kbgepb6"
-path="res://.godot/imported/inventory.png-e34a73a2bea549dae84b5a286c695085.ctex"
+uid="uid://kh6mna7t6sp2"
+path="res://.godot/imported/button_outline.png-3b6e43f777f5055c155cf65d199c6586.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/inventory.png"
-dest_files=["res://.godot/imported/inventory.png-e34a73a2bea549dae84b5a286c695085.ctex"]
+source_file="res://assets/ui/buttons/button_outline.png"
+dest_files=["res://.godot/imported/button_outline.png-3b6e43f777f5055c155cf65d199c6586.ctex"]
 
 [params]
 

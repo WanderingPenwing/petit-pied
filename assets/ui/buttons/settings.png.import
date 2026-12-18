@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlvhr6fxihudp"
-path="res://.godot/imported/cook.png-627067f4575164d3b711206e18b12a6c.ctex"
+uid="uid://4yecynxnldnv"
+path="res://.godot/imported/settings.png-92ad7c226881c7181c0fcb1902c786ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/cook.png"
-dest_files=["res://.godot/imported/cook.png-627067f4575164d3b711206e18b12a6c.ctex"]
+source_file="res://assets/ui/buttons/settings.png"
+dest_files=["res://.godot/imported/settings.png-92ad7c226881c7181c0fcb1902c786ef.ctex"]
 
 [params]
 

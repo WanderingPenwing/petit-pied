@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3s4r50qmji6h"
-path="res://.godot/imported/mock2.png-bd68026d972ad628591aead79aa95064.ctex"
+uid="uid://dic7jhe0x55l3"
+path="res://.godot/imported/inventory.png-d2d847730019b70814cf317083245edc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/mock2.png"
-dest_files=["res://.godot/imported/mock2.png-bd68026d972ad628591aead79aa95064.ctex"]
+source_file="res://assets/ui/buttons/inventory.png"
+dest_files=["res://.godot/imported/inventory.png-d2d847730019b70814cf317083245edc.ctex"]
 
 [params]
 

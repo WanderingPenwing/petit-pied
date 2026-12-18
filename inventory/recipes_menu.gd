@@ -18,6 +18,9 @@ var recipes: Array[Recipe] = [
 	preload("res://inventory/recipes/pie.tres")
 ]
 
+@export var button_color : Color
+@export var button_clicked_color : Color
+
 # recupere le menu de description des items pour afficher le resultat d'une recette
 @onready var hint = get_tree().get_first_node_in_group("hint")
 
@@ -34,6 +37,9 @@ func _ready() -> void:
 		display.set_recipe(recipe) 
 		button.clicked.connect(display.cook) # on connecte le bouton au lancement de la recette
 		button.add_child(display)
+		button.color = button_color
+		button.base_color = button_color
+		button.hovered_color = button_clicked_color
 		
 		button.custom_minimum_size = Vector2(200, 26) # regle la taille du bouton
 		var whitelist : Array[int] = [State.RECIPE_MENU] # les boutons de recette ne doivent marcher que dans le menu des recettes, voir res://scenes/state.gd pour la gestion de l'etat du jeu

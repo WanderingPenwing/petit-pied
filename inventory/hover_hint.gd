@@ -11,3 +11,4 @@ func display(item: InvItem) :
 	name_label.text = item.name
 	description_label.text = item.description
 	effect_label.text = item.hint_text() # voir res://inventory/inventory_item.gd
+	reset_size()

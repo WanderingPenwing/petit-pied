@@ -24,7 +24,10 @@ func hint_text() -> String :
 	
 	var text = EFFECT_NAMES[consumed_effect]
 	if strength > 0 :
-		text += " " + str(strength)
+		if float(int(strength)) == strength :
+			text += " " + str(int(strength))
+		else :
+			text += " " + str(strength)
 	if duration > 0 : 
 		text += " (" + str(int(duration)) + " turns)"
 	elif duration == 0 :
