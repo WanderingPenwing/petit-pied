@@ -4,18 +4,17 @@ extends Node3D
 
 const WALL: Resource = preload("res://scenes/static/wall.tscn")
 const FLOOR: Resource = preload("res://scenes/static/floor.tscn")
-const EGG: Resource = preload("res://scenes/static/egg.tscn")
+const LOG: Resource = preload("res://scenes/static/log.tscn")
 const STRAWBERRYSAURUS: Resource = preload("res://scenes/entities/mobs/strawberrysaurus.tscn")
 const CARROT_REX: Resource = preload("res://scenes/entities/mobs/carrot-rex.tscn")
 const DINO_SUS: Resource = preload("res://scenes/entities/mobs/dino_sus.tscn")
 const JAPALENEROS: Resource = preload("res://scenes/entities/mobs/japalenerosaurus.tscn")
 const NOTABOARD: Resource = preload("res://scenes/entities/mobs/notaboardsaurus.tscn")
-const SALT: Resource = preload("res://scenes/static/salt.tscn")
 
 const CELL_EMPTY: Vector2i = Vector2i(-1, -1)
 
 # correspondance entre l'atlas de la tilemap et quelle entitee faire spawner
-const SPAWN_DICT = {Vector2i(1, 0): EGG, Vector2i(2, 0): CARROT_REX, Vector2i(3, 0): STRAWBERRYSAURUS, Vector2i(4, 0): SALT, Vector2i(5, 0): DINO_SUS, Vector2i(6, 0): JAPALENEROS, Vector2i(7, 0): NOTABOARD}
+const SPAWN_DICT = {Vector2i(2, 0): CARROT_REX, Vector2i(3, 0): STRAWBERRYSAURUS, Vector2i(5, 0): DINO_SUS, Vector2i(6, 0): JAPALENEROS, Vector2i(7, 0): NOTABOARD}
 
 
 func _ready() -> void:
@@ -50,3 +49,10 @@ func _ready() -> void:
 						wall.position = Vector3(ix+0.4975*dir.x, 0, iy+0.4975*dir.y)
 						self.add_child(wall)
 						wall.rotate(Vector3(0, 1, 0), PI/2 - atan2(dir.y, dir.x)) # bien orienter le mur
+	
+	for pos in layout.containers :
+		var log = LOG.instantiate()
+		log.position = Vector3(pos.x, 0, pos.y)
+		log.inventory = layout.containers[pos]
+		self.add_child(log)
+		print("!", pos, " ", len(log.inventory.items))

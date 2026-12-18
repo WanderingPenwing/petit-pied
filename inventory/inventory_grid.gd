@@ -36,10 +36,6 @@ func _ready() -> void:
 	# on connecte les mouvement de la souris a la fonction "mouse_moved"
 	get_tree().get_first_node_in_group("canvas").mouse_moved.connect(mouse_moved)
 	# on met a jour visuellement les slots
-	item_quantities[-1] = 10
-	items[-1] = load("res://inventory/items/fruit.tres")
-	item_quantities[-2] = 10
-	items[-2] = load("res://inventory/items/trex_egg.tres")
 	update_display()
 
 func get_slot(index: int) :

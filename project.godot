@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="petit-pied"
-run/main_scene="res://scenes/env/map.tscn"
+run/main_scene="res://scenes/env/game.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]

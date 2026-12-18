@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d0fqiggihs6la" path="res://scenes/entities/player.tscn" id="1_rqvjn"]
 [ext_resource type="Texture2D" uid="uid://b7g08a6cnmd2r" path="res://assets/skybox/Panorama/Panorama_Sky_05-512x512.png" id="2_3nc3y"]
-[ext_resource type="Script" uid="uid://ch7henfnuyys4" path="res://scenes/env/walls.gd" id="2_qmrwb"]
+[ext_resource type="Script" uid="uid://ch7henfnuyys4" path="res://scenes/env/map_generator.gd" id="2_qmrwb"]
 [ext_resource type="Texture2D" uid="uid://cmuh1wytoiot0" path="res://assets/map/mountain.png" id="4_k0ow4"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_k0ow4"]
