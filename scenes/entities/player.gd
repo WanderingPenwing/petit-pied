@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## GERE LE MOUVEMENT 3D DU JOUEUR
 
 const JUMP_SOUND = preload("res://assets/sound/jump.wav")
-const SPEED = 3.0
+const BASE_ANIM_TIME = 0.2
 
 var anim_time: float = 0.2
 var anim_cooldown: float = 0
@@ -45,31 +45,35 @@ func move_player(move: String) :
 	
 	if move == "" :
 		return
+	if State.moving_animation :
+		anim_time = BASE_ANIM_TIME
+	else :
+		anim_time = 0.01
 	
 	anim_cooldown = anim_time*1.1 # on reset le cooldown avec un peu de marge
 	
-	if move in ["ui_left", "ui_right"] : # on tourne
+	if move in ["side_left", "side_right"] : # on tourne
 		var tween = get_tree().create_tween()
-		if move == "ui_left" :
+		if move == "side_left" :
 			tween.tween_property(self, "rotation", rotation + Vector3(0, PI/2, 0), anim_time)
 		else :
 			tween.tween_property(self, "rotation", rotation + Vector3(0, -PI/2, 0), anim_time)
 	
-	if move in ["ui_up", "ui_down", "side_left", "side_right"] : # on translate
+	if move in ["ui_up", "ui_down", "ui_left", "ui_right"] : # on translate
 		var step = Vector3i(0, 0, 0)
 		if move == "ui_up" :
 			step = Vector3(0, 0, -1)
 		if move == "ui_down" :
 			step = Vector3(0, 0, 1)
-		if move == "side_left" :
+		if move == "ui_left" :
 			step = Vector3(-1, 0, 0)
-		if move == "side_right" :
+		if move == "ui_right" :
 			step = Vector3(1, 0, 0)
 		
 		var new_pos = position + transform.basis * step
 		# on anime le mouvement 
 		if valid_pos(new_pos) :
-			SoundsManager.play_sound(JUMP_SOUND,"Sfx", true, 0.3)
+			SoundsManager.play_sound(JUMP_SOUND,"Sfx", true, 1.2)
 			last_pos = self.position
 			var tween = get_tree().create_tween()
 			tween.tween_property(self, "position", new_pos, anim_time)

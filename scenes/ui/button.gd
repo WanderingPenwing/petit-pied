@@ -13,7 +13,7 @@ var mouse_pos: Vector2 = Vector2(0, 0)
 var hovered = false
 var enabled = true
 
-@export_enum("exploring", "inventory", "recipe_menu", "cooking", "combat_player", "combat_mob", "combat_inventory") var state_whitelist: Array[int] = [0, 1, 2, 3, 4]
+@export_enum("exploring", "inventory", "recipe_menu", "cooking", "combat_player", "combat_mob", "combat_inventory", "settings") var state_whitelist: Array[int] = [0, 1, 2, 3, 4]
 
 signal clicked
 
@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("click") and hovered and enabled :
 		# on transmet l'event
 		clicked.emit()
-		SoundsManager.play_sound(CLICKD_SOUND, "Sfx", false, 0.2)
+		SoundsManager.play_sound(CLICKD_SOUND, "Sfx", false, 0.8)
 		# on anime le bouton pour faire l'effet du click
 		self.color = base_color
 		var tween = get_tree().create_tween()

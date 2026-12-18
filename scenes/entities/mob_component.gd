@@ -5,6 +5,7 @@ extends Area3D
 
 const HURT_SOUND = preload("res://assets/sound/hurt_mob.wav")
 const DEATH_SOUND = preload("res://assets/sound/death.wav")
+@export var roar_sound: AudioStream
 
 @export var stats: MobStats # stats de nous
 @onready var log = get_tree().get_first_node_in_group("log")
@@ -40,6 +41,8 @@ func _on_body_entered(body: Node3D) -> void:
 		get_parent().hide() # on cache le mob 3d
 		$effect_component.add_to_group("ennemy_effect_component") # on rend l'effect component public
 		self.add_to_group("ennemy")
+		if roar_sound :
+			SoundsManager.play_sound(roar_sound, "Sfx", true, 1.5)
 
 func compute_resistance(item: InvItem) :
 	# selon l'arme utilise on renvoit la bonne stat (0 = resistant, 1 = neutre , 2 = faible)
@@ -114,15 +117,16 @@ func player_start_turn() :
 
 func hurt(amount:float) :
 	health -= amount
-	SoundsManager.play_sound(HURT_SOUND, "Sfx", true)
+	SoundsManager.play_sound(HURT_SOUND, "Sfx", true, 3)
 	if health < 0.5*stats.health :
 		ui.mob_splatter()
 	if health <= 0 :
-		SoundsManager.play_sound(DEATH_SOUND, "Sfx", true)
+		SoundsManager.play_sound(DEATH_SOUND, "Sfx", true, 3)
 		player_effect_component.clear_combat_effects()
 		player_effect_component.end_turn_effects()
 		log.add(stats.name + " defeated !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(stats.dropped_item, stats.dropped_quantity)
+		effects_container.update_effects_list([], [])
 		self.queue_free()
 		ui.end_combat_anim()
 
@@ -133,6 +137,7 @@ func escape_combat() :
 	# appele quand le joueur fuit un combat
 	player_effect_component.clear_combat_effects()
 	$effect_component.clear_combat_effects()
+	effects_container.update_effects_list([], [])
 	self.remove_from_group("ennemy")
 	$effect_component.remove_from_group("ennemy_effect_component")
 	in_combat = false

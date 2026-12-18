@@ -1,4 +1,4 @@
-[gd_scene load_steps=103 format=3 uid="uid://dkve3ygtuggpl"]
+[gd_scene load_steps=105 format=3 uid="uid://dkve3ygtuggpl"]
 
 [ext_resource type="Texture2D" uid="uid://ckt7d5ci5lxqd" path="res://assets/ui/mock.png" id="1_f5cxw"]
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://dobrahev5cp1w" path="res://scenes/ui/chop.gd" id="17_ygedu"]
 [ext_resource type="Script" uid="uid://14blc3t44jt8" path="res://scenes/ui/sizzle.gd" id="20_oopc8"]
 [ext_resource type="Texture2D" uid="uid://n7usour6m1ut" path="res://assets/items/fruit.png" id="21_qmss2"]
+[ext_resource type="Texture2D" uid="uid://4yecynxnldnv" path="res://assets/ui/buttons/settings.png" id="22_puycq"]
 [ext_resource type="Texture2D" uid="uid://cf2fi3323qqb2" path="res://assets/ui/intro.png" id="23_26a3v"]
 [ext_resource type="Texture2D" uid="uid://f4yy0tytthvn" path="res://assets/ui/cadre.png" id="25_o71gb"]
 [ext_resource type="Texture2D" uid="uid://chyvgvitnm1jo" path="res://assets/ui/hands/left.png" id="26_qhbcy"]
@@ -43,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://dqtotvcg4gia" path="res://assets/ui/health_bar/full.png" id="33_o2sfg"]
 [ext_resource type="Texture2D" uid="uid://s8em55lykyvm" path="res://assets/ui/health_bar/full_food.png" id="34_o2sfg"]
 [ext_resource type="FontFile" uid="uid://qsywqf2nsk8s" path="res://assets/fonts/16px-Royalati.ttf" id="39_0xdx3"]
+[ext_resource type="PackedScene" uid="uid://7484y85ha1qc" path="res://scenes/ui/settings.tscn" id="43_h7igw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pa3n2"]
 atlas = ExtResource("6_y0kyo")
@@ -447,6 +449,15 @@ point_count = 2
 [node name="UI" type="Node2D" groups=["ui"]]
 script = ExtResource("1_g5kmx")
 
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_left = 2.0
+offset_right = 223.0
+offset_bottom = 41.0
+
+[node name="mob_effects_container2" parent="MarginContainer" groups=["mob_effects_container"] instance=ExtResource("5_67jad")]
+layout_mode = 2
+size_flags_horizontal = 4
+
 [node name="mob_texture" type="TextureRect" parent="." groups=["mob_combat_texture"]]
 visible = false
 texture_filter = 1
@@ -518,15 +529,6 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_ydrdt")
-
-[node name="MarginContainer" type="MarginContainer" parent="mob_texture"]
-layout_mode = 0
-offset_right = 221.0
-offset_bottom = 41.0
-
-[node name="mob_effects_container2" parent="mob_texture/MarginContainer" groups=["mob_effects_container"] instance=ExtResource("5_67jad")]
-layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
@@ -653,6 +655,18 @@ texture_filter = 1
 position = Vector2(11.5, 12)
 texture = ExtResource("16_67jad")
 
+[node name="settings_button" parent="." instance=ExtResource("2_f5cxw")]
+offset_left = 278.0
+offset_top = 113.0
+offset_right = 301.0
+offset_bottom = 137.0
+state_whitelist = Array[int]([0, 1, 2, 0, 4, 6, 7])
+
+[node name="settings" type="Sprite2D" parent="settings_button"]
+texture_filter = 1
+position = Vector2(11.5, 12)
+texture = ExtResource("22_puycq")
+
 [node name="ButtonOutline" type="Sprite2D" parent="."]
 position = Vector2(252.5, 125)
 texture = ExtResource("7_4kltc")
@@ -663,6 +677,10 @@ texture = ExtResource("7_4kltc")
 
 [node name="ButtonOutline3" type="Sprite2D" parent="."]
 position = Vector2(289.5, 95)
+texture = ExtResource("7_4kltc")
+
+[node name="ButtonOutline4" type="Sprite2D" parent="."]
+position = Vector2(289.5, 125)
 texture = ExtResource("7_4kltc")
 
 [node name="minimap_view" type="SubViewport" parent="."]
@@ -874,6 +892,14 @@ scale_amount_min = 4.0
 scale_amount_max = 8.0
 scale_amount_curve = SubResource("Curve_qmss2")
 
+[node name="settings" parent="." node_paths=PackedStringArray("volume_display") instance=ExtResource("43_h7igw")]
+visible = false
+volume_display = {
+"Master": NodePath("MarginContainer/HBoxContainer/VBoxContainer/global/Label3"),
+"Music": NodePath("MarginContainer/HBoxContainer/VBoxContainer/music/Label3"),
+"Sfx": NodePath("MarginContainer/HBoxContainer/VBoxContainer/sfx/Label3")
+}
+
 [node name="Intro" type="Sprite2D" parent="." groups=["intro"]]
 visible = false
 position = Vector2(112, 71)
@@ -903,3 +929,4 @@ text = "GAME OVER"
 [connection signal="clicked" from="inventory_button" to="." method="_on_inventory_clicked"]
 [connection signal="clicked" from="recipe_button" to="." method="_on_recipe_button_clicked"]
 [connection signal="clicked" from="flee_button" to="." method="_on_flee_button_clicked"]
+[connection signal="clicked" from="settings_button" to="." method="_on_settings_button_clicked"]

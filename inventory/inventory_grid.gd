@@ -2,6 +2,7 @@ extends GridContainer
 
 ## GERE L'INVENTAIRE
 
+const MUCH_SOUND = preload("res://assets/sound/player_munch.wav")
 const EMPTY = preload("res://inventory/items/empty.tres") # item vide
 const SLOT = preload("res://inventory/inventory_slot.tscn") # widget de slot (flemme de les mettre a la main)
 const N_SLOTS = 4*9
@@ -35,6 +36,10 @@ func _ready() -> void:
 	# on connecte les mouvement de la souris a la fonction "mouse_moved"
 	get_tree().get_first_node_in_group("canvas").mouse_moved.connect(mouse_moved)
 	# on met a jour visuellement les slots
+	item_quantities[-1] = 10
+	items[-1] = load("res://inventory/items/fruit.tres")
+	item_quantities[-2] = 10
+	items[-2] = load("res://inventory/items/trex_egg.tres")
 	update_display()
 
 func get_slot(index: int) :
@@ -63,6 +68,7 @@ func _process(delta: float) -> void:
 			# le if sert a verifier que l'item a bien ete utilise avant de l'enlever
 			if items[hovering].use(player_effect_component, get_tree().get_first_node_in_group("ennemy_effect_component")) :
 				drop(items[hovering], 1)
+				SoundsManager.play_sound(MUCH_SOUND, "Sfx", true, 1.5)
 				if State.current == State.COMBAT_INVENTORY : # si on est en combat on passe au tour du mob
 					hint.position = Vector2(-200, 0)
 					get_parent().get_parent().hide()

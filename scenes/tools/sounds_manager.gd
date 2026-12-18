@@ -8,7 +8,7 @@ const player_3d : Resource = preload('res://scenes/tools/3d_sound_player.tscn')
 const Music : Resource = preload("res://assets/sound/happy_adveture.mp3")
 
 func _ready() -> void:
-	play_sound(Music, "Music", false, 0.5, self, true, true)
+	play_sound(Music, "Music", false, 1.5, self, true, true)
 
 
 

@@ -28,6 +28,6 @@ func update_effects_list(effects: Array[String], effect_timers: Array[float]) :
 	
 	for i in range(len(effects)) :
 		var slot = EFFECT_SLOT.instantiate()
-		slot.get_child(0).texture = TEXTURES[effects[i]]
-		slot.get_child(1).texture = NUMBERS[int(effect_timers[i])]
+		slot.get_child(1).texture = TEXTURES[effects[i]]
+		slot.get_child(2).texture = NUMBERS[int(effect_timers[i])]
 		self.add_child(slot)

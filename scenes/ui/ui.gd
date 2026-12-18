@@ -10,12 +10,16 @@ extends Node2D
 const KNIFE_TEXTURE = preload("res://assets/ui/hands/Knife.png")
 const FORK_TEXTURE = preload("res://assets/ui/hands/Fork.png")
 const MALLET_TEXTURE = preload("res://assets/ui/hands/Mallet.png")
+const EAT_SOUND = preload("res://assets/sound/mob_munch.wav")
+const DASH_SOUND = preload("res://assets/sound/dash.wav")
 
 const WEAPON_TEXTURE = {"Knife": KNIFE_TEXTURE, "Fork": FORK_TEXTURE, "Mallet": MALLET_TEXTURE}
 
 # pour communiquer les attaques aux mobs pendant le combat
 signal left_attack
 signal right_attack
+
+var last_state = 0
 
 func _ready() -> void:
 	player.moved.connect(player_moved) # pour le bobbing
@@ -168,6 +172,7 @@ func mob_eat(food_texture: Texture) :
 	# pour faire 4 etapes de grignotage
 	for i in range(4) :
 		tween.tween_callback($mob_texture/food_texture/particles.restart)
+		tween.tween_callback(SoundsManager.play_sound.bind(EAT_SOUND, "Sfx", true))
 		tween.tween_property($mob_texture/food_texture, "value", 75 - i*25, 0.3)
 	
 	tween.tween_interval(0.2)
@@ -209,6 +214,8 @@ func _on_right_attack_clicked() -> void:
 
 func _on_flee_button_clicked() -> void:
 	# fuite du joueur
+	SoundsManager.play_sound(DASH_SOUND, "Sfx", false, 2)
+	
 	if not State.current in [State.COMBAT_INVENTORY, State.COMBAT_PLAYER_TURN] :
 		# si on est pas en combat, on recule
 		player.move_player("ui_down")
@@ -240,3 +247,14 @@ func _on_flee_button_clicked() -> void:
 	tween.tween_property($left_hand, "position:y", 72, 0.4)
 	tween.parallel().tween_property($right_hand, "position:y", 72, 0.4)
 	tween.tween_callback(end_combat_state)
+
+
+func _on_settings_button_clicked() -> void:
+	if State.current != State.SETTINGS :	
+		last_state = State.current
+		State.current = State.SETTINGS
+		$settings.show()
+	else :
+		State.current = last_state
+		$settings.hide()
+	

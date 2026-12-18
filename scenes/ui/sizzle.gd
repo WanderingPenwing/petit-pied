@@ -1,5 +1,7 @@
 extends TextureRect
 
+const SIZZLE_SOUND = preload("res://assets/sound/sizzle.wav")
+const PAN_SOUND = preload("res://assets/sound/sizzle_fail.wav")
 const SIZZLING_ARROW = preload("res://scenes/ui/sizzling_arrow.tscn")
 const ARROW_TIME = 0.3
 
@@ -52,10 +54,13 @@ func _process(delta: float) -> void:
 	
 	for input in ["ui_left", "ui_right", "ui_up", "ui_down"] :
 		if Input.is_action_just_pressed(input) :
+			SoundsManager.play_sound(SIZZLE_SOUND, "Sfx", true)
 			if ref_sequence[0] == input:
 				good_arrow()
 			else :
+				SoundsManager.play_sound(PAN_SOUND, "Sfx", false)
 				bad_arrow()
+			
 			$Poella.position = poella_origin + 30*Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 			var tween = get_tree().create_tween()
 			tween.tween_property($Poella, "position", poella_origin, 0.2)

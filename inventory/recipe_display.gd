@@ -3,6 +3,8 @@ extends MarginContainer
 ## GERE L'AFFICHAGE ET LA CUISINE D'UNE RECETTE PARTICULIERE
 
 const LACKS_ITEM_COLOR = Color("c66f5e")
+const SUCCESS_SOUND = preload("res://assets/sound/cooking_success.wav")
+const FAIL_SOUND = preload("res://assets/sound/cooking_fail.wav")
 
 @onready var chopping = get_tree().get_first_node_in_group("chopping")
 @onready var sizzling = get_tree().get_first_node_in_group("sizzling")
@@ -87,9 +89,11 @@ func sizzled(score:float) :
 func finished(score: float) :
 	# fin de la cuisine
 	if score > 0 : # ona reussi
+		SoundsManager.play_sound(SUCCESS_SOUND, "Sfx", false, 6)
 		log.add("Successful recipe ! ("+str(int(round(score*5)))+" stars)") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(recipe.result, recipe.result_number) # on gagne le resultat (res://inventory/inventory_grid.gd)
 	else : # echec
+		SoundsManager.play_sound(FAIL_SOUND, "Sfx", false, 1.5)
 		log.add("Failed recipe") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 	
 	# on revient a l'etat du menu des recettes

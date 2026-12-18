@@ -13,10 +13,12 @@ const COOKING = 3
 const COMBAT_PLAYER_TURN = 4
 const COMBAT_MOB_TURN = 5
 const COMBAT_INVENTORY = 6
+const SETTINGS = 7
 const DEAD = 100
 
 var current = INTRO # on demarre a l'intro lol
 # on peut demander l'etat en faisant State.current == State.INTRO n'importe ou
+var moving_animation = true
 
 var health: float = 100
 var food: float = 100
@@ -29,7 +31,7 @@ func _input(event: InputEvent) -> void:
 	if current != INTRO : return
 	if event is InputEventKey or event is InputEventMouseButton :
 		get_tree().get_first_node_in_group("intro").hide()
-		SoundsManager.play_sound(SCROLL_SOUND, "Sfx", false, 0.7)
+		SoundsManager.play_sound(SCROLL_SOUND, "Sfx", false, 2.8)
 		current = EXPLORING
 		effects_container = get_tree().get_first_node_in_group("player_effects_container")
 
@@ -38,7 +40,7 @@ func hurt(damage: float) :
 	# applique de degats au joueur, utilise par les mobs (res://scenes/entities/mob_component.gd)
 	# et par les effets res://scenes/entities/effect_component.gd
 	health -= damage
-	SoundsManager.play_sound(HURT_SOUND, "Sfx", true)
+	SoundsManager.play_sound(HURT_SOUND, "Sfx", true, 3)
 	if health <= 0 : # FIIIIIIINNNNN
 		get_tree().get_first_node_in_group("log").add("You died ! Game Over...")
 		health = 0

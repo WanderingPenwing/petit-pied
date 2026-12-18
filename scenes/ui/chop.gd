@@ -3,6 +3,8 @@ extends TextureRect
 ## LE CODE QUI GERE LA DECOUPE DANS LA CUISINE
 
 const CHOPPING_BAR = preload("res://scenes/ui/chopping_bar.tscn")
+const CHOPPING_SOUND = preload("res://assets/sound/cut.wav")
+const BOARD_SOUND = preload("res://assets/sound/chopping_board.wav")
 const CUTTING_DURATION = 3
 const STARTING_X = 30
 
@@ -16,6 +18,7 @@ func set_sequence(sequence: String, item: Texture) :
 	# appel par res://inventory/recipe_display.gd
 	
 	self.show()
+	SoundsManager.play_sound(BOARD_SOUND, "Sfx", 1.5)
 	$item.texture = item
 	
 	# on regarde la chaine de caracteres "| || ||" et on enregistre la position de chaque coupe dans la liste ref_sequence
@@ -69,7 +72,7 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("click") :
 		input_sequence.append($Choppa.position.x - 110) # on enregistre la position de la coupe
-		
+		SoundsManager.play_sound(CHOPPING_SOUND, "Sfx", true, 1.5)
 		# on fait l'animation
 		var tween = get_tree().create_tween()
 		$Choppa.position.y = 90

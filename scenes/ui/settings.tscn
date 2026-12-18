@@ -1,0 +1,291 @@
+[gd_scene load_steps=4 format=3 uid="uid://7484y85ha1qc"]
+
+[ext_resource type="FontFile" uid="uid://d1otpcu3rck40" path="res://assets/fonts/8px-Habbo8.ttf" id="1_7pacj"]
+[ext_resource type="Script" uid="uid://c75vaf6fyy0yu" path="res://scenes/ui/settings.gd" id="1_h175o"]
+[ext_resource type="PackedScene" uid="uid://q86ofee2uhiv" path="res://scenes/ui/button.tscn" id="2_h175o"]
+
+[node name="settings" type="ColorRect" node_paths=PackedStringArray("volume_display", "toggle_anim_label")]
+offset_right = 223.0
+offset_bottom = 143.0
+color = Color(0.529412, 0.4, 0.447059, 1)
+script = ExtResource("1_h175o")
+volume_display = {
+"Master": NodePath("MarginContainer/HBoxContainer/VBoxContainer/global/Label3"),
+"Music": NodePath("MarginContainer/HBoxContainer/VBoxContainer/music/Label3"),
+"Sfx": NodePath("MarginContainer/HBoxContainer/VBoxContainer/sfx/Label3")
+}
+toggle_anim_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/anim/button/Label2")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.196078, 0, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "SOUND"
+
+[node name="global" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/global"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "global volume"
+
+[node name="button" parent="MarginContainer/HBoxContainer/VBoxContainer/global" instance=ExtResource("2_h175o")]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(0.717647, 0.639216, 0.615686, 1)
+base_color = Color(0.717647, 0.639216, 0.615686, 1)
+state_whitelist = Array[int]([7])
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/global/button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -4.0
+offset_right = 2.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "-"
+
+[node name="Label3" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/global"]
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "50"
+horizontal_alignment = 1
+
+[node name="button2" parent="MarginContainer/HBoxContainer/VBoxContainer/global" instance=ExtResource("2_h175o")]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+color = Color(0.717647, 0.639216, 0.615686, 1)
+base_color = Color(0.717647, 0.639216, 0.615686, 1)
+state_whitelist = Array[int]([7])
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/global/button2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -4.0
+offset_right = 2.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "+"
+
+[node name="music" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/music"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "music volume"
+
+[node name="button" parent="MarginContainer/HBoxContainer/VBoxContainer/music" instance=ExtResource("2_h175o")]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(0.717647, 0.639216, 0.615686, 1)
+base_color = Color(0.717647, 0.639216, 0.615686, 1)
+state_whitelist = Array[int]([7])
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/music/button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -4.0
+offset_right = 2.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "-"
+
+[node name="Label3" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/music"]
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "50"
+horizontal_alignment = 1
+
+[node name="button2" parent="MarginContainer/HBoxContainer/VBoxContainer/music" instance=ExtResource("2_h175o")]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(0.717647, 0.639216, 0.615686, 1)
+base_color = Color(0.717647, 0.639216, 0.615686, 1)
+state_whitelist = Array[int]([7])
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/music/button2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -4.0
+offset_right = 2.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "+"
+
+[node name="sfx" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/sfx"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "sfx volume"
+
+[node name="button" parent="MarginContainer/HBoxContainer/VBoxContainer/sfx" instance=ExtResource("2_h175o")]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(0.717647, 0.639216, 0.615686, 1)
+base_color = Color(0.717647, 0.639216, 0.615686, 1)
+state_whitelist = Array[int]([7])
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/sfx/button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -4.0
+offset_right = 2.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "-"
+
+[node name="Label3" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/sfx"]
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "50"
+horizontal_alignment = 1
+
+[node name="button2" parent="MarginContainer/HBoxContainer/VBoxContainer/sfx" instance=ExtResource("2_h175o")]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(0.717647, 0.639216, 0.615686, 1)
+base_color = Color(0.717647, 0.639216, 0.615686, 1)
+state_whitelist = Array[int]([7])
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/sfx/button2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -4.0
+offset_right = 2.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "+"
+
+[node name="Label3" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.372549, 0.227451, 0.376471, 1)
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+
+[node name="Label4" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.196078, 0, 0.0666667, 1)
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "MOVING"
+
+[node name="anim" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/anim"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "animations"
+
+[node name="button" parent="MarginContainer/HBoxContainer/VBoxContainer/anim" instance=ExtResource("2_h175o")]
+custom_minimum_size = Vector2(20, 12)
+layout_mode = 2
+color = Color(0.717647, 0.639216, 0.615686, 1)
+base_color = Color(0.717647, 0.639216, 0.615686, 1)
+state_whitelist = Array[int]([7])
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/anim/button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -4.0
+offset_right = 2.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7pacj")
+theme_override_font_sizes/font_size = 8
+text = "ON"
+
+[connection signal="clicked" from="MarginContainer/HBoxContainer/VBoxContainer/global/button" to="." method="_on_global_volume_decrease_clicked"]
+[connection signal="clicked" from="MarginContainer/HBoxContainer/VBoxContainer/global/button2" to="." method="_on_global_volume_increase_clicked"]
+[connection signal="clicked" from="MarginContainer/HBoxContainer/VBoxContainer/music/button" to="." method="_on_music_volume_decrease_clicked"]
+[connection signal="clicked" from="MarginContainer/HBoxContainer/VBoxContainer/music/button2" to="." method="_on_music_volume_increase_clicked"]
+[connection signal="clicked" from="MarginContainer/HBoxContainer/VBoxContainer/sfx/button" to="." method="_on_sfx_volume_decrease_clicked"]
+[connection signal="clicked" from="MarginContainer/HBoxContainer/VBoxContainer/sfx/button2" to="." method="_on_sfx_volume_increase_clicked"]
+[connection signal="clicked" from="MarginContainer/HBoxContainer/VBoxContainer/anim/button" to="." method="_on_toggle_moving_anim_clicked"]
