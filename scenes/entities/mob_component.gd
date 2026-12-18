@@ -65,16 +65,20 @@ func player_attack(item_name: String, resistance: int) :
 		text += ATTACK_HINTS[resistance]
 	log.add(text) # voir res://scenes/ui/log.gd pour l'implementation du log texte
 	hurt($effect_component.damaged_effect(damages)) # 0.5 si resistant, 1 si neutre, 2 si faible
-	mob_attack() # si on est encore en vie on replique
+	player_end_turn() # si on est encore en vie on replique
 
-
+func player_end_turn() :
+	player_effect_component.end_turn_effects()
+	var tween = get_tree().create_tween()
+	tween.tween_interval(0.2)
+	tween.tween_callback(mob_attack)
+	State.current = State.COMBAT_MOB_TURN
+	
 func mob_attack() :
 	# attaque du monstre
 	if health <= 0 : return
 	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
-	player_effect_component.end_turn_effect()
-	State.current = State.COMBAT_MOB_TURN
-	$effect_component.start_turn_effect()
+	$effect_component.start_turn_effects()
 	if health <= 0 : return
 	var tween = get_tree().create_tween()
 	tween.tween_interval(1.2)
@@ -99,10 +103,14 @@ func damage_player() :
 func end_attack() :
 	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	if State.current == State.DEAD : return
-	$effect_component.end_turn_effect()
-	player_effect_component.start_turn_effect()
+	$effect_component.end_turn_effects()
+	var tween = get_tree().create_tween()
+	tween.tween_interval(0.2)
+	tween.tween_callback(player_start_turn)
+
+func player_start_turn() :
+	player_effect_component.start_turn_effects()
 	State.current = State.COMBAT_PLAYER_TURN
-	print("end of turn, player", player_effect_component.effects, ", mob", $effect_component.effects)
 
 func hurt(amount:float) :
 	health -= amount
@@ -112,6 +120,7 @@ func hurt(amount:float) :
 	if health <= 0 :
 		SoundsManager.play_sound(DEATH_SOUND, "Sfx", true)
 		player_effect_component.clear_combat_effects()
+		player_effect_component.end_turn_effects()
 		log.add(stats.name + " defeated !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(stats.dropped_item, stats.dropped_quantity)
 		self.queue_free()

@@ -4,6 +4,8 @@ extends Node
 
 @onready var log = get_tree().get_first_node_in_group("log")
 @onready var mob_combat_texture = get_tree().get_first_node_in_group("mob_combat_texture")
+@onready var anim_player = get_tree().get_first_node_in_group("anim_player")
+@onready var anim_mob = get_tree().get_first_node_in_group("anim_mob")
 
 var effects: Array[String] = []
 var effect_timers: Array[float] = [] # compteur de temps, peut etre nombre de round, nombre de combats, etc... selon l'effet
@@ -52,7 +54,7 @@ func update_effects() :
 	
 	get_parent().effects_container.update_effects_list(effects, effect_timers)
 
-func start_turn_effect() :
+func start_turn_effects() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent en debut de tour
 	if "Poison" in effects :
 		var idx = effects.find("Poison")
@@ -61,11 +63,15 @@ func start_turn_effect() :
 		effect_timers[idx] -= 1 # on reduit le compteur
 		# on affiche que le parent a recut des ticks de poison
 		log.add(get_parent().log_name + " took " + str(effect_strength[idx]) + " poison damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+		if get_parent().log_name == "Player":
+			anim_player.play("anim_poison_damage_player")
+		else:
+			anim_mob.play("anim_poison_damage_mob")
 	
 	update_effects() # enleve les effets termines
 
 
-func end_turn_effect() :
+func end_turn_effects() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent en fin de tour
 	if "Burning" in effects :
 		var idx = effects.find("Burning")
@@ -74,7 +80,11 @@ func end_turn_effect() :
 		effect_timers[idx] -= 1 # on reduit le compteur
 		# on affiche que le parent a recut des ticks de poison
 		log.add(get_parent().log_name + " took " + str(effect_strength[idx]) + " burn damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
-	
+		if get_parent().log_name == "Player":
+			anim_player.play("anim_burning_damage_player")
+		else:
+			anim_mob.play("anim_burning_damage_mob")
+			
 	update_effects() # enleve les effets termines
 
 func attack_effect(base: float, coef: float) -> float :

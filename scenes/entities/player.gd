@@ -9,6 +9,7 @@ var anim_time: float = 0.2
 var anim_cooldown: float = 0
 var input_buffer: String = "" # input buffering
 var last_pos = Vector3(0, 0, 0)
+@onready var player_effect_component = get_tree().get_first_node_in_group("player_effect_component")
 
 signal moved(Vector2i)
 
@@ -75,7 +76,8 @@ func move_player(move: String) :
 			
 			update_2d_pos(new_pos - position) # met a jour la minimap (res://scenes/ui/minimap.gd)
 			State.tire(1) # on epuise le joueur (descent la barre de bouffe), voir res://scenes/state.gd
-
+			player_effect_component.start_turn_effects()
+			player_effect_component.end_turn_effects()
 
 func valid_pos(pos_3d: Vector3) -> bool :
 	# renvoie "est ce que la case sous cette position 3d potentielle est une tuile qui n'est pas vide"
