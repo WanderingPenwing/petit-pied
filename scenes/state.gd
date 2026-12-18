@@ -43,6 +43,7 @@ func hurt(damage: float) :
 		get_tree().get_first_node_in_group("log").add("You died ! Game Over...")
 		health = 0
 		current = DEAD
+		get_tree().get_first_node_in_group("game_over").show()
 		# j'ai pas gere plus que ca, le state DEAD, met en pause tout
 	
 	# mets a jour la barre de vie
@@ -55,6 +56,7 @@ func tire(amount: float) :
 		get_tree().get_first_node_in_group("log").add("You are exhausted ! Game Over...")
 		food = 0
 		current = DEAD
+		get_tree().get_first_node_in_group("game_over").show()
 		# cf mort dans hurt()
 	
 	# mets a jour la barre de bouffe
