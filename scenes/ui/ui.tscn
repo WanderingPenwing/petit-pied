@@ -1213,6 +1213,12 @@ theme = SubResource("Theme_0xdx3")
 [node name="box" type="VBoxContainer" parent="recipes/margins/scroll" unique_id=1889053142]
 layout_mode = 2
 
+[node name="player_effects_container" parent="." unique_id=2034093358 groups=["player_effects_container"] instance=ExtResource("5_67jad")]
+offset_left = 231.0
+offset_top = 43.0
+offset_right = 320.0
+offset_bottom = 81.0
+
 [node name="hint" parent="." unique_id=1637223833 instance=ExtResource("11_4kltc")]
 offset_left = -155.0
 offset_top = 29.0
@@ -1290,12 +1296,6 @@ volume_display = {
 "Music": NodePath("MarginContainer/HBoxContainer/VBoxContainer/music/Label3"),
 "Sfx": NodePath("MarginContainer/HBoxContainer/VBoxContainer/sfx/Label3")
 }
-
-[node name="player_effects_container" parent="." unique_id=2034093358 groups=["player_effects_container"] instance=ExtResource("5_67jad")]
-offset_left = 231.0
-offset_top = 43.0
-offset_right = 320.0
-offset_bottom = 81.0
 
 [node name="Intro2" type="Sprite2D" parent="." unique_id=6273823 groups=["intro"]]
 visible = false

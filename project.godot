@@ -17,6 +17,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="petit-pied"
 run/main_scene="res://scenes/env/game.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/stretch_mode=4
+boot_splash/use_filter=false
+boot_splash/image="uid://dnbks5c4vbnlv"
 config/icon="uid://dtg3rd8he2p6"
 
 [autoload]

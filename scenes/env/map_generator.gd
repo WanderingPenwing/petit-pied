@@ -15,11 +15,12 @@ const CARROT_REX: Resource = preload("res://scenes/entities/mobs/carrot-rex.tscn
 const DINO_SUS: Resource = preload("res://scenes/entities/mobs/dino_sus.tscn")
 const JAPALENEROS: Resource = preload("res://scenes/entities/mobs/japalenerosaurus.tscn")
 const NOTABOARD: Resource = preload("res://scenes/entities/mobs/notaboardsaurus.tscn")
+const WYVERN: Resource = preload("res://scenes/entities/mobs/wyvern.tscn")
 
 const CELL_EMPTY: Vector2i = Vector2i(-1, -1)
 
 # correspondance entre l'atlas de la tilemap et quelle entitee faire spawner
-const SPAWN_DICT = {Vector2i(2, 0): CARROT_REX, Vector2i(3, 0): STRAWBERRYSAURUS, Vector2i(5, 0): DINO_SUS, Vector2i(6, 0): JAPALENEROS, Vector2i(7, 0): NOTABOARD}
+const SPAWN_DICT = {Vector2i(2, 0): CARROT_REX, Vector2i(3, 0): STRAWBERRYSAURUS, Vector2i(5, 0): DINO_SUS, Vector2i(6, 0): JAPALENEROS, Vector2i(7, 0): NOTABOARD, Vector2i(8, 0): WYVERN}
 
 
 func _ready() -> void:

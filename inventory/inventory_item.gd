@@ -55,7 +55,7 @@ func use(eater: Node, target: Node) :
 		# applique l'effet, voir res://scenes/entities/effect_component.gd pour l'implementation
 		eater.add_effect(EFFECT_NAMES[consumed_effect], strength, duration)
 		if eater.get_parent().log_name == "Player" : # si c'est le player qui mange
-			State.feed(5) # on le nourris, voir res://scenes/state.gd
+			State.feed(15) # on le nourris, voir res://scenes/state.gd
 		return true
 	
 	# on a pas reussi a appliquer d'effets
