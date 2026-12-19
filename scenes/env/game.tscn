@@ -22,6 +22,7 @@
 [ext_resource type="Resource" uid="uid://yln7va8m3cbf" path="res://inventory/items/Strangemeal.tres" id="20_t1jfo"]
 [ext_resource type="Resource" uid="uid://bcuf3teqlxamj" path="res://inventory/items/pie.tres" id="21_fhpqx"]
 [ext_resource type="Resource" uid="uid://damd2i8ryq06g" path="res://inventory/items/carrotcake.tres" id="22_586lm"]
+[ext_resource type="AudioStream" uid="uid://t5jqkgy28cxe" path="res://assets/sound/roar.wav" id="23_dtjk6"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_n61ef"]
 viewport_path = NodePath("game/ui_view")
@@ -119,4 +120,10 @@ Vector2i(1, 1): SubResource("Resource_76x4k")
 })
 panos = Dictionary[Vector2i, String]({
 Vector2i(-1, 1): "AAAAAAHHHH"
+})
+hints_zone = Dictionary[Vector2i, String]({
+Vector2i(4, 0): "Hello there"
+})
+sound_zone = Dictionary[Vector2i, AudioStream]({
+Vector2i(1, 0): ExtResource("23_dtjk6")
 })

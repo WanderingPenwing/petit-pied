@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dhiwhrsowg73k"]
+
+[ext_resource type="Script" uid="uid://bdduntiwca5o1" path="res://scenes/static/hints_zone.gd" id="1_h6nj8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_52437"]
+
+[node name="hints_zone" type="Node3D" unique_id=453209969]
+script = ExtResource("1_h6nj8")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=611686200]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1897561316]
+shape = SubResource("BoxShape3D_52437")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

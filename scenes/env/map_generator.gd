@@ -6,6 +6,9 @@ const WALL: Resource = preload("res://scenes/static/wall.tscn")
 const FLOOR: Resource = preload("res://scenes/static/floor.tscn")
 const LOG: Resource = preload("res://scenes/static/log.tscn")
 const PANO: Resource = preload("res://scenes/static/pano.tscn")
+const HINTS_ZONE: Resource = preload("res://scenes/static/hints_zone.tscn")
+const SOUND_ZONE: Resource = preload("res://scenes/static/sound_zone.tscn")
+
 const STRAWBERRYSAURUS: Resource = preload("res://scenes/entities/mobs/strawberrysaurus.tscn")
 const CARROT_REX: Resource = preload("res://scenes/entities/mobs/carrot-rex.tscn")
 const DINO_SUS: Resource = preload("res://scenes/entities/mobs/dino_sus.tscn")
@@ -62,3 +65,15 @@ func _ready() -> void:
 		pano.position = Vector3(pos.x, 0, pos.y)
 		pano.text = layout.panos[pos]
 		self.add_child(pano)
+	
+	for pos in layout.hints_zone :
+		var hints_zone = HINTS_ZONE.instantiate()
+		hints_zone.position = Vector3(pos.x, 0, pos.y)
+		hints_zone.text = layout.hints_zone[pos]
+		self.add_child(hints_zone)
+	
+	for pos in layout.sound_zone :
+		var sound_zone = SOUND_ZONE.instantiate()
+		sound_zone.position = Vector3(pos.x, 0, pos.y)
+		sound_zone.sound = layout.sound_zone[pos]
+		self.add_child(sound_zone)
