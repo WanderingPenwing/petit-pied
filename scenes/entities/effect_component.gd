@@ -66,10 +66,19 @@ func start_turn_effects() :
 		if get_parent().log_name == "Player":
 			anim_player.play("anim_poison_damage_player")
 		else:
-			anim_mob.play("anim_poison_damage_mob")
-			blink_color_mob(0.5, Color.MEDIUM_PURPLE, 0.4)
+			if anim_mob.is_playing() :
+				if anim_mob.animation != "anim_poison_damage_mob" : 
+					anim_mob.animation_finished.connect(delayed_poison)
+			else :
+				blink_color_mob(0.5, Color.MEDIUM_PURPLE, 0.4)
+				anim_mob.play("anim_poison_damage_mob")
+			
 	update_effects() # enleve les effets termines
 
+func delayed_poison() :
+	anim_mob.play("anim_poison_damage_mob")
+	blink_color_mob(0.5, Color.MEDIUM_PURPLE, 0.4)
+	anim_mob.animation_finished.disconnect(delayed_poison)
 
 func end_turn_effects() :
 	# fonction pour gerer les effets qui s'appliquent/decomptent en fin de tour
