@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dy47r2afrlwpt" path="res://scenes/ui/ui.gd" id="1_g5kmx"]
 [ext_resource type="FontFile" uid="uid://d1otpcu3rck40" path="res://assets/fonts/8px-Habbo8.ttf" id="1_u7n8c"]
 [ext_resource type="PackedScene" uid="uid://q86ofee2uhiv" path="res://scenes/ui/button.tscn" id="2_f5cxw"]
+[ext_resource type="Texture2D" uid="uid://v5gq6o1vkrgd" path="res://assets/map/pano.png" id="2_mcuwi"]
 [ext_resource type="Texture2D" uid="uid://c7opw0ayan1x3" path="res://assets/ui/hands/Knife.png" id="3_vnqvi"]
 [ext_resource type="Texture2D" uid="uid://d1j1kne7bjg7w" path="res://assets/items/mushroom.png" id="3_yy7ol"]
 [ext_resource type="Texture2D" uid="uid://brbvgyj5487gk" path="res://assets/ui/hands/left_thumb.png" id="4_7ygsn"]
@@ -49,6 +50,7 @@
 [ext_resource type="Texture2D" uid="uid://s8em55lykyvm" path="res://assets/ui/health_bar/full_food.png" id="34_o2sfg"]
 [ext_resource type="FontFile" uid="uid://qsywqf2nsk8s" path="res://assets/fonts/16px-Royalati.ttf" id="39_0xdx3"]
 [ext_resource type="PackedScene" uid="uid://7484y85ha1qc" path="res://scenes/ui/settings.tscn" id="43_h7igw"]
+[ext_resource type="Texture2D" uid="uid://bi1mor18y1ppy" path="res://assets/ui/intro2.png" id="45_dxwg8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vcaq3"]
 atlas = ExtResource("6_h7igw")
@@ -809,7 +811,32 @@ point_count = 2
 [node name="UI" type="Node2D" unique_id=1784707817 groups=["ui"]]
 script = ExtResource("1_g5kmx")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1181225972]
+[node name="Pano" type="Sprite2D" parent="." unique_id=1670836782 groups=["pano_ui"]]
+visible = false
+position = Vector2(122, 100)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_mcuwi")
+
+[node name="Label" type="Label" parent="Pano" unique_id=345786898]
+texture_filter = 1
+custom_minimum_size = Vector2(400, 350)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -918.0
+offset_top = -818.182
+offset_right = -118.0
+offset_bottom = -443.182
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 48
+text = " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. "
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=110334406]
 offset_left = 2.0
 offset_right = 223.0
 offset_bottom = 41.0
@@ -1262,19 +1289,25 @@ volume_display = {
 "Sfx": NodePath("MarginContainer/HBoxContainer/VBoxContainer/sfx/Label3")
 }
 
-[node name="Intro" type="Sprite2D" parent="." unique_id=822738124 groups=["intro"]]
-visible = false
-position = Vector2(112, 71)
-scale = Vector2(0.619792, 0.619792)
-texture = ExtResource("23_26a3v")
-
 [node name="player_effects_container" parent="." unique_id=2034093358 groups=["player_effects_container"] instance=ExtResource("5_67jad")]
 offset_left = 231.0
 offset_top = 43.0
 offset_right = 320.0
 offset_bottom = 81.0
 
-[node name="game_over" type="Label" parent="." unique_id=1417250608 groups=["game_over"]]
+[node name="Intro2" type="Sprite2D" parent="." unique_id=6273823 groups=["intro"]]
+visible = false
+position = Vector2(159, 93)
+scale = Vector2(0.716237, 0.716237)
+texture = ExtResource("23_26a3v")
+
+[node name="Intro3" type="Sprite2D" parent="." unique_id=1289255839 groups=["intro2"]]
+visible = false
+position = Vector2(159, 93)
+scale = Vector2(0.716237, 0.716237)
+texture = ExtResource("45_dxwg8")
+
+[node name="game_over" type="Label" parent="." unique_id=1977892729 groups=["game_over"]]
 visible = false
 offset_left = 36.0
 offset_top = 54.0

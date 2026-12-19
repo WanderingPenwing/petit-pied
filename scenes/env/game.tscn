@@ -117,3 +117,6 @@ containers = Dictionary[Vector2i, ExtResource("7_wb21x")]({
 Vector2i(-1, -1): SubResource("Resource_m756p"),
 Vector2i(1, 1): SubResource("Resource_76x4k")
 })
+panos = Dictionary[Vector2i, String]({
+Vector2i(-1, 1): "AAAAAAHHHH"
+})
