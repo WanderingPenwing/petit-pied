@@ -23,7 +23,7 @@ var last_state = 0
 
 func _ready() -> void:
 	player.moved.connect(player_moved) # pour le bobbing
-	$Intro.show() # pour etre sur de l'afficher au debut
+	$Intro2.show() # pour etre sur de l'afficher au debut
 
 
 func _on_inventory_clicked() -> void:

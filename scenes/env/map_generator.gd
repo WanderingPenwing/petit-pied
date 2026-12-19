@@ -5,6 +5,7 @@ extends Node3D
 const WALL: Resource = preload("res://scenes/static/wall.tscn")
 const FLOOR: Resource = preload("res://scenes/static/floor.tscn")
 const LOG: Resource = preload("res://scenes/static/log.tscn")
+const PANO: Resource = preload("res://scenes/static/pano.tscn")
 const STRAWBERRYSAURUS: Resource = preload("res://scenes/entities/mobs/strawberrysaurus.tscn")
 const CARROT_REX: Resource = preload("res://scenes/entities/mobs/carrot-rex.tscn")
 const DINO_SUS: Resource = preload("res://scenes/entities/mobs/dino_sus.tscn")
@@ -55,4 +56,9 @@ func _ready() -> void:
 		log.position = Vector3(pos.x, 0, pos.y)
 		log.inventory = layout.containers[pos]
 		self.add_child(log)
-		print("!", pos, " ", len(log.inventory.items))
+	
+	for pos in layout.panos :
+		var pano = PANO.instantiate()
+		pano.position = Vector3(pos.x, 0, pos.y)
+		pano.text = layout.panos[pos]
+		self.add_child(pano)

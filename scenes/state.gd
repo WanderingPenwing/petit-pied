@@ -31,6 +31,12 @@ func _input(event: InputEvent) -> void:
 	if current != INTRO : return
 	if event is InputEventKey or event is InputEventMouseButton :
 		get_tree().get_first_node_in_group("intro").hide()
+		var intro2 = get_tree().get_first_node_in_group("intro2")
+		intro2.show()
+		var tween = get_tree().create_tween()
+		tween.tween_interval(0.2)
+		tween.tween_callback(intro2.hide)
+		
 		SoundsManager.play_sound(SCROLL_SOUND, "Sfx", false, 2.8)
 		current = EXPLORING
 		effects_container = get_tree().get_first_node_in_group("player_effects_container")
