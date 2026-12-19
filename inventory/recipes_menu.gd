@@ -7,8 +7,8 @@ const RECIPE_DISPLAY: Resource = preload("res://inventory/recipe_display.tscn")
 
 # liste des recettes du menu
 var recipes: Array[Recipe] = [
-	preload("res://inventory/recipes/mushroom.tres"),
-	preload("res://inventory/recipes/citrus.tres"),
+	#preload("res://inventory/recipes/mushroom.tres"),
+	#preload("res://inventory/recipes/citrus.tres"),
 	preload("res://inventory/recipes/toast-rex.tres"),
 	preload("res://inventory/recipes/soup.tres"),
 	preload("res://inventory/recipes/fruit_salad.tres"),
