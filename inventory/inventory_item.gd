@@ -51,7 +51,7 @@ func use(eater: Node, target: Node) :
 		target.add_effect(EFFECT_NAMES[consumed_effect], strength, duration)
 		return true
 	
-	if EFFECT_NAMES[consumed_effect] in ["Heal", "Strong", "Clense", "Quick", "Basic"] :
+	if EFFECT_NAMES[consumed_effect] in ["Heal", "Strong", "Cleanse", "Quick", "Basic"] :
 		# applique l'effet, voir res://scenes/entities/effect_component.gd pour l'implementation
 		eater.add_effect(EFFECT_NAMES[consumed_effect], strength, duration)
 		if eater.get_parent().log_name == "Player" : # si c'est le player qui mange

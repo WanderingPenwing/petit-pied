@@ -17,11 +17,11 @@ const NUMBERS = [
 	preload("res://assets/ui/effects/3.png"),
 	preload("res://assets/ui/effects/4.png"),
 	preload("res://assets/ui/effects/5.png"),
+	preload("res://assets/ui/effects/combat.png"),
 ]
 
 func _ready() -> void:
-	for child in get_children() :
-		child.queue_free()
+	clear()
 
 func clear() :
 	for child in get_children() :
@@ -33,5 +33,5 @@ func update_effects_list(effects: Array[String], effect_timers: Array[float]) :
 	for i in range(len(effects)) :
 		var slot = EFFECT_SLOT.instantiate()
 		slot.get_child(1).texture = TEXTURES[effects[i]]
-		slot.get_child(2).texture = NUMBERS[int(effect_timers[i])]
+		slot.get_child(2).texture = NUMBERS[min(6, int(effect_timers[i]))]
 		self.add_child(slot)

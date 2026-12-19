@@ -15,7 +15,7 @@ func add_effect(effect: String, strength: float, duration: float) :
 	# ajoute un effet, utilise par res://inventory/inventory_item.gd
 	log.add(get_parent().log_name + " got " + effect + " " + str(strength))
 	
-	if effect == "Cleansed" :
+	if effect == "Cleanse" :
 		for bad_effect in ["Poison", "Burning", "Weak", "Tendered", "Seasoned"] :
 			if not bad_effect in effects : continue # si on a pas l'effet on l'enleve pas
 			var idx = effects.find(bad_effect)

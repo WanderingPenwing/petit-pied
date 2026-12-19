@@ -10,5 +10,5 @@ texture = ExtResource("2_pjrxj")
 description = "A fluffy carrot cake, its flavor is incredible !"
 consumed_effect = 5
 strength = 5.0
-duration = -1.0
+duration = 1000.0
 metadata/_custom_type_script = "uid://besj778lacvif"
