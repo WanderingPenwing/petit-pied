@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://ynv35uks4l4v"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_moxlv"]
-[ext_resource type="Texture2D" uid="uid://bbwdqjwebc770" path="res://assets/items/egg.png" id="2_vmlpq"]
+[ext_resource type="Texture2D" uid="uid://e8xtbws4ti1j" path="res://assets/items/omelet.png" id="2_moxlv"]
 
 [resource]
 script = ExtResource("1_moxlv")
-name = "The Egg"
-texture = ExtResource("2_vmlpq")
-description = "Oh god I'm salivating just looking at it !!"
+name = "The Omelet"
+texture = ExtResource("2_moxlv")
+description = "Oh god I'm salivating just looking at it !!
+(goal of the game)"
 metadata/_custom_type_script = "uid://besj778lacvif"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://dhiuurlj22lpc"]
+
+[ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_o5b48"]
+[ext_resource type="Texture2D" uid="uid://6cwgk52qsl1x" path="res://assets/items/croissant.png" id="2_qrs1e"]
+
+[resource]
+script = ExtResource("1_o5b48")
+name = "Emergency Croissant"
+texture = ExtResource("2_qrs1e")
+description = "Who knew you were so good at making them in the wild ?"
+consumed_effect = 1
+strength = 30.0
+metadata/_custom_type_script = "uid://besj778lacvif"
