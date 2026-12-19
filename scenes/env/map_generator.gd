@@ -8,6 +8,7 @@ const LOG: Resource = preload("res://scenes/static/log.tscn")
 const PANO: Resource = preload("res://scenes/static/pano.tscn")
 const HINTS_ZONE: Resource = preload("res://scenes/static/hints_zone.tscn")
 const SOUND_ZONE: Resource = preload("res://scenes/static/sound_zone.tscn")
+const WYNVERN_EGG: Resource = preload("res://scenes/static/wyvern_egg.tscn")
 
 const STRAWBERRYSAURUS: Resource = preload("res://scenes/entities/mobs/strawberrysaurus.tscn")
 const CARROT_REX: Resource = preload("res://scenes/entities/mobs/carrot-rex.tscn")
@@ -77,3 +78,7 @@ func _ready() -> void:
 		sound_zone.position = Vector3(pos.x, 0, pos.y)
 		sound_zone.sound = layout.sound_zone[pos]
 		self.add_child(sound_zone)
+	
+	var wyvern_egg = WYNVERN_EGG.instantiate()
+	wyvern_egg.position = Vector3(layout.wyvern_egg.x, 0, layout.wyvern_egg.y)
+	self.add_child(wyvern_egg)

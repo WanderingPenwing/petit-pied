@@ -202,3 +202,4 @@ Vector2i(6, 2): "Time to hunt for ingredients !"
 sound_zone = Dictionary[Vector2i, AudioStream]({
 Vector2i(-13, 26): ExtResource("23_dtjk6")
 })
+wyvern_egg = Vector2i(-20, 29)

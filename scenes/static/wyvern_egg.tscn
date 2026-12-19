@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://1yb8lrqs8bgd"]
+
+[ext_resource type="Script" uid="uid://bt2s8wddcs0nh" path="res://scenes/static/wyvern_egg.gd" id="1_ievva"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q5fd4"]
+
+[node name="Wyvern egg" type="Node3D" unique_id=1417153287]
+script = ExtResource("1_ievva")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1839251906]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1079548013]
+shape = SubResource("BoxShape3D_q5fd4")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1939022690]
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

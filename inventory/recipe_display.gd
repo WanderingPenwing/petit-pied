@@ -6,6 +6,7 @@ const LACKS_ITEM_COLOR = Color("c66f5e")
 const SUCCESS_SOUND = preload("res://assets/sound/cooking_sucess.wav")
 const FAIL_SOUND = preload("res://assets/sound/cooking_fail.wav")
 const COOKING_MUSIC = preload("res://assets/sound/music/cooking2.wav")
+const STRANGE_MEAL = preload("res://inventory/items/Strangemeal.tres")
 
 @onready var chopping = get_tree().get_first_node_in_group("chopping")
 @onready var sizzling = get_tree().get_first_node_in_group("sizzling")
@@ -55,7 +56,7 @@ func cook() :
 	# lance la cuisine de la recette
 	if not possible: return # on a pas assez d'ingredients
 	SoundsManager.clear_music()
-	SoundsManager.play_sound(COOKING_MUSIC, "Music", false, 1.5, SoundsManager, true, true)
+	SoundsManager.play_sound(COOKING_MUSIC, "Music", false, 1, SoundsManager, true, true)
 	
 	# on retire les items de l'inventaire
 	inventory.drop(recipe.ingredient1, recipe.ingredient1_number) # fait appel a drop de (res://inventory/inventory_grid.gd)
@@ -98,8 +99,9 @@ func finished(score: float) :
 	else : # echec
 		SoundsManager.play_sound(FAIL_SOUND, "Sfx", false, 1.5)
 		log.add("Failed recipe") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+		inventory.pickup(STRANGE_MEAL, 1)
 	
 	SoundsManager.clear_music()
-	SoundsManager.play_sound(SoundsManager.Music, "Music", false, 1.5, SoundsManager, true, true)
+	SoundsManager.play_sound(SoundsManager.Music, "Music", false, 1, SoundsManager, true, true)
 	# on revient a l'etat du menu des recettes
 	State.current = State.RECIPE_MENU # voir res://scenes/state.gd pour la gestion de l'etat du jeu

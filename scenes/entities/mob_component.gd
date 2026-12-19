@@ -34,7 +34,7 @@ func _on_body_entered(body: Node3D) -> void:
 	# quand on detecte un truc
 	if body.is_in_group("player") : # si c'est le joueur alors on demarre un combat
 		SoundsManager.clear_music()
-		SoundsManager.play_sound(COMBAT_MUSIC, "Music", false, 1.5, SoundsManager, true, true)
+		SoundsManager.play_sound(COMBAT_MUSIC, "Music", false, 1, SoundsManager, true, true)
 		log.add("It's dinner time !") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		in_combat = true # pour savoir si c'est nous qui somme en combat (touts es mobs recoivent les events)
 		attack_number = 0 # pour compter les attaques avant un un effet de bouffe
@@ -143,7 +143,7 @@ func end_combat() :
 	$effect_component.remove_from_group("ennemy_effect_component")
 	in_combat = false
 	SoundsManager.clear_music()
-	SoundsManager.play_sound(SoundsManager.Music, "Music", false, 1.5, SoundsManager, true, true)
+	SoundsManager.play_sound(SoundsManager.Music, "Music", false, 1, SoundsManager, true, true)
 
 func escape_combat() :
 	# appele quand le joueur fuit un combat

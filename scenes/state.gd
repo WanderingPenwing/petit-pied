@@ -4,6 +4,8 @@ extends Node
 
 const HURT_SOUND = preload("res://assets/sound/hurt_player.wav")
 const SCROLL_SOUND = preload("res://assets/sound/page.wav")
+const HUNGY_SOUND = preload("res://assets/sound/hungy.wav")
+const VERY_HUNGY_SOUND = preload("res://assets/sound/very_hungy.wav")
 
 const INTRO = -1
 const EXPLORING = 0
@@ -59,6 +61,14 @@ func hurt(damage: float) :
 
 func tire(amount: float) :
 	# fait diminuer la barre de nourriture du joueur (utilise quand on bouge par res://scenes/entities/player.gd)
+	
+	if food - amount < 50 and food >= 50 :
+		SoundsManager.play_sound(HUNGY_SOUND, "Sfx", false, 5)
+		get_tree().get_first_node_in_group("log").add("You start to feel hungry")
+	if food - amount < 20 and food >= 20 :
+		SoundsManager.play_sound(VERY_HUNGY_SOUND, "Sfx", false, 8)
+		get_tree().get_first_node_in_group("log").add("You feel VERY hungry")
+		
 	food -= amount
 	if food <= 0 : # FIIIIINNNN
 		get_tree().get_first_node_in_group("log").add("You are exhausted ! Game Over...")

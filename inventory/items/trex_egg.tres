@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://bpwdlvm1ta5wc"]
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://bpwdlvm1ta5wc"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_cuqm0"]
 [ext_resource type="Texture2D" uid="uid://bbwdqjwebc770" path="res://assets/items/egg.png" id="2_di2gs"]
@@ -8,9 +8,7 @@ script = ExtResource("1_cuqm0")
 name = "T-rex egg"
 texture = ExtResource("2_di2gs")
 description = "the spawn of the mightiest of creatures
-(it makes an excellent omelet)"
-weapon = false
+(it makes very fine cakes)"
 consumed_effect = 1
 strength = 25.0
-duration = 0.0
 metadata/_custom_type_script = "uid://besj778lacvif"

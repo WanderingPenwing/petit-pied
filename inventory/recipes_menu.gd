@@ -13,9 +13,9 @@ var recipes: Array[Recipe] = [
 	preload("res://inventory/recipes/soup.tres"),
 	preload("res://inventory/recipes/fruit_salad.tres"),
 	preload("res://inventory/recipes/carrotcake.tres"),
-	preload("res://inventory/recipes/tortilla.tres"),
 	preload("res://inventory/recipes/borger.tres"),
-	preload("res://inventory/recipes/pie.tres")
+	preload("res://inventory/recipes/pie.tres"),
+	preload("res://inventory/recipes/tortilla.tres")
 ]
 
 @export var button_color : Color
