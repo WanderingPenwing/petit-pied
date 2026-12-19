@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b04var0anxvew"]
+[gd_scene format=3 uid="uid://b04var0anxvew"]
 
 [ext_resource type="Texture2D" uid="uid://pbiwpos7u2oh" path="res://assets/ennemies/dino_sus.png" id="1_hfytv"]
 [ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_hfytv"]
@@ -18,16 +18,15 @@ piercing = 2
 dropped_item = ExtResource("3_2q55w")
 dropped_quantity = 5
 attack_damage = 50.0
-attacks_before_item = -1
 metadata/_custom_type_script = "uid://cewjdswqh6dbq"
 
-[node name="dino2" type="Node3D"]
+[node name="dino2" type="Node3D" unique_id=1057279921]
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1000263837]
 transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0, 0.337819, 0)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("1_hfytv")
 
-[node name="mob_component" parent="." instance=ExtResource("2_hfytv")]
+[node name="mob_component" parent="." unique_id=627947193 instance=ExtResource("2_hfytv")]
 stats = SubResource("Resource_r8s6t")

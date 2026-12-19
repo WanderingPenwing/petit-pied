@@ -9,7 +9,7 @@ const N_SLOTS = 4*9
 
 # la liste items contient les deux slots d'arme (index 0 c'est gauche, index 1 c'est droite, puis tout le reste de l'inventaire)
 # je donnes les armes de bases
-var items: Array[InvItem] = [preload("res://inventory/items/knife.tres"), preload("res://inventory/items/fork.tres"), preload("res://inventory/items/mallet.tres")]
+var items: Array[InvItem] = [preload("res://inventory/items/knife.tres"), preload("res://inventory/items/fork.tres")]
 var item_quantities: Array[int] = [1, 1, 1] # je range le nombre d'item dans un slot a part
 
 var holding: int = -1 # index du slot que je tiens (quand je bouge un truc)

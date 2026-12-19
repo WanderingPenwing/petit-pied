@@ -1,11 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://bhchiac6blxqr"]
+[gd_scene format=3 uid="uid://bhchiac6blxqr"]
 
 [ext_resource type="Texture2D" uid="uid://8khocjf7ecy0" path="res://assets/ennemies/strawberrysaurus.png" id="1_gjhpe"]
 [ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_r8s6t"]
 [ext_resource type="Texture2D" uid="uid://deb786s4t7d57" path="res://assets/ennemies/strawberrysaurus_attak.png" id="3_1gi1v"]
 [ext_resource type="Script" uid="uid://cewjdswqh6dbq" path="res://scenes/entities/mob_resource.gd" id="3_gjhpe"]
 [ext_resource type="Resource" uid="uid://dl642mcwuyyse" path="res://inventory/items/mushroom.tres" id="3_jwa2n"]
-[ext_resource type="Resource" path="res://inventory/items/berries.tres" id="3_r8s6t"]
+[ext_resource type="Resource" uid="uid://bosc4md33psr2" path="res://inventory/items/berries.tres" id="3_r8s6t"]
 
 [sub_resource type="Resource" id="Resource_r8s6t"]
 script = ExtResource("3_gjhpe")
@@ -14,22 +14,19 @@ base_texture = ExtResource("1_gjhpe")
 attack_texture = ExtResource("3_1gi1v")
 health = 100.0
 blunting = 2
-cutting = 0
-piercing = 0
 dropped_item = ExtResource("3_r8s6t")
-dropped_quantity = 1
 attack_item = ExtResource("3_jwa2n")
 attack_damage = 5.0
-attacks_before_item = 6
+attacks_before_item = 4
 metadata/_custom_type_script = "uid://cewjdswqh6dbq"
 
-[node name="dino2" type="Node3D"]
+[node name="dino2" type="Node3D" unique_id=1876197993]
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1744432216]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.442559, 0)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("1_gjhpe")
 
-[node name="mob_component" parent="." instance=ExtResource("2_r8s6t")]
+[node name="mob_component" parent="." unique_id=434414733 instance=ExtResource("2_r8s6t")]
 stats = SubResource("Resource_r8s6t")

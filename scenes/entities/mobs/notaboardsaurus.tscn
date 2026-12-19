@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dd0ya7yqv3aqd"]
+[gd_scene format=3 uid="uid://dd0ya7yqv3aqd"]
 
 [ext_resource type="Texture2D" uid="uid://d16lifp864mwt" path="res://assets/ennemies/notaboardsaurus.png" id="1_usdhv"]
 [ext_resource type="PackedScene" uid="uid://4grn78bc1lk7" path="res://scenes/entities/mob_component.tscn" id="2_usdhv"]
@@ -11,22 +11,19 @@ name = "NotABoard"
 base_texture = ExtResource("1_usdhv")
 attack_texture = ExtResource("1_usdhv")
 health = 70.0
-blunting = 2
+blunting = 1
 cutting = 2
-piercing = 2
 dropped_item = ExtResource("3_htbal")
-dropped_quantity = 1
 attack_damage = 5.0
-attacks_before_item = -1
 metadata/_custom_type_script = "uid://cewjdswqh6dbq"
 
-[node name="dino2" type="Node3D"]
+[node name="dino2" type="Node3D" unique_id=1555289006]
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=160105287]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.338575, 0)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("1_usdhv")
 
-[node name="mob_component" parent="." instance=ExtResource("2_usdhv")]
+[node name="mob_component" parent="." unique_id=1488055611 instance=ExtResource("2_usdhv")]
 stats = SubResource("Resource_r8s6t")
