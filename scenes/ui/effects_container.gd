@@ -6,7 +6,9 @@ const TEXTURES = {
 	"Burning" : preload("res://assets/ui/effects/burning.png"),
 	"Strong" : preload("res://assets/ui/effects/strong.png"),
 	"Weak" : preload("res://assets/ui/effects/weak.png"),
-	"Quick" : preload("res://assets/ui/effects/quick.png")
+	"Quick" : preload("res://assets/ui/effects/quick.png"),
+	"Seasoned" : preload("res://assets/ui/effects/seasoned.png"),
+	"Tenderised" : preload("res://assets/ui/effects/tenderised.png")
 }
 const NUMBERS = [
 	preload("res://assets/ui/effects/1.png"),

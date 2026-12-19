@@ -37,7 +37,6 @@ func set_sequence(sequence: String, item: Texture) :
 	
 	# animation du couteau qui se deplace 
 	var tween = get_tree().create_tween()
-	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_interval(0.5)
 	$Choppa.position = Vector2(90, 75)
 	tween.tween_property($Choppa, "position:x", 270, CUTTING_DURATION)

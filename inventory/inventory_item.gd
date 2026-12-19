@@ -59,3 +59,6 @@ func use(eater: Node, target: Node) :
 	
 	# on a pas reussi a appliquer d'effets
 	return false
+
+func effect_name() :
+	return EFFECT_NAMES[consumed_effect]

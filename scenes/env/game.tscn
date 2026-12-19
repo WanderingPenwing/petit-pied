@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://bat7kj668scmf"]
+[gd_scene format=4 uid="uid://bat7kj668scmf"]
 
 [ext_resource type="Material" uid="uid://d3gd0aal6i8av" path="res://scenes/env/view_shader.tres" id="1_mfsgg"]
 [ext_resource type="Script" uid="uid://irkux61kjnjg" path="res://scenes/ui/game.gd" id="2_0pgcu"]
@@ -10,6 +10,18 @@
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="8_tmahq"]
 [ext_resource type="Resource" uid="uid://bpwdlvm1ta5wc" path="res://inventory/items/trex_egg.tres" id="9_wyp5h"]
 [ext_resource type="Resource" uid="uid://de0l0ms8ibhth" path="res://inventory/items/fruit.tres" id="10_ra0ve"]
+[ext_resource type="Resource" uid="uid://by2j3gr2e7joh" path="res://inventory/items/salt.tres" id="11_wyp5h"]
+[ext_resource type="Resource" uid="uid://skltf4uau1io" path="res://inventory/items/carrot.tres" id="12_ra0ve"]
+[ext_resource type="Resource" uid="uid://c5rj1mlk2rl20" path="res://inventory/items/wheat.tres" id="13_lswkq"]
+[ext_resource type="Resource" uid="uid://j2g76pemoqjk" path="res://inventory/items/Pepper.tres" id="14_wgmdp"]
+[ext_resource type="Resource" uid="uid://bosc4md33psr2" path="res://inventory/items/berries.tres" id="15_6plxp"]
+[ext_resource type="Resource" uid="uid://srul56buxx0x" path="res://inventory/items/citrus.tres" id="16_nnfjm"]
+[ext_resource type="Resource" uid="uid://dl642mcwuyyse" path="res://inventory/items/mushroom.tres" id="17_wgmdp"]
+[ext_resource type="Resource" uid="uid://1w4o7ah8twfx" path="res://inventory/items/Tortilla.tres" id="18_pfu78"]
+[ext_resource type="Resource" uid="uid://cco86jkt0fupt" path="res://inventory/items/fruitsalad.tres" id="19_dtjk6"]
+[ext_resource type="Resource" uid="uid://yln7va8m3cbf" path="res://inventory/items/Strangemeal.tres" id="20_t1jfo"]
+[ext_resource type="Resource" uid="uid://bcuf3teqlxamj" path="res://inventory/items/pie.tres" id="21_fhpqx"]
+[ext_resource type="Resource" uid="uid://damd2i8ryq06g" path="res://inventory/items/carrotcake.tres" id="22_586lm"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_n61ef"]
 viewport_path = NodePath("game/ui_view")
@@ -41,11 +53,31 @@ ExtResource("10_ra0ve"): 10
 })
 metadata/_custom_type_script = "uid://cqmlpgs5qtsdl"
 
-[node name="game" type="Node2D"]
+[sub_resource type="Resource" id="Resource_76x4k"]
+script = ExtResource("7_wb21x")
+items = Dictionary[ExtResource("8_tmahq"), int]({
+ExtResource("11_wyp5h"): 100,
+ExtResource("12_ra0ve"): 100,
+ExtResource("10_ra0ve"): 100,
+ExtResource("13_lswkq"): 100,
+ExtResource("14_wgmdp"): 100,
+ExtResource("15_6plxp"): 100,
+ExtResource("16_nnfjm"): 100,
+ExtResource("9_wyp5h"): 100,
+ExtResource("17_wgmdp"): 100,
+ExtResource("18_pfu78"): 100,
+ExtResource("19_dtjk6"): 100,
+ExtResource("20_t1jfo"): 100,
+ExtResource("21_fhpqx"): 100,
+ExtResource("22_586lm"): 100
+})
+metadata/_custom_type_script = "uid://cqmlpgs5qtsdl"
 
-[node name="game" type="CanvasLayer" parent="."]
+[node name="game" type="Node2D" unique_id=1901096595]
 
-[node name="canvas" type="TextureRect" parent="game" groups=["canvas"]]
+[node name="game" type="CanvasLayer" parent="." unique_id=709077890]
+
+[node name="canvas" type="TextureRect" parent="game" unique_id=176891059 groups=["canvas"]]
 process_mode = 3
 texture_filter = 1
 texture_repeat = 1
@@ -58,29 +90,30 @@ grow_vertical = 2
 texture = SubResource("ViewportTexture_n61ef")
 script = ExtResource("2_0pgcu")
 
-[node name="ui_view" type="SubViewport" parent="game"]
+[node name="ui_view" type="SubViewport" parent="game" unique_id=623076160]
 size = Vector2i(320, 200)
 
-[node name="world_view" type="Sprite2D" parent="game/ui_view"]
+[node name="world_view" type="Sprite2D" parent="game/ui_view" unique_id=2022039210]
 texture_filter = 1
 texture_repeat = 1
 position = Vector2(120, 75)
 texture = SubResource("ViewportTexture_dydvt")
 
-[node name="UI" parent="game/ui_view" instance=ExtResource("3_kt2y8")]
+[node name="UI" parent="game/ui_view" unique_id=1118092084 instance=ExtResource("3_kt2y8")]
 
-[node name="view" type="SubViewport" parent="game"]
+[node name="view" type="SubViewport" parent="game" unique_id=1414291246]
 size = Vector2i(240, 150)
 
-[node name="world" parent="game/view" instance=ExtResource("4_isvc2")]
+[node name="world" parent="game/view" unique_id=1580160983 instance=ExtResource("4_isvc2")]
 
-[node name="stuff" type="CanvasLayer" parent="."]
+[node name="stuff" type="CanvasLayer" parent="." unique_id=1172814128]
 
-[node name="map_layout" type="TileMapLayer" parent="stuff" groups=["map_layout"]]
+[node name="map_layout" type="TileMapLayer" parent="stuff" unique_id=1089894189 groups=["map_layout"]]
 position = Vector2(-158, 77)
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAEAAAAAAAAAP//AAAAAAAAAAD/////AAABAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAAAAAAAAACAAAAAAAHAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAFAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAADAAUAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAYAAAAGAAAAAAAEAAcAAAAGAAAAAAADAAgAAAAEAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAABAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAADAAoAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAsAAAADAAAAAAAEAAwAAAAAAAAAAAADAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAFAA0AAAAAAAAAAAAFAA4AAAAAAAAAAAAFAA8AAAAAAAAAAAAEAA8AAAAAAAAAAAADAA8AAAAAAAAAAAADAA4AAAAAAAAAAAAEAA4AAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAAAAP//AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAAAAAAAAACAAAAAAAHAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAFAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAADAAUAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAYAAAAGAAAAAAAEAAcAAAAGAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAADAAoAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAsAAAADAAAAAAAEAAwAAAAAAAAAAAADAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAFAA0AAAAAAAAAAAAFAA4AAAAAAAAAAAAFAA8AAAAAAAAAAAAEAA8AAAAAAAAAAAADAA8AAAAAAAAAAAADAA4AAAAAAAAAAAAEAA4AAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_t2vk4")
 script = ExtResource("6_tmahq")
 containers = Dictionary[Vector2i, ExtResource("7_wb21x")]({
-Vector2i(-1, -1): SubResource("Resource_m756p")
+Vector2i(-1, -1): SubResource("Resource_m756p"),
+Vector2i(1, 1): SubResource("Resource_76x4k")
 })

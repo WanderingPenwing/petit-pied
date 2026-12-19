@@ -24,7 +24,9 @@ var hovering: int = -1 # index du slot que j'hover
 @onready var mouse_slot = get_tree().get_first_node_in_group("mouse_slot")
 @onready var canvas = get_tree().get_first_node_in_group("canvas")
 @onready var player_effect_component = get_tree().get_first_node_in_group("player_effect_component")
-
+@onready var anim_player = get_tree().get_first_node_in_group("anim_player")
+@onready var anim_mob = get_tree().get_first_node_in_group("anim_mob")
+@onready var mob_combat_texture = get_tree().get_first_node_in_group("mob_combat_texture")
 
 func _ready() -> void:
 	# on ajoute les slots
@@ -63,12 +65,27 @@ func _process(delta: float) -> void:
 			# voir res://inventory/inventory_item.gd pour l'implementation de use()
 			# le if sert a verifier que l'item a bien ete utilise avant de l'enlever
 			if items[hovering].use(player_effect_component, get_tree().get_first_node_in_group("ennemy_effect_component")) :
-				drop(items[hovering], 1)
 				SoundsManager.play_sound(MUCH_SOUND, "Sfx", true, 1.5)
 				if State.current == State.COMBAT_INVENTORY : # si on est en combat on passe au tour du mob
 					hint.position = Vector2(-200, 0)
 					get_parent().get_parent().hide()
 					get_tree().get_first_node_in_group("ennemy").player_end_turn()
+					if items[hovering].effect_name() in ["Quick", "Strong"] :
+						anim_player.play("anim_statup_player")
+					elif items[hovering].effect_name() in ["Weak"] :
+						var tween = get_tree().create_tween()
+						anim_mob.play("anim_statdown_mob")
+						blink_color_mob(0.4, Color.LIGHT_BLUE, 0.5)
+					elif items[hovering].effect_name() in ["Seasoned"] :
+						anim_mob.play("anim_seasoned_mob")
+						blink_color_mob(0.6, Color.YELLOW_GREEN, 0.3)
+					elif items[hovering].effect_name() in ["Poison"] :
+						anim_mob.play("anim_poison_damage_mob")
+						blink_color_mob(0.2, Color.MEDIUM_PURPLE, 0.4)
+					elif items[hovering].effect_name() in ["Burning"] :
+						anim_mob.play("anim_burning_damage_mob")
+						blink_color_mob(0.5, Color.ORANGE_RED, 0.4)
+				drop(items[hovering], 1)
 	
 	elif holding != -1 : # si on tient quelque chose
 		mouse_slot.position = Vector2(canvas.mouse_pos) - Vector2(12, 12) # on met a jour la position du slot qui suit la souris
@@ -174,3 +191,10 @@ func update_display() :
 	for i in range(2, len(items)) : # pour les slots normaux
 		self.get_child(i-2).update_display(items[i], item_quantities[i])
 	
+
+func blink_color_mob(blink_time, blink_color, duration):
+	var tween = get_tree().create_tween()
+	tween.tween_interval(blink_time)
+	tween.tween_callback(mob_combat_texture.set_modulate.bind(blink_color))
+	tween.tween_interval(duration) 
+	tween.tween_callback(mob_combat_texture.set_modulate.bind(Color.WHITE))

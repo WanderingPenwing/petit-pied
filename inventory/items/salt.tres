@@ -8,4 +8,7 @@ script = ExtResource("1_lmrbv")
 name = "Salt"
 texture = ExtResource("2_web0v")
 description = "Salt"
+consumed_effect = 10
+strength = 5.0
+duration = 2.0
 metadata/_custom_type_script = "uid://besj778lacvif"

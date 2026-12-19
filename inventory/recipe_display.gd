@@ -3,7 +3,7 @@ extends MarginContainer
 ## GERE L'AFFICHAGE ET LA CUISINE D'UNE RECETTE PARTICULIERE
 
 const LACKS_ITEM_COLOR = Color("c66f5e")
-const SUCCESS_SOUND = preload("res://assets/sound/cooking_success.wav")
+const SUCCESS_SOUND = preload("res://assets/sound/cooking_sucess.wav")
 const FAIL_SOUND = preload("res://assets/sound/cooking_fail.wav")
 const COOKING_MUSIC = preload("res://assets/sound/music/cooking2.wav")
 

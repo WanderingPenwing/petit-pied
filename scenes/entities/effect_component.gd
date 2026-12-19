@@ -67,7 +67,7 @@ func start_turn_effects() :
 			anim_player.play("anim_poison_damage_player")
 		else:
 			anim_mob.play("anim_poison_damage_mob")
-	
+			blink_color_mob(0.5, Color.MEDIUM_PURPLE, 0.4)
 	update_effects() # enleve les effets termines
 
 
@@ -84,7 +84,9 @@ func end_turn_effects() :
 			anim_player.play("anim_burning_damage_player")
 		else:
 			anim_mob.play("anim_burning_damage_mob")
-			
+			blink_color_mob(0.5, Color.ORANGE_RED, 0.4)
+		var tween = get_tree().create_tween()
+		tween.tween_interval(0.3)
 	update_effects() # enleve les effets termines
 
 func attack_effect(base: float, coef: float) -> float :
@@ -128,3 +130,10 @@ func clear_combat_effects() :
 		if not effect in effects : continue
 		effect_timers[effects.find(effect)] = 0
 	update_effects()
+
+func blink_color_mob(blink_time, blink_color, duration):
+	var tween = get_tree().create_tween()
+	tween.tween_interval(blink_time)
+	tween.tween_callback(mob_combat_texture.set_modulate.bind(blink_color))
+	tween.tween_interval(duration) 
+	tween.tween_callback(mob_combat_texture.set_modulate.bind(Color.WHITE))

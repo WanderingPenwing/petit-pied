@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://yln7va8m3cbf"]
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://yln7va8m3cbf"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_2q7g7"]
 [ext_resource type="Texture2D" uid="uid://0re6iywg6ulw" path="res://assets/items/strangemeal.png" id="2_y3pve"]
@@ -8,8 +8,7 @@ script = ExtResource("1_2q7g7")
 name = "Strange Meal"
 texture = ExtResource("2_y3pve")
 description = "I think I messed up, this is definitely not edible..."
-weapon = false
 consumed_effect = 3
 strength = 5.0
-duration = 2.0
+duration = 3.0
 metadata/_custom_type_script = "uid://besj778lacvif"
