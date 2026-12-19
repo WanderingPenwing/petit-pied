@@ -1,16 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://4grn78bc1lk7"]
+[gd_scene format=3 uid="uid://4grn78bc1lk7"]
 
 [ext_resource type="Script" uid="uid://ctvd8hjjvfxae" path="res://scenes/entities/mob_component.gd" id="1_tfuxe"]
 [ext_resource type="PackedScene" uid="uid://b2vhrbbh168ls" path="res://scenes/entities/effect_component.tscn" id="2_81usj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lkd1k"]
 
-[node name="mob_component" type="Area3D"]
+[node name="mob_component" type="Area3D" unique_id=1581682155]
 script = ExtResource("1_tfuxe")
 
-[node name="detect_box" type="CollisionShape3D" parent="."]
+[node name="detect_box" type="CollisionShape3D" parent="." unique_id=371434764]
 shape = SubResource("BoxShape3D_lkd1k")
 
-[node name="effect_component" parent="." instance=ExtResource("2_81usj")]
+[node name="effect_component" parent="." unique_id=336871109 instance=ExtResource("2_81usj")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

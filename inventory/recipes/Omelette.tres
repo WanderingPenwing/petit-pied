@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://cmy4uagb2ned3"]
+
+[ext_resource type="Resource" uid="uid://ynv35uks4l4v" path="res://inventory/items/The_Egg.tres" id="1_3qpg1"]
+[ext_resource type="Resource" uid="uid://j2g76pemoqjk" path="res://inventory/items/Pepper.tres" id="2_k0588"]
+[ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="3_so2cv"]
+
+[resource]
+script = ExtResource("3_so2cv")
+ingredient1 = ExtResource("1_3qpg1")
+ingredient1_number = 1
+ingredient2 = ExtResource("2_k0588")
+ingredient2_number = 1
+chopping_sequence = "   |"
+sizzling_sequence = "<>"
+result = ExtResource("1_3qpg1")
+result_number = 1
+metadata/_custom_type_script = "uid://bm0w2m4vlwu73"
