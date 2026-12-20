@@ -14,6 +14,7 @@ var hovered = false
 var enabled = true
 
 @export_enum("exploring", "inventory", "recipe_menu", "cooking", "combat_player", "combat_mob", "combat_inventory", "settings") var state_whitelist: Array[int] = [0, 1, 2, 3, 4]
+@export var intro_button: bool = false
 
 signal clicked
 
@@ -22,13 +23,13 @@ func _ready() -> void:
 	get_tree().get_first_node_in_group("canvas").mouse_moved.connect(mouse_moved)
 	self.color = base_color
 
-func _process(delta: float) -> void:
-	if not State.current in state_whitelist : return # si le bouton n'est pas cense etre actif durant cet etat du jeu, on interrompt
+func _process(delta: float) -> void :
+	if (State.current != State.INTRO or not intro_button) and not State.current in state_whitelist : return # si le bouton n'est pas cense etre actif durant cet etat du jeu, on interrompt
 	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	if Input.is_action_just_pressed("click") and hovered and enabled :
 		# on transmet l'event
 		clicked.emit()
-		SoundsManager.play_sound(CLICKD_SOUND, "Sfx", false, 0.8)
+		SoundsManager.play_sound(CLICKD_SOUND, "Sfx", false, 0.6)
 		# on anime le bouton pour faire l'effet du click
 		self.color = base_color
 		var tween = get_tree().create_tween()
@@ -47,7 +48,7 @@ func enable() : # fonction existe pour marcher avec les tween
 func mouse_moved(pos: Vector2i) :
 	# quand la souris bouge on regarde si on est dessous
 	
-	if not State.current in state_whitelist : # voir res://scenes/state.gd pour la gestion de l'etat du jeu
+	if (State.current != State.INTRO or not intro_button) and not State.current in state_whitelist : # voir res://scenes/state.gd pour la gestion de l'etat du jeu
 		if hovered : # si le bouton est dans un etat de jeu ou il ne fonctionne pas et qu'il etait sous la souris, on desactive le hover
 			hovered = false
 			update_color()

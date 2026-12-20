@@ -29,6 +29,9 @@ func hint_text() -> String :
 		else :
 			text += " " + str(strength)
 	
+	if EFFECT_NAMES[consumed_effect] in ["Burning", "Poison", "Weak", "Seasoned", "Tendered"] :
+		text += " on mob"
+	
 	if duration == 0 :
 		text += " (instant)"
 	elif duration < 101 : 

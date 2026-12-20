@@ -14,6 +14,8 @@ const DISTANCE_SPACE = 24
 
 var ref_sequence: Array[float] = []
 var input_sequence: Array[float] = []
+var started = false
+var visible_since: float = 0
 
 signal finished(float)
 
@@ -22,7 +24,6 @@ func set_sequence(sequence: String, item: Texture) :
 	# appel par res://inventory/recipe_display.gd
 	
 	self.show()
-	SoundsManager.play_sound(BOARD_SOUND, "Sfx", 1.5)
 	$item.texture = item
 	
 	# on regarde la chaine de caracteres "| || ||" et on enregistre la position de chaque coupe dans la liste ref_sequence
@@ -36,15 +37,11 @@ func set_sequence(sequence: String, item: Texture) :
 			bar.position = Vector2(STARTING_X + ref_sequence[-1], 20)
 			self.add_child(bar)
 			ref_sequence.append(ref_sequence[-1] + DISTANCE_CUT)
-	
-	input_sequence = [] # reset de l'input joueur
-	
-	# animation du couteau qui se deplace 
-	var tween = get_tree().create_tween()
-	tween.tween_interval(0.5)
+			
 	$Choppa.position = Vector2(90, 75)
-	tween.tween_property($Choppa, "position:x", 270, CUTTING_DURATION)
-	tween.tween_callback(end_chop)
+	input_sequence = [] # reset de l'input joueur
+	started = false
+	visible_since = 0
 
 func end_chop() :
 	# a la fin de l'animation de chop, on nettoie tout
@@ -90,6 +87,17 @@ func _process(delta: float) -> void:
 	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 	if (not self.visible) or State.current != State.COOKING :
 		return
+	visible_since += delta
+	if visible_since > 0.2 and not started and Input.is_action_just_pressed("click") :
+		SoundsManager.play_sound(BOARD_SOUND, "Sfx", 1.5)
+		# animation du couteau qui se deplace 
+		var tween = get_tree().create_tween()
+		#tween.tween_interval(0.5)
+		tween.tween_property($Choppa, "position:x", 270, CUTTING_DURATION)
+		tween.tween_callback(end_chop)
+		started = true
+		return
+
 	# si on est en train de decouper
 	if $Choppa.position.x - 110 <= -10 : # on attend que le choppa ait un peu avance
 		return

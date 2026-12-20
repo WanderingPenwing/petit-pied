@@ -28,10 +28,7 @@ var log_name = "Player" # pour gerer les effets, voir res://scenes/entities/effe
 var effects_container: Node
 
 
-func _input(event: InputEvent) -> void:
-	# c'est juste pour cacher le tuto d'intro des qu'on fait un truc
-	if current != INTRO : return
-	if event is InputEventKey or event is InputEventMouseButton :
+func finish_intro() :
 		get_tree().get_first_node_in_group("intro").hide()
 		var intro2 = get_tree().get_first_node_in_group("intro2")
 		intro2.show()

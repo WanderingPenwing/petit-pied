@@ -52,8 +52,9 @@ func get_slot(index: int) :
 
 func _process(delta: float) -> void:
 	# si on est pas dans l'inventaire on s'interrompt, voir res://scenes/state.gd pour la gestion de l'etat du jeu
-
-	if not State.current in [State.INVENTORY, State.COMBAT_INVENTORY] : return
+	if not State.current in [State.INVENTORY, State.COMBAT_INVENTORY] : 
+		mouse_slot.position = Vector2(-200, 0)
+		return
 	
 	if holding == -1 and hovering != -1 : # si on hover un slot et qu'on ne tient rien (pas en train de deplacer un truc)
 		if Input.is_action_just_pressed("click") : # on pickup l'item

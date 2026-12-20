@@ -1300,6 +1300,16 @@ offset_bottom = 40.0
 texture = ExtResource("14_4w2x3")
 script = ExtResource("17_ygedu")
 
+[node name="hint2" type="Label" parent="chop" unique_id=1429873448]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 132.0
+offset_right = 197.0
+offset_bottom = 155.0
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 8
+text = "left click to cut (click to start)"
+
 [node name="item" type="TextureRect" parent="chop" unique_id=591082590]
 texture_filter = 1
 layout_mode = 0
@@ -1339,10 +1349,31 @@ volume_display = {
 }
 
 [node name="Intro2" type="Sprite2D" parent="." unique_id=6273823 groups=["intro"]]
-visible = false
 position = Vector2(159, 93)
 scale = Vector2(0.716237, 0.716237)
 texture = ExtResource("23_26a3v")
+
+[node name="button" parent="Intro2" unique_id=1517019257 instance=ExtResource("2_f5cxw")]
+offset_left = -29.0
+offset_top = 93.0
+offset_right = 26.0
+offset_bottom = 119.0
+state_whitelist = Array[int]([0])
+intro_button = true
+
+[node name="Label" type="Label" parent="Intro2" unique_id=1295297044]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = 97.0
+offset_right = -482.0
+offset_bottom = -280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 16
+text = "hide"
 
 [node name="Intro3" type="Sprite2D" parent="." unique_id=1289255839 groups=["intro2"]]
 visible = false
@@ -1380,3 +1411,4 @@ texture = ExtResource("54_2vkjh")
 [connection signal="clicked" from="recipe_button" to="." method="_on_recipe_button_clicked"]
 [connection signal="clicked" from="flee_button" to="." method="_on_flee_button_clicked"]
 [connection signal="clicked" from="settings_button" to="." method="_on_settings_button_clicked"]
+[connection signal="clicked" from="Intro2/button" to="." method="_on_intro_button_clicked"]

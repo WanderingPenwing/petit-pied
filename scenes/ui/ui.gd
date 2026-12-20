@@ -268,3 +268,7 @@ func _on_settings_button_clicked() -> void:
 		State.current = last_state
 		$settings.hide()
 	
+
+
+func _on_intro_button_clicked() -> void:
+	State.finish_intro()

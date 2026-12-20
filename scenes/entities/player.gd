@@ -55,9 +55,9 @@ func move_player(move: String) :
 	if move in ["side_left", "side_right"] : # on tourne
 		var tween = get_tree().create_tween()
 		if move == "side_left" :
-			tween.tween_property(self, "rotation", rotation + Vector3(0, PI/2, 0), anim_time)
+			tween.tween_property(self, "rotation", Vector3(0, round(rotation.y*2/PI + 1) * PI/2, 0), anim_time)
 		else :
-			tween.tween_property(self, "rotation", rotation + Vector3(0, -PI/2, 0), anim_time)
+			tween.tween_property(self, "rotation", Vector3(0, round(rotation.y*2/PI - 1) * PI/2, 0), anim_time)
 		tween.tween_callback(update_2d_pos.bind(Vector3(0, 0, 0)))
 	
 	if move in ["ui_up", "ui_down", "ui_left", "ui_right"] : # on translate
@@ -71,7 +71,7 @@ func move_player(move: String) :
 		if move == "ui_right" :
 			step = Vector3(1, 0, 0)
 		
-		var new_pos = position + transform.basis * step
+		var new_pos = Vector3(round(position.x), 0, round(position.z)) + transform.basis * step
 		# on anime le mouvement 
 		if valid_pos(new_pos) :
 			SoundsManager.play_sound(JUMP_SOUND,"Sfx", true, 1.2)

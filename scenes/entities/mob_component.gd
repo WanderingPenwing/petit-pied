@@ -142,8 +142,8 @@ func heal(amount:float) :
 
 func end_combat() :
 	player_effect_component.clear_combat_effects()
-	effects_container.clear()
 	$effect_component.clear_combat_effects()
+	effects_container.clear()
 	self.remove_from_group("ennemy")
 	$effect_component.remove_from_group("ennemy_effect_component")
 	in_combat = false
