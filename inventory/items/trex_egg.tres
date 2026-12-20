@@ -7,7 +7,7 @@
 script = ExtResource("1_cuqm0")
 name = "T-rex egg"
 texture = ExtResource("2_di2gs")
-description = "the spawn of the mightiest of creatures
+description = "The spawn of the mightiest of creatures
 (it makes very fine cakes)"
 consumed_effect = 1
 strength = 25.0

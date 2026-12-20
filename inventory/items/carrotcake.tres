@@ -5,9 +5,9 @@
 
 [resource]
 script = ExtResource("1_0n47f")
-name = "Carrot Cake"
+name = "CarrotRex Cake"
 texture = ExtResource("2_pjrxj")
-description = "A fluffy carrot cake, its flavor is incredible !"
+description = "A fluffy carrotrex cake, its flavor is incredible !"
 consumed_effect = 5
 strength = 5.0
 duration = 1000.0

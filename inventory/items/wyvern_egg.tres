@@ -8,5 +8,5 @@ script = ExtResource("1_5283t")
 name = "Wyvern Egg"
 texture = ExtResource("2_ljmer")
 description = "The most delicious of all,
-it would make for delicious omelette"
+it would make for delicious omelette."
 metadata/_custom_type_script = "uid://besj778lacvif"

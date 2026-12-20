@@ -7,5 +7,5 @@
 script = ExtResource("1_ml1qw")
 name = "Mushroom"
 texture = ExtResource("2_skw8q")
-description = "Mushroom mushroom"
+description = "A big mushroom, taste good but can be poisonous in large quantities !"
 metadata/_custom_type_script = "uid://besj778lacvif"

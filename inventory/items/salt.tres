@@ -7,7 +7,7 @@
 script = ExtResource("1_lmrbv")
 name = "Salt"
 texture = ExtResource("2_web0v")
-description = "Salt"
+description = "There's nothing better to enhance the flavor or meals."
 consumed_effect = 10
 strength = 5.0
 duration = 2.0
