@@ -1028,6 +1028,7 @@ offset_bottom = 195.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_u7n8c")
 theme_override_font_sizes/font_size = 8
+clip_text = true
 script = ExtResource("4_jcn1r")
 
 [node name="inventory_button" parent="." unique_id=63388339 instance=ExtResource("2_f5cxw")]
@@ -1233,7 +1234,7 @@ grow_vertical = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 2
+theme_override_constants/margin_bottom = 12
 
 [node name="scroll" type="ScrollContainer" parent="recipes/margins" unique_id=916130625]
 layout_mode = 2
@@ -1241,6 +1242,17 @@ theme = SubResource("Theme_0xdx3")
 
 [node name="box" type="VBoxContainer" parent="recipes/margins/scroll" unique_id=1889053142]
 layout_mode = 2
+
+[node name="hint2" type="Label" parent="recipes" unique_id=1969262929]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 134.0
+offset_right = 197.0
+offset_bottom = 157.0
+theme_override_fonts/font = ExtResource("1_u7n8c")
+theme_override_font_sizes/font_size = 8
+text = "left click to start a recipe"
+horizontal_alignment = 1
 
 [node name="player_effects_container" parent="." unique_id=2034093358 groups=["player_effects_container"] instance=ExtResource("5_67jad")]
 offset_left = 231.0

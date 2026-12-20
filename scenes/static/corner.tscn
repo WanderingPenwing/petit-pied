@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bympilqstixfv"]
+
+[ext_resource type="Texture2D" uid="uid://2i6mq3civvki" path="res://assets/map/wall3.png" id="1_f45yv"]
+
+[node name="corner" type="Node3D" unique_id=1378152114]
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=335916850]
+transform = Transform3D(0.05656854, 0, 0.05656854, 0, 0.08, 0, -0.05656854, 0, 0.05656854, 0, -0.028529204, 0)
+texture_filter = 0
+texture = ExtResource("1_f45yv")
+
+[node name="Sprite3D5" type="Sprite3D" parent="." unique_id=1143714400]
+transform = Transform3D(0.05656854, 0, -0.05656854, 0, 0.08, 0, 0.05656854, 0, 0.05656854, 0, -0.028529204, 0)
+texture_filter = 0
+texture = ExtResource("1_f45yv")

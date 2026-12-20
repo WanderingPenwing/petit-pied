@@ -9,6 +9,7 @@ const PANO: Resource = preload("res://scenes/static/pano.tscn")
 const HINTS_ZONE: Resource = preload("res://scenes/static/hints_zone.tscn")
 const SOUND_ZONE: Resource = preload("res://scenes/static/sound_zone.tscn")
 const WYNVERN_EGG: Resource = preload("res://scenes/static/wyvern_egg.tscn")
+const CORNER: Resource = preload("res://scenes/static/corner.tscn")
 
 const STRAWBERRYSAURUS: Resource = preload("res://scenes/entities/mobs/strawberrysaurus.tscn")
 const CARROT_REX: Resource = preload("res://scenes/entities/mobs/carrot-rex.tscn")
@@ -48,13 +49,22 @@ func _ready() -> void:
 					self.add_child(entity)
 			
 			else : # si la cellule est vide on regarde si on doit afficher un mur
+				var edge = false
 				for dir in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)] :
 					if layout.get_cell_atlas_coords(pos + dir) != CELL_EMPTY :
+						edge = true
 						# si un voisin d'une case vide est une case pleine, on met un mur
 						var wall = WALL.instantiate()
 						wall.position = Vector3(ix+0.4975*dir.x, 0, iy+0.4975*dir.y)
 						self.add_child(wall)
 						wall.rotate(Vector3(0, 1, 0), PI/2 - atan2(dir.y, dir.x)) # bien orienter le mur
+				if not edge :
+					for delta in [Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, -1), Vector2i(-1, 1)] :
+						if layout.get_cell_atlas_coords(pos + delta) != CELL_EMPTY :
+							var corner = CORNER.instantiate()
+							corner.position = Vector3(ix, 0, iy)
+							self.add_child(corner)
+							break
 	
 	for pos in layout.containers :
 		var log = LOG.instantiate()
