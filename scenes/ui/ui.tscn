@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://cdpln5a7v02q" path="res://assets/ui/fire.png" id="16_ygedu"]
 [ext_resource type="Texture2D" uid="uid://cwj1hnm0wxlyx" path="res://assets/ui/poella.png" id="17_oopc8"]
 [ext_resource type="Script" uid="uid://dobrahev5cp1w" path="res://scenes/ui/chop.gd" id="17_ygedu"]
+[ext_resource type="Texture2D" uid="uid://6cwgk52qsl1x" path="res://assets/items/croissant.png" id="18_2vkjh"]
 [ext_resource type="Script" uid="uid://14blc3t44jt8" path="res://scenes/ui/sizzle.gd" id="20_oopc8"]
 [ext_resource type="Texture2D" uid="uid://n7usour6m1ut" path="res://assets/items/fruit.png" id="21_qmss2"]
 [ext_resource type="Texture2D" uid="uid://4yecynxnldnv" path="res://assets/ui/buttons/settings.png" id="22_puycq"]
@@ -947,6 +948,14 @@ rotation = -3.14159
 scale = Vector2(1, -1)
 texture = ExtResource("3_vnqvi")
 
+[node name="item" type="TextureRect" parent="left_hand" unique_id=243707991]
+visible = false
+offset_left = -106.0
+offset_top = -12.0
+offset_right = -18.0
+offset_bottom = 76.0
+texture = ExtResource("18_2vkjh")
+
 [node name="LeftThumb" type="Sprite2D" parent="left_hand" unique_id=298155147]
 texture = ExtResource("4_7ygsn")
 
@@ -976,6 +985,14 @@ texture = ExtResource("27_khplb")
 [node name="weapon" type="Sprite2D" parent="right_hand" unique_id=1851792094]
 visible = false
 texture = ExtResource("3_vnqvi")
+
+[node name="item" type="TextureRect" parent="right_hand" unique_id=1226715584]
+visible = false
+offset_left = 21.0
+offset_top = -12.0
+offset_right = 109.0
+offset_bottom = 76.0
+texture = ExtResource("18_2vkjh")
 
 [node name="RightThumb" type="Sprite2D" parent="right_hand" unique_id=227965266]
 texture = ExtResource("6_272wc")

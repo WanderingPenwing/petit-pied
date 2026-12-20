@@ -24,7 +24,6 @@
 [ext_resource type="Resource" uid="uid://damd2i8ryq06g" path="res://inventory/items/carrotcake.tres" id="22_586lm"]
 [ext_resource type="AudioStream" uid="uid://t5jqkgy28cxe" path="res://assets/sound/roar.wav" id="23_dtjk6"]
 [ext_resource type="Resource" uid="uid://bbp1igw0j4bhx" path="res://inventory/items/mallet.tres" id="23_t1jfo"]
-[ext_resource type="Resource" uid="uid://bxmdeenlsr3c2" path="res://inventory/items/wyvern_egg.tres" id="24_fhpqx"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_n61ef"]
 viewport_path = NodePath("game/ui_view")
@@ -145,14 +144,6 @@ ExtResource("9_wyp5h"): 6
 })
 metadata/_custom_type_script = "uid://cqmlpgs5qtsdl"
 
-[sub_resource type="Resource" id="Resource_hnpjm"]
-script = ExtResource("7_wb21x")
-items = Dictionary[ExtResource("8_tmahq"), int]({
-ExtResource("14_wgmdp"): 1,
-ExtResource("24_fhpqx"): 1
-})
-metadata/_custom_type_script = "uid://cqmlpgs5qtsdl"
-
 [node name="game" type="Node2D" unique_id=1901096595]
 
 [node name="game" type="CanvasLayer" parent="." unique_id=709077890]
@@ -199,7 +190,6 @@ Vector2i(-10, 23): SubResource("Resource_g6dnx"),
 Vector2i(-4, 7): SubResource("Resource_t1jfo"),
 Vector2i(-1, 25): SubResource("Resource_rkxjs"),
 Vector2i(0, -7): SubResource("Resource_fhpqx"),
-Vector2i(0, 0): SubResource("Resource_hnpjm"),
 Vector2i(0, 11): SubResource("Resource_586lm"),
 Vector2i(1, 1): SubResource("Resource_76x4k"),
 Vector2i(2, 33): SubResource("Resource_xcgb8"),

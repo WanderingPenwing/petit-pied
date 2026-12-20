@@ -97,7 +97,7 @@ func _process(delta: float) -> void:
 		
 		if Input.is_action_just_pressed("click") : # on veut deposer un truc
 			 # si on est au dessus du vide ou qu'on essaye de mettre un item classique dans un slot d'arme
-			if hovering == -1 or (hovering < 2 and not items[holding].weapon) :
+			if hovering == -1 :
 				get_slot(holding).update_display(items[holding], item_quantities[holding]) # on reaffiche le slot initial
 			else :
 				# beaucoup de ligne, mais c'est juste un swap des items a l'index holding et l'index hovering

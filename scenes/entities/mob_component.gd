@@ -53,16 +53,22 @@ func compute_resistance(item: InvItem) :
 		return stats.cutting
 	elif item.name == "Mallet" :
 		return stats.blunting
-	else : 
+	elif item.name == "Fork" : 
 		return stats.piercing
+	else :
+		return 0
 
 func left_attack() :
 	if not in_combat : return # c'est pas pour nous l'event
-	player_attack(inventory.items[0].name, compute_resistance(inventory.items[0]))  #index 0 c'est le slot arme gauche, voir res://inventory/inventory_grid.gd
+	var item_name = inventory.items[0].name
+	if item_name == "" : item_name = "Fist"
+	player_attack(item_name, compute_resistance(inventory.items[0]))  #index 0 c'est le slot arme gauche, voir res://inventory/inventory_grid.gd
 
 func right_attack() :
 	if not in_combat : return # c'est pas pour nous l'event
-	player_attack(inventory.items[1].name, compute_resistance(inventory.items[1]))  #index 1 c'est le slot arme droite, voir res://inventory/inventory_grid.gd
+	var item_name = inventory.items[1].name
+	if item_name == "" : item_name = "Fist"
+	player_attack(item_name, compute_resistance(inventory.items[1]))  #index 1 c'est le slot arme droite, voir res://inventory/inventory_grid.gd
 
 func player_attack(item_name: String, resistance: int) :
 	var damages = player_effect_component.attack_effect(10, 2**(resistance -1))

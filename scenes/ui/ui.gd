@@ -91,9 +91,13 @@ func start_combat_anim(mob: Texture) :
 	$mob_texture/splatter.hide()
 	
 	# 0 c'est le slot arme gauche, 1 c'est le slot arme droite
-	var hands = [$left_hand/weapon, $right_hand/weapon]
-	for i in range(len(hands)) :
-		hands[i].texture = WEAPON_TEXTURE[inventory.items[i].name]
+	var hands_weapon = [$left_hand/weapon, $right_hand/weapon]
+	var hands_item = [$left_hand/item, $right_hand/item]
+	for i in range(2) :
+		if inventory.items[i].weapon :
+			hands_weapon[i].texture = WEAPON_TEXTURE[inventory.items[i].name]
+		else :
+			hands_item[i].texture = inventory.items[i].texture
 	
 	# disparition des mains
 	var tween = get_tree().create_tween()
@@ -101,10 +105,15 @@ func start_combat_anim(mob: Texture) :
 	tween.parallel().tween_property($right_hand, "position:y", 240, 0.8)
 	
 	# si des armes dans les slots on les affiches
-	if inventory.items[0].name != "" :
+	if inventory.items[0].weapon :
 		tween.tween_callback($left_hand/weapon.show)
-	if inventory.items[1].name != "" :
+	elif inventory.items[0].name != "" :
+		tween.tween_callback($left_hand/item.show)
+	
+	if inventory.items[1].weapon :
 		tween.tween_callback($right_hand/weapon.show)
+	elif inventory.items[1].name != "" :
+		tween.tween_callback($right_hand/item.show)
 	
 	# apparition bieeen lente des mains
 	tween.tween_property($left_hand, "position:y", 72, 0.8)
