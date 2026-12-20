@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_liapd"]
 script = ExtResource("5_tvimr")
-name = "Carrot-rex"
+name = "Pain au Wyvern"
 base_texture = ExtResource("1_1gvla")
 attack_texture = ExtResource("1_1gvla")
 health = 120.0
