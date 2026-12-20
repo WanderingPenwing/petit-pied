@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://oer6y4iuhn6a"]
+
+[ext_resource type="Script" uid="uid://b1exbh0i02hvq" path="res://scenes/ui/counter.gd" id="1_x58qm"]
+[ext_resource type="Texture2D" uid="uid://d38qeycddxlf" path="res://assets/ui/counter/1.png" id="2_eqj2l"]
+[ext_resource type="Texture2D" uid="uid://dtk35j1leuapk" path="res://assets/ui/counter/0.png" id="3_e6ily"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bspmo"]
+load_path = "res://.godot/imported/0.png-c0a3489c05ec1f64f194dccd32020d4c.ctex"
+
+[node name="counter" type="HBoxContainer" unique_id=2094492252]
+custom_minimum_size = Vector2(13, 7)
+offset_right = 13.0
+offset_bottom = 7.0
+theme_override_constants/separation = -1
+alignment = 2
+script = ExtResource("1_x58qm")
+
+[node name="hundreds" type="TextureRect" parent="." unique_id=534057110]
+layout_mode = 2
+texture = ExtResource("2_eqj2l")
+stretch_mode = 3
+
+[node name="tens" type="TextureRect" parent="." unique_id=316221907]
+layout_mode = 2
+texture = ExtResource("3_e6ily")
+stretch_mode = 3
+
+[node name="units" type="TextureRect" parent="." unique_id=1268718531]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_bspmo")
+stretch_mode = 3

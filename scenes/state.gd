@@ -27,7 +27,6 @@ var food: float = 100
 var log_name = "Player" # pour gerer les effets, voir res://scenes/entities/effect_component.gd
 var effects_container: Node
 
-
 func finish_intro() :
 		get_tree().get_first_node_in_group("intro").hide()
 		var intro2 = get_tree().get_first_node_in_group("intro2")
@@ -55,6 +54,7 @@ func hurt(damage: float) :
 	
 	# mets a jour la barre de vie
 	get_tree().get_first_node_in_group("health_bar").value = health
+	get_tree().get_first_node_in_group("health_counter").set_value(int(round(health)))
 
 func tire(amount: float) :
 	# fait diminuer la barre de nourriture du joueur (utilise quand on bouge par res://scenes/entities/player.gd)
@@ -76,15 +76,18 @@ func tire(amount: float) :
 	
 	# mets a jour la barre de bouffe
 	get_tree().get_first_node_in_group("food_bar").value = food
+	get_tree().get_first_node_in_group("food_counter").set_value(int(round(food)))
 
 
 func heal(amount: float) :
 	# regenere le joueur (gestion des effets de bouffe)
 	health = min(100, health + amount)
 	get_tree().get_first_node_in_group("health_bar").value = health
+	get_tree().get_first_node_in_group("health_counter").set_value(int(round(health)))
 
 
 func feed(amount: float) :
 	# nourris le joueur (gestion des effets de bouffe)
 	food = min(100, food + amount)
 	get_tree().get_first_node_in_group("food_bar").value = food
+	get_tree().get_first_node_in_group("food_counter").set_value(int(round(food)))

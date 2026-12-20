@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://pqxej6wui60c" path="res://assets/ui/buttons/recipe.png" id="15_lkvmi"]
 [ext_resource type="Texture2D" uid="uid://73g5bdwqgurb" path="res://assets/ui/choppa.png" id="15_svq4k"]
 [ext_resource type="Script" uid="uid://6lkw2eks7cw4" path="res://inventory/recipes_menu.gd" id="15_ygedu"]
+[ext_resource type="PackedScene" uid="uid://oer6y4iuhn6a" path="res://scenes/ui/counter.tscn" id="16_2vkjh"]
 [ext_resource type="Texture2D" uid="uid://y8317t5yjkbe" path="res://assets/ui/buttons/flee.png" id="16_67jad"]
 [ext_resource type="Texture2D" uid="uid://cdpln5a7v02q" path="res://assets/ui/fire.png" id="16_ygedu"]
 [ext_resource type="Texture2D" uid="uid://cwj1hnm0wxlyx" path="res://assets/ui/poella.png" id="17_oopc8"]
@@ -42,10 +43,11 @@
 [ext_resource type="Texture2D" uid="uid://n7usour6m1ut" path="res://assets/items/fruit.png" id="21_qmss2"]
 [ext_resource type="Texture2D" uid="uid://4yecynxnldnv" path="res://assets/ui/buttons/settings.png" id="22_puycq"]
 [ext_resource type="Texture2D" uid="uid://cf2fi3323qqb2" path="res://assets/ui/intro.png" id="23_26a3v"]
-[ext_resource type="Texture2D" uid="uid://f4yy0tytthvn" path="res://assets/ui/cadre.png" id="25_o71gb"]
 [ext_resource type="Texture2D" uid="uid://chyvgvitnm1jo" path="res://assets/ui/hands/left.png" id="26_qhbcy"]
 [ext_resource type="Texture2D" uid="uid://ble1pyv0ot0np" path="res://assets/ui/hands/right.png" id="27_khplb"]
+[ext_resource type="Texture2D" uid="uid://djmnk6uu1l8r1" path="res://assets/ui/buttons/flee_off.png" id="29_1434a"]
 [ext_resource type="Texture2D" uid="uid://dqxowqomirekg" path="res://assets/map/minimap.png" id="29_oyxrf"]
+[ext_resource type="Script" uid="uid://cixv5lfsokabl" path="res://scenes/ui/flee_2.gd" id="30_iiasp"]
 [ext_resource type="Texture2D" uid="uid://bsahr6d5gppie" path="res://assets/map/player_arrow.png" id="31_o3gkt"]
 [ext_resource type="Texture2D" uid="uid://bohni0bfp45h5" path="res://assets/ui/health_bar/empty.png" id="32_knhlc"]
 [ext_resource type="Texture2D" uid="uid://dqtotvcg4gia" path="res://assets/ui/health_bar/full.png" id="33_o2sfg"]
@@ -1033,9 +1035,9 @@ script = ExtResource("4_jcn1r")
 
 [node name="inventory_button" parent="." unique_id=63388339 instance=ExtResource("2_f5cxw")]
 offset_left = 241.0
-offset_top = 113.0
+offset_top = 119.0
 offset_right = 264.0
-offset_bottom = 137.0
+offset_bottom = 143.0
 state_whitelist = Array[int]([0, 1, 2, 4, 6])
 
 [node name="Inventory" type="Sprite2D" parent="inventory_button" unique_id=1435395955]
@@ -1044,10 +1046,10 @@ texture = ExtResource("6_y220t")
 
 [node name="recipe_button" parent="." unique_id=339234352 instance=ExtResource("2_f5cxw")]
 offset_left = 241.0
-offset_top = 83.0
+offset_top = 89.0
 offset_right = 264.0
-offset_bottom = 107.0
-state_whitelist = Array[int]([0, 1, 2])
+offset_bottom = 113.0
+state_whitelist = Array[int]([0, 1, 2, 7])
 
 [node name="recipe" type="Sprite2D" parent="recipe_button" unique_id=910163520]
 texture_filter = 1
@@ -1056,22 +1058,28 @@ texture = ExtResource("15_lkvmi")
 
 [node name="flee_button" parent="." unique_id=1814026318 instance=ExtResource("2_f5cxw")]
 offset_left = 278.0
-offset_top = 83.0
+offset_top = 89.0
 offset_right = 301.0
-offset_bottom = 107.0
-state_whitelist = Array[int]([4, 6, 0])
+offset_bottom = 113.0
+state_whitelist = Array[int]([4, 6])
 
 [node name="flee" type="Sprite2D" parent="flee_button" unique_id=1358647601]
 texture_filter = 1
 position = Vector2(11.5, 12)
 texture = ExtResource("16_67jad")
 
+[node name="flee2" type="Sprite2D" parent="flee_button" unique_id=741617325]
+texture_filter = 1
+position = Vector2(11.5, 12)
+texture = ExtResource("29_1434a")
+script = ExtResource("30_iiasp")
+
 [node name="settings_button" parent="." unique_id=740306424 instance=ExtResource("2_f5cxw")]
 offset_left = 278.0
-offset_top = 113.0
+offset_top = 119.0
 offset_right = 301.0
-offset_bottom = 137.0
-state_whitelist = Array[int]([0, 1, 2, 0, 4, 6, 7])
+offset_bottom = 143.0
+state_whitelist = Array[int]([0, 1, 4, 6, 7, 2])
 
 [node name="settings" type="Sprite2D" parent="settings_button" unique_id=1098871428]
 texture_filter = 1
@@ -1079,19 +1087,19 @@ position = Vector2(11.5, 12)
 texture = ExtResource("22_puycq")
 
 [node name="ButtonOutline" type="Sprite2D" parent="." unique_id=1774983807]
-position = Vector2(252.5, 125)
+position = Vector2(252.5, 131)
 texture = ExtResource("7_4kltc")
 
 [node name="ButtonOutline2" type="Sprite2D" parent="." unique_id=1687111858]
-position = Vector2(252.5, 95)
+position = Vector2(252.5, 101)
 texture = ExtResource("7_4kltc")
 
 [node name="ButtonOutline3" type="Sprite2D" parent="." unique_id=144063385]
-position = Vector2(289.5, 95)
+position = Vector2(289.5, 101)
 texture = ExtResource("7_4kltc")
 
 [node name="ButtonOutline4" type="Sprite2D" parent="." unique_id=102574215]
-position = Vector2(289.5, 125)
+position = Vector2(289.5, 131)
 texture = ExtResource("7_4kltc")
 
 [node name="minimap_view" type="SubViewport" parent="." unique_id=455588345]
@@ -1122,25 +1130,21 @@ stretch_mode = 2
 
 [node name="minimap" type="TextureRect" parent="." unique_id=303333510]
 offset_left = 235.0
-offset_top = 147.0
+offset_top = 150.0
 offset_right = 311.0
-offset_bottom = 191.0
+offset_bottom = 194.0
 texture = SubResource("ViewportTexture_pfayw")
 
 [node name="Kiss" type="Sprite2D" parent="." unique_id=145659552]
 texture_filter = 1
-position = Vector2(295.5, 19.5)
+position = Vector2(295.5, 23.5)
 texture = ExtResource("11_fv78h")
-
-[node name="Cadre" type="Sprite2D" parent="." unique_id=898090923]
-position = Vector2(295.5, 19.5)
-texture = ExtResource("25_o71gb")
 
 [node name="health_bar" type="TextureProgressBar" parent="." unique_id=435974593 groups=["health_bar"]]
 offset_left = 236.0
-offset_top = 4.0
+offset_top = 10.0
 offset_right = 276.0
-offset_bottom = 44.0
+offset_bottom = 50.0
 value = 100.0
 fill_mode = 3
 texture_under = ExtResource("32_knhlc")
@@ -1148,9 +1152,9 @@ texture_progress = ExtResource("33_o2sfg")
 
 [node name="food_bar" type="TextureProgressBar" parent="." unique_id=2011742534 groups=["food_bar"]]
 offset_left = 249.0
-offset_top = 4.0
+offset_top = 10.0
 offset_right = 289.0
-offset_bottom = 44.0
+offset_bottom = 50.0
 value = 100.0
 fill_mode = 3
 texture_under = ExtResource("32_knhlc")
@@ -1255,10 +1259,22 @@ text = "left click to start a recipe"
 horizontal_alignment = 1
 
 [node name="player_effects_container" parent="." unique_id=2034093358 groups=["player_effects_container"] instance=ExtResource("5_67jad")]
+offset_left = 232.0
+offset_top = 51.0
+offset_right = 321.0
+offset_bottom = 89.0
+
+[node name="heath_counter" parent="." unique_id=1841949999 groups=["health_counter"] instance=ExtResource("16_2vkjh")]
 offset_left = 231.0
-offset_top = 43.0
-offset_right = 320.0
-offset_bottom = 81.0
+offset_top = 2.0
+offset_right = 244.0
+offset_bottom = 9.0
+
+[node name="food_counter" parent="." unique_id=2094492252 groups=["food_counter"] instance=ExtResource("16_2vkjh")]
+offset_left = 244.0
+offset_top = 2.0
+offset_right = 257.0
+offset_bottom = 9.0
 
 [node name="hint" parent="." unique_id=1637223833 instance=ExtResource("11_4kltc")]
 offset_left = -155.0

@@ -15,7 +15,7 @@ const COMBAT_MUSIC = preload("res://assets/sound/music/combat_song.wav")
 @onready var player_effect_component = get_tree().get_first_node_in_group("player_effect_component")
 @onready var effects_container = get_tree().get_first_node_in_group("mob_effects_container")
 
-const ATTACK_HINTS: Array[String] = [", it is not very effective...", "", ", it is very effective !"]
+const ATTACK_HINTS: Array[String] = [", not very effective...", "", ", very effective !"]
 var in_combat: bool = false
 var health: float = 0
 var attack_number: int = 0
@@ -71,12 +71,14 @@ func right_attack() :
 	player_attack(item_name, compute_resistance(inventory.items[1]))  #index 1 c'est le slot arme droite, voir res://inventory/inventory_grid.gd
 
 func player_attack(item_name: String, resistance: int) :
-	var damages = player_effect_component.attack_effect(10, 2**(resistance -1))
+	var damages = player_effect_component.attack_effect(10, 2.0**(resistance -1))
 	var text = item_name + " attack"
 	if damages != 10 : # si les degats on ete modifie par une resistance
 		text += ATTACK_HINTS[resistance]
 	log.add(text) # voir res://scenes/ui/log.gd pour l'implementation du log texte
-	hurt($effect_component.damaged_effect(damages)) # 0.5 si resistant, 1 si neutre, 2 si faible
+	var final_damages = $effect_component.damaged_effect(damages)
+	log.add(self.stats.name + " lost " + str(int(final_damages)) + " health")
+	hurt(final_damages) # 0.5 si resistant, 1 si neutre, 2 si faible
 	player_end_turn() # si on est encore en vie on replique
 
 func player_end_turn() :

@@ -7,6 +7,9 @@ const PICKUP_SOUND = preload("res://assets/sound/pickup.wav")
 var inventory: Inventory
 @onready var player_inventory = get_tree().get_first_node_in_group("inventory")
 
+func _ready() -> void:
+	$item.texture = inventory.items.keys()[0].texture
+
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	# on detecte quand un truc rentre sur la case
 	if not body.is_in_group("player") : return # c'est pas le joueur qui est detecte, on interrompt

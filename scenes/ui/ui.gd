@@ -33,6 +33,7 @@ func _on_inventory_clicked() -> void:
 	if $inventory.visible :
 		# et ferme le menu des recettes si on ouvre l'inventaire
 		$recipes.hide()
+		$settings.hide()
 		
 		# si on est en combat on ouvre un inventaire de COMBAT x)  voir res://scenes/state.gd pour la gestion de l'etat du jeu
 		if State.current != State.COMBAT_PLAYER_TURN :
@@ -57,12 +58,24 @@ func _on_recipe_button_clicked() -> void:
 	if $recipes.visible :
 		#si on ouvre le menu des recettes on cache l'inventaire
 		$inventory.hide()
+		$settings.hide()
 		
 		State.current = State.RECIPE_MENU	# voir res://scenes/state.gd pour la gestion de l'etat du jeu
 		
 		$recipes.update_recipes() # mise a jour des recettes (au cas ou)
 	else :
 		State.current = State.EXPLORING # si on ferme le menu on passe en exploration
+
+func _on_settings_button_clicked() -> void:
+	if State.current != State.SETTINGS :
+		last_state = State.current
+		State.current = State.SETTINGS
+		$settings.show()
+		$inventory.hide()
+		$recipes.hide()
+	else :
+		State.current = last_state
+		$settings.hide()
 
 
 func player_moved(dir, _rot) :
@@ -257,18 +270,6 @@ func _on_flee_button_clicked() -> void:
 	tween.tween_property($left_hand, "position:y", 72, 0.4)
 	tween.parallel().tween_property($right_hand, "position:y", 72, 0.4)
 	tween.tween_callback(end_combat_state)
-
-
-func _on_settings_button_clicked() -> void:
-	if State.current != State.SETTINGS :	
-		last_state = State.current
-		State.current = State.SETTINGS
-		$settings.show()
-	else :
-		State.current = last_state
-		$settings.hide()
-	
-
 
 func _on_intro_button_clicked() -> void:
 	State.finish_intro()
