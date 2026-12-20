@@ -78,7 +78,7 @@ func mouse_moved(pos:Vector2i) :
 	if pos.x > 150 or pos.x < 120 : # si on est pas dans la zone des resultats des recettes, pas de hover
 		return
 	var scroll_y = $margins/scroll.get_v_scroll_bar().value # on recupere le scroll
-	var idx = int(floor((pos.y + scroll_y + 3)/30)) # on recupere l'index de la recette au dessus de laquelle est la souris
+	var idx = min(int(floor((pos.y + scroll_y + 3)/30)), len(recipes))  # on recupere l'index de la recette au dessus de laquelle est la souris
 	# on position et on met a jour le menu hover
 	hint.position = Vector2(160, idx*30 - scroll_y + 2)
 	hint.display(recipes[idx].result) # voir res://inventory/hover_hint.gd
