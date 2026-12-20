@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1yb8lrqs8bgd"]
 
 [ext_resource type="Script" uid="uid://bt2s8wddcs0nh" path="res://scenes/static/wyvern_egg.gd" id="1_ievva"]
-[ext_resource type="Texture2D" uid="uid://otktp272kdd4" path="res://assets/map/egg.png" id="2_70ndw"]
+[ext_resource type="Texture2D" uid="uid://b42uqjo50orep" path="res://assets/items/THEEGG.png" id="2_70ndw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q5fd4"]
 
@@ -27,31 +27,31 @@ region = Rect2(892, 0, 223, 143)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2jcoy"]
 atlas = ExtResource("2_70ndw")
-region = Rect2(0, 143, 223, 143)
+region = Rect2(1115, 0, 223, 143)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uujkn"]
 atlas = ExtResource("2_70ndw")
-region = Rect2(223, 143, 223, 143)
+region = Rect2(1338, 0, 223, 143)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_db66t"]
 atlas = ExtResource("2_70ndw")
-region = Rect2(446, 143, 223, 143)
+region = Rect2(1561, 0, 223, 143)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_50jd8"]
 atlas = ExtResource("2_70ndw")
-region = Rect2(669, 143, 223, 143)
+region = Rect2(1784, 0, 223, 143)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wh27i"]
 atlas = ExtResource("2_70ndw")
-region = Rect2(892, 143, 223, 143)
+region = Rect2(2007, 0, 223, 143)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nj24c"]
 atlas = ExtResource("2_70ndw")
-region = Rect2(0, 286, 223, 143)
+region = Rect2(2230, 0, 223, 143)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1m87"]
 atlas = ExtResource("2_70ndw")
-region = Rect2(223, 286, 223, 143)
+region = Rect2(2453, 0, 223, 143)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8uvo2"]
 animations = [{
@@ -106,11 +106,11 @@ script = ExtResource("1_ievva")
 shape = SubResource("BoxShape3D_q5fd4")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=682820822]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.18673849, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.3073898, 0)
 billboard = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_8uvo2")
 animation = &"new_animation"
-frame_progress = 0.4294232
+frame_progress = 0.9853519
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

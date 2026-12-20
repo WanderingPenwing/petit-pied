@@ -8,7 +8,7 @@ const TEXTURES = {
 	"Weak" : preload("res://assets/ui/effects/weak.png"),
 	"Quick" : preload("res://assets/ui/effects/quick.png"),
 	"Seasoned" : preload("res://assets/ui/effects/seasoned.png"),
-	"Tenderised" : preload("res://assets/ui/effects/tenderised.png")
+	"Tendered" : preload("res://assets/ui/effects/tenderised.png")
 }
 const NUMBERS = [
 	preload("res://assets/ui/effects/1.png"),

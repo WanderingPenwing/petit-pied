@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://bh8v1dakt0efb"]
+
+[ext_resource type="Resource" uid="uid://c5rj1mlk2rl20" path="res://inventory/items/wheat.tres" id="1_3xa1d"]
+[ext_resource type="Resource" uid="uid://bnqhwdils7uy4" path="res://inventory/items/baguette.tres" id="2_41u8x"]
+[ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="3_pbm1p"]
+
+[resource]
+script = ExtResource("3_pbm1p")
+ingredient1 = ExtResource("1_3xa1d")
+ingredient1_number = 2
+ingredient2 = ExtResource("1_3xa1d")
+ingredient2_number = 2
+chopping_sequence = " | | |"
+sizzling_sequence = "^^^"
+result = ExtResource("2_41u8x")
+result_number = 1
+metadata/_custom_type_script = "uid://bm0w2m4vlwu73"

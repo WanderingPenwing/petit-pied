@@ -12,6 +12,7 @@ var recipes: Array[Recipe] = [
 	preload("res://inventory/recipes/Omelette.tres"),
 	preload("res://inventory/recipes/toast-rex.tres"),
 	preload("res://inventory/recipes/soup.tres"),
+		preload("res://inventory/recipes/baguette.tres"),
 	preload("res://inventory/recipes/croissant.tres"),
 	preload("res://inventory/recipes/fruit_salad.tres"),
 	preload("res://inventory/recipes/carrotcake.tres"),

@@ -1,14 +1,15 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=4 format=3 uid="uid://xlap2av6v0y3"]
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://xlap2av6v0y3"]
 
 [ext_resource type="Resource" uid="uid://de0l0ms8ibhth" path="res://inventory/items/fruit.tres" id="1_8aewl"]
 [ext_resource type="Resource" uid="uid://cco86jkt0fupt" path="res://inventory/items/fruitsalad.tres" id="2_jb6mi"]
+[ext_resource type="Resource" uid="uid://bosc4md33psr2" path="res://inventory/items/berries.tres" id="2_nhb7n"]
 [ext_resource type="Script" uid="uid://bm0w2m4vlwu73" path="res://inventory/recipe.gd" id="2_rc4f0"]
 
 [resource]
 script = ExtResource("2_rc4f0")
 ingredient1 = ExtResource("1_8aewl")
 ingredient1_number = 1
-ingredient2 = ExtResource("1_8aewl")
+ingredient2 = ExtResource("2_nhb7n")
 ingredient2_number = 1
 chopping_sequence = "| | | |"
 sizzling_sequence = "vv^^"
