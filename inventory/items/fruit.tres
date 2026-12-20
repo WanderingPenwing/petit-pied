@@ -7,7 +7,7 @@
 script = ExtResource("1_e1qdm")
 name = "Fruit"
 texture = ExtResource("2_xp51c")
-description = "Pear"
+description = "A delicious fruit that is found in the wild."
 consumed_effect = 1
 strength = 10.0
 metadata/_custom_type_script = "uid://besj778lacvif"

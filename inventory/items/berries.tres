@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InvItem" load_steps=0 format=3 uid="uid://bosc4md33psr2"]
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://bosc4md33psr2"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_4carp"]
 [ext_resource type="Texture2D" uid="uid://drks8l23lr48u" path="res://assets/items/berries.png" id="2_vy2pl"]
@@ -7,5 +7,7 @@
 script = ExtResource("1_4carp")
 name = "Berries"
 texture = ExtResource("2_vy2pl")
-description = "Berries"
+description = "Veloci-berries, they make you go fast, and are so yummy !!"
+consumed_effect = 2
+strength = 5.0
 metadata/_custom_type_script = "uid://besj778lacvif"
