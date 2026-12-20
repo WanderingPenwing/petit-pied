@@ -8,4 +8,6 @@ script = ExtResource("1_4carp")
 name = "Berries"
 texture = ExtResource("2_vy2pl")
 description = "Veloci-berries, they make you go fast, and are so yummy !!"
+consumed_effect = 2
+strength = 5.0
 metadata/_custom_type_script = "uid://besj778lacvif"

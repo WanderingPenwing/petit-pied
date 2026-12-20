@@ -8,6 +8,7 @@ script = ExtResource("1_0udqm")
 name = "Fork"
 texture = ExtResource("2_s8gxs")
 description = "DA pocpoc !
-A tool for hunting and preparing meals."
+A tool for hunting and preparing meals.
+Deals piercing damage."
 weapon = true
 metadata/_custom_type_script = "uid://besj778lacvif"
