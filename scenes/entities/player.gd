@@ -11,7 +11,7 @@ var input_buffer: String = "" # input buffering
 var last_pos = Vector3(0, 0, 0)
 @onready var player_effect_component = get_tree().get_first_node_in_group("player_effect_component")
 
-signal moved(Vector2i)
+signal moved(Vector2i, float)
 
 func _physics_process(delta: float) -> void:
 	# si on pas est en exploration, on s'interrompt
@@ -58,6 +58,7 @@ func move_player(move: String) :
 			tween.tween_property(self, "rotation", rotation + Vector3(0, PI/2, 0), anim_time)
 		else :
 			tween.tween_property(self, "rotation", rotation + Vector3(0, -PI/2, 0), anim_time)
+		tween.tween_callback(update_2d_pos.bind(Vector3(0, 0, 0)))
 	
 	if move in ["ui_up", "ui_down", "ui_left", "ui_right"] : # on translate
 		var step = Vector3i(0, 0, 0)
@@ -79,7 +80,7 @@ func move_player(move: String) :
 			tween.tween_property(self, "position", new_pos, anim_time)
 			
 			update_2d_pos(new_pos - position) # met a jour la minimap (res://scenes/ui/minimap.gd)
-			State.tire(1) # on epuise le joueur (descent la barre de bouffe), voir res://scenes/state.gd
+			State.tire(0.75) # on epuise le joueur (descent la barre de bouffe), voir res://scenes/state.gd
 			player_effect_component.start_turn_effects()
 			player_effect_component.end_turn_effects()
 
@@ -89,4 +90,4 @@ func valid_pos(pos_3d: Vector3) -> bool :
 
 func update_2d_pos(move: Vector3) :
 	# on indique a tout le monde qu'on a bouge (sert pour al minmap : res://scenes/ui/minimap.gd)
-	moved.emit(Vector2i(round(move.x), round(move.z)))
+	moved.emit(Vector2i(round(move.x), round(move.z)), self.rotation.y)

@@ -79,9 +79,8 @@ func bad_arrow() :
 
 func end_sizzle() :
 	self.hide()
-	var score = ((len_sequence - mistakes) / len_sequence - 0.7) / 0.3
+	var score = (float(len_sequence - mistakes) / len_sequence - 0.4) / 0.6
 	score *= min(ARROW_TIME * len_sequence / timer, 1)
-	
 	score *= prev_score 
 	
 	finished.emit(score)

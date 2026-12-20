@@ -65,8 +65,9 @@ func _on_recipe_button_clicked() -> void:
 		State.current = State.EXPLORING # si on ferme le menu on passe en exploration
 
 
-func player_moved(_dir) :
+func player_moved(dir, _rot) :
 	# animation de bobbing
+	if dir == Vector2i.ZERO : return
 	var tween = get_tree().create_tween()
 	# monte
 	tween.tween_property($left_hand, "position:y", 72, player.anim_time/2)
@@ -220,10 +221,10 @@ func _on_flee_button_clicked() -> void:
 		# si on est pas en combat, on recule
 		player.move_player("ui_down")
 		return
-	if State.food <= 50 : 
-		log.add("Need at least half the stamina to flee...")
+	if State.food <= 30 : 
+		log.add("Need at least a third of the stamina to flee...")
 		return # on verifie que le joueur a assez de stamina
-	State.tire(50) # on retire 50 de stamina
+	State.tire(30) # on retire 30 de stamina
 	log.add("Player fled combat")
 	
 	#on cache les boutons

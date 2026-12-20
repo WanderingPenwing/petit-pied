@@ -61,31 +61,36 @@ func _process(delta: float) -> void:
 			get_slot(holding).update_display(EMPTY, 0) # on cache l'item du slot qu'on a pique
 			mouse_slot.update_display(items[holding], item_quantities[holding]) # on affiche l'item dans le slot qui suit la souris
 			
-		if Input.is_action_just_pressed("right_click") and items[hovering].consumed_effect != 0 : # si c'est un consommable, on essaye de l'utiliser
-			# voir res://inventory/inventory_item.gd pour l'implementation de use()
-			# le if sert a verifier que l'item a bien ete utilise avant de l'enlever
-			if items[hovering].use(player_effect_component, get_tree().get_first_node_in_group("ennemy_effect_component")) :
-				SoundsManager.play_sound(MUCH_SOUND, "Sfx", true, 1.5)
-				if State.current == State.COMBAT_INVENTORY : # si on est en combat on passe au tour du mob
-					hint.position = Vector2(-200, 0)
-					get_parent().get_parent().hide()
-					get_tree().get_first_node_in_group("ennemy").player_end_turn()
-					if items[hovering].effect_name() in ["Quick", "Strong"] :
-						anim_player.play("anim_statup_player")
-					elif items[hovering].effect_name() in ["Weak"] :
-						var tween = get_tree().create_tween()
-						anim_mob.play("anim_statdown_mob")
-						blink_color_mob(0.4, Color.LIGHT_BLUE, 0.5)
-					elif items[hovering].effect_name() in ["Seasoned"] :
-						anim_mob.play("anim_seasoned_mob")
-						blink_color_mob(0.6, Color.YELLOW_GREEN, 0.3)
-					elif items[hovering].effect_name() in ["Poison"] :
-						anim_mob.play("anim_poison_damage_mob")
-						blink_color_mob(0.2, Color.MEDIUM_PURPLE, 0.4)
-					elif items[hovering].effect_name() in ["Burning"] :
-						anim_mob.play("anim_burning_damage_mob")
-						blink_color_mob(0.5, Color.ORANGE_RED, 0.4)
-				drop(items[hovering], 1)
+		if Input.is_action_just_pressed("right_click") :
+			if items[hovering].name == "The Omelet" :
+				SoundsManager.play_sound(MUCH_SOUND, "Sfx", 3)
+				get_tree().get_first_node_in_group("win_screen").show()
+				State.current = State.DEAD
+			elif items[hovering].consumed_effect != 0 : # si c'est un consommable, on essaye de l'utiliser
+				# voir res://inventory/inventory_item.gd pour l'implementation de use()
+				# le if sert a verifier que l'item a bien ete utilise avant de l'enlever
+				if items[hovering].use(player_effect_component, get_tree().get_first_node_in_group("ennemy_effect_component")) :
+					SoundsManager.play_sound(MUCH_SOUND, "Sfx", true, 1.5)
+					if State.current == State.COMBAT_INVENTORY : # si on est en combat on passe au tour du mob
+						hint.position = Vector2(-200, 0)
+						get_parent().get_parent().hide()
+						get_tree().get_first_node_in_group("ennemy").player_end_turn()
+						if items[hovering].effect_name() in ["Quick", "Strong"] :
+							anim_player.play("anim_statup_player")
+						elif items[hovering].effect_name() in ["Weak"] :
+							var tween = get_tree().create_tween()
+							anim_mob.play("anim_statdown_mob")
+							blink_color_mob(0.4, Color.LIGHT_BLUE, 0.5)
+						elif items[hovering].effect_name() in ["Seasoned"] :
+							anim_mob.play("anim_seasoned_mob")
+							blink_color_mob(0.6, Color.YELLOW_GREEN, 0.3)
+						elif items[hovering].effect_name() in ["Poison"] :
+							anim_mob.play("anim_poison_damage_mob")
+							blink_color_mob(0.2, Color.MEDIUM_PURPLE, 0.4)
+						elif items[hovering].effect_name() in ["Burning"] :
+							anim_mob.play("anim_burning_damage_mob")
+							blink_color_mob(0.5, Color.ORANGE_RED, 0.4)
+					drop(items[hovering], 1)
 	
 	elif holding != -1 : # si on tient quelque chose
 		mouse_slot.position = Vector2(canvas.mouse_pos) - Vector2(12, 12) # on met a jour la position du slot qui suit la souris

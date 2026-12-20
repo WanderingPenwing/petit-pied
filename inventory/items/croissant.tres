@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://dhiuurlj22lpc"]
 
 [ext_resource type="Script" uid="uid://besj778lacvif" path="res://inventory/inventory_item.gd" id="1_o5b48"]
-[ext_resource type="Texture2D" uid="uid://6cwgk52qsl1x" path="res://assets/items/croissant.png" id="2_qrs1e"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ig56c"]
+load_path = "res://.godot/imported/croissant.png-88a94169503237ee70aa5c7235bae719.ctex"
 
 [resource]
 script = ExtResource("1_o5b48")
 name = "Emergency Croissant"
-texture = ExtResource("2_qrs1e")
+texture = SubResource("CompressedTexture2D_ig56c")
 description = "Who knew you were so good at making them in the wild ?"
 consumed_effect = 1
 strength = 30.0

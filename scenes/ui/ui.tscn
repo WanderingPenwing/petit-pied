@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://dvkyqcf6gtslm" path="res://scenes/ui/log.gd" id="4_jcn1r"]
 [ext_resource type="Texture2D" uid="uid://xra5r7mjsumn" path="res://assets/ui/combat/splatter.png" id="4_ydrdt"]
 [ext_resource type="PackedScene" uid="uid://dysll3hxxbwrg" path="res://scenes/ui/effects_container.tscn" id="5_67jad"]
-[ext_resource type="Texture2D" uid="uid://dtt07aw3vnhj3" path="res://assets/map/editor.png" id="5_pfayw"]
 [ext_resource type="Script" uid="uid://wieqkaydxg1g" path="res://scenes/ui/minimap.gd" id="6_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://cskkl6cfpu3k3" path="res://assets/ui/hands/right_thumb.png" id="6_272wc"]
 [ext_resource type="Texture2D" uid="uid://dic7jhe0x55l3" path="res://assets/ui/buttons/inventory.png" id="6_y220t"]
@@ -45,12 +44,16 @@
 [ext_resource type="Texture2D" uid="uid://f4yy0tytthvn" path="res://assets/ui/cadre.png" id="25_o71gb"]
 [ext_resource type="Texture2D" uid="uid://chyvgvitnm1jo" path="res://assets/ui/hands/left.png" id="26_qhbcy"]
 [ext_resource type="Texture2D" uid="uid://ble1pyv0ot0np" path="res://assets/ui/hands/right.png" id="27_khplb"]
+[ext_resource type="Texture2D" uid="uid://dqxowqomirekg" path="res://assets/map/minimap.png" id="29_oyxrf"]
+[ext_resource type="Texture2D" uid="uid://bsahr6d5gppie" path="res://assets/map/player_arrow.png" id="31_o3gkt"]
 [ext_resource type="Texture2D" uid="uid://bohni0bfp45h5" path="res://assets/ui/health_bar/empty.png" id="32_knhlc"]
 [ext_resource type="Texture2D" uid="uid://dqtotvcg4gia" path="res://assets/ui/health_bar/full.png" id="33_o2sfg"]
 [ext_resource type="Texture2D" uid="uid://s8em55lykyvm" path="res://assets/ui/health_bar/full_food.png" id="34_o2sfg"]
 [ext_resource type="FontFile" uid="uid://qsywqf2nsk8s" path="res://assets/fonts/16px-Royalati.ttf" id="39_0xdx3"]
 [ext_resource type="PackedScene" uid="uid://7484y85ha1qc" path="res://scenes/ui/settings.tscn" id="43_h7igw"]
 [ext_resource type="Texture2D" uid="uid://bi1mor18y1ppy" path="res://assets/ui/intro2.png" id="45_dxwg8"]
+[ext_resource type="Texture2D" uid="uid://crgbwgga37ax" path="res://assets/ui/win.png" id="53_mrs2h"]
+[ext_resource type="Texture2D" uid="uid://bnjt6a00qf4f6" path="res://assets/ui/lose.png" id="54_2vkjh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q3qqx"]
 atlas = ExtResource("8_2adqd")
@@ -770,16 +773,15 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jcn1r"]
-texture = ExtResource("5_pfayw")
-texture_region_size = Vector2i(8, 8)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o3gkt"]
+texture = ExtResource("29_oyxrf")
+texture_region_size = Vector2i(6, 6)
 0:0/0 = 0
 1:0/0 = 0
-2:0/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_uegxj"]
-tile_size = Vector2i(8, 8)
-sources/0 = SubResource("TileSetAtlasSource_jcn1r")
+[sub_resource type="TileSet" id="TileSet_ovbcf"]
+tile_size = Vector2i(6, 6)
+sources/0 = SubResource("TileSetAtlasSource_o3gkt")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_pfayw"]
 viewport_path = NodePath("minimap_view")
@@ -1076,25 +1078,35 @@ texture = ExtResource("7_4kltc")
 
 [node name="minimap_view" type="SubViewport" parent="." unique_id=455588345]
 transparent_bg = true
-size = Vector2i(42, 42)
+size = Vector2i(76, 44)
 
-[node name="minimap" type="TileMapLayer" parent="minimap_view" unique_id=1946171587]
-position = Vector2(18, 16)
-tile_set = SubResource("TileSet_uegxj")
+[node name="minimap" type="TileMapLayer" parent="minimap_view" unique_id=1946171587 node_paths=PackedStringArray("player_icon")]
+position = Vector2(35, 17)
+tile_set = SubResource("TileSet_ovbcf")
 script = ExtResource("6_7vp6q")
+player_icon = NodePath("../TextureRect")
 
-[node name="ColorRect" type="ColorRect" parent="minimap_view" unique_id=1205613160]
-offset_left = 20.0
-offset_top = 18.0
-offset_right = 24.0
-offset_bottom = 22.0
-color = Color(0.196078, 0, 0.0666667, 1)
+[node name="TextureRect" type="TextureRect" parent="minimap_view" unique_id=1951637565]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -4.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(2, 2)
+texture = ExtResource("31_o3gkt")
+stretch_mode = 2
 
 [node name="minimap" type="TextureRect" parent="." unique_id=303333510]
-offset_left = 251.0
-offset_top = 148.0
-offset_right = 293.0
-offset_bottom = 190.0
+offset_left = 235.0
+offset_top = 147.0
+offset_right = 311.0
+offset_bottom = 191.0
 texture = SubResource("ViewportTexture_pfayw")
 
 [node name="Kiss" type="Sprite2D" parent="." unique_id=145659552]
@@ -1320,6 +1332,18 @@ theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("39_0xdx3")
 theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
+
+[node name="win_screen" type="TextureRect" parent="." unique_id=112743355 groups=["win_screen"]]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("53_mrs2h")
+
+[node name="lose_screen" type="TextureRect" parent="." unique_id=465727328 groups=["lose_screen"]]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("54_2vkjh")
 
 [connection signal="clicked" from="left_attack_button" to="." method="_on_left_attack_clicked"]
 [connection signal="clicked" from="right_attack_button" to="." method="_on_right_attack_clicked"]

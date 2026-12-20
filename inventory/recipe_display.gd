@@ -13,6 +13,7 @@ const STRANGE_MEAL = preload("res://inventory/items/Strangemeal.tres")
 @onready var inventory = get_tree().get_first_node_in_group("inventory")
 @onready var recipe_menu = get_tree().get_first_node_in_group("recipe_menu")
 @onready var log = get_tree().get_first_node_in_group("log")
+@onready var hint = get_tree().get_first_node_in_group("hint")
 
 var recipe: Recipe
 var possible = false
@@ -55,6 +56,7 @@ func update_stock() :
 func cook() :
 	# lance la cuisine de la recette
 	if not possible: return # on a pas assez d'ingredients
+	hint.position = Vector2(-200, 0)
 	SoundsManager.clear_music()
 	SoundsManager.play_sound(COOKING_MUSIC, "Music", false, 1, SoundsManager, true, true)
 	
@@ -100,6 +102,9 @@ func finished(score: float) :
 		SoundsManager.play_sound(FAIL_SOUND, "Sfx", false, 1.5)
 		log.add("Failed recipe") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 		inventory.pickup(STRANGE_MEAL, 1)
+		if recipe.result.name == "The Omelet" :
+			State.current = State.DEAD
+			get_tree().get_first_node_in_group("lose_screen").show()
 	
 	SoundsManager.clear_music()
 	SoundsManager.play_sound(SoundsManager.Music, "Music", false, 1, SoundsManager, true, true)
