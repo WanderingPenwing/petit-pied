@@ -1384,7 +1384,7 @@ offset_left = -33.508453
 offset_top = 90.752075
 offset_right = 29.3199
 offset_bottom = 119.0
-state_whitelist = Array[int]([0])
+state_whitelist = Array[int]([])
 intro_button = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Intro2" unique_id=1146371450]

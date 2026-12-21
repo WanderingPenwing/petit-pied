@@ -5,6 +5,7 @@ extends MarginContainer
 const LACKS_ITEM_COLOR = Color("c66f5e")
 const SUCCESS_SOUND = preload("res://assets/sound/cooking_sucess.wav")
 const FAIL_SOUND = preload("res://assets/sound/cooking_fail.wav")
+const CRACK_SOUND = preload("res://assets/sound/egg_crack.wav")
 const COOKING_MUSIC = preload("res://assets/sound/music/cooking2.wav")
 const STRANGE_MEAL = preload("res://inventory/items/Strangemeal.tres")
 
@@ -104,6 +105,8 @@ func finished(score: float) :
 		inventory.pickup(STRANGE_MEAL, 1)
 		if recipe.result.name == "The Omelet" :
 			State.current = State.DEAD
+			SoundsManager.play_sound(CRACK_SOUND, "Sfx", false, 3)
+			SoundsManager.clear_music()
 			get_tree().get_first_node_in_group("lose_screen").show()
 	
 	SoundsManager.clear_music()

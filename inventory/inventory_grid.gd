@@ -2,6 +2,7 @@ extends GridContainer
 
 ## GERE L'INVENTAIRE
 
+const VICTORY_SOUND = preload("res://assets/sound/victory.wav")
 const MUCH_SOUND = preload("res://assets/sound/player_munch.wav")
 const EMPTY = preload("res://inventory/items/empty.tres") # item vide
 const SLOT = preload("res://inventory/inventory_slot.tscn") # widget de slot (flemme de les mettre a la main)
@@ -65,6 +66,8 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("right_click") :
 			if items[hovering].name == "The Omelet" :
 				SoundsManager.play_sound(MUCH_SOUND, "Sfx", 3)
+				SoundsManager.play_sound(VICTORY_SOUND, "Sfx", 6)
+				SoundsManager.clear_music()
 				get_tree().get_first_node_in_group("win_screen").show()
 				State.current = State.DEAD
 			elif items[hovering].consumed_effect != 0 : # si c'est un consommable, on essaye de l'utiliser
