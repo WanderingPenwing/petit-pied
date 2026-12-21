@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dfgvuss6ekusm" path="res://scenes/static/floor.gd" id="1_ssvas"]
 [ext_resource type="Texture2D" uid="uid://nu6hknikn8s5" path="res://assets/map/flower.png" id="2_06bp1"]
 [ext_resource type="Texture2D" uid="uid://cre5v74o3xc51" path="res://assets/map/grass.png" id="3_q1ls5"]
+[ext_resource type="Texture2D" uid="uid://yb14c6eub0vv" path="res://assets/map/flower3.png" id="5_pb8om"]
+[ext_resource type="Texture2D" uid="uid://vpv0dwkvwal1" path="res://assets/map/flower2.png" id="6_b2et5"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_np5ba"]
 size = Vector2(1, 1)
@@ -52,65 +54,146 @@ visible = false
 mesh = SubResource("BoxMesh_breb0")
 surface_material_override/0 = SubResource("StandardMaterial3D_06bp1")
 
-[node name="Node3D" type="Node3D" parent="." unique_id=946552065 groups=["toppings"]]
+[node name="2red" type="Node3D" parent="." unique_id=946552065 groups=["toppings"]]
 visible = false
 
-[node name="Sprite3D" type="Sprite3D" parent="Node3D" unique_id=1671867192]
+[node name="Sprite3D" type="Sprite3D" parent="2red" unique_id=1671867192]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.18093078, 0.08947885, -0.18207455)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("2_06bp1")
 
-[node name="Sprite3D3" type="Sprite3D" parent="Node3D" unique_id=187782574]
+[node name="Sprite3D3" type="Sprite3D" parent="2red" unique_id=187782574]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.08144419, 0.052411437, 0.23604494)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_q1ls5")
 
-[node name="Sprite3D2" type="Sprite3D" parent="Node3D" unique_id=1211628655]
+[node name="Sprite3D2" type="Sprite3D" parent="2red" unique_id=1211628655]
 transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0.22885962, 0.063479245, 0.026460588)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("2_06bp1")
 
-[node name="Node3D2" type="Node3D" parent="." unique_id=1864923468 groups=["toppings"]]
+[node name="1white" type="Node3D" parent="." unique_id=244388041 groups=["toppings"]]
 visible = false
 
-[node name="Sprite3D4" type="Sprite3D" parent="Node3D2" unique_id=563106077]
+[node name="Sprite3D" type="Sprite3D" parent="1white" unique_id=28208306]
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, -0.18093078, 0.14135474, -0.18207455)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("5_pb8om")
+
+[node name="Sprite3D3" type="Sprite3D" parent="1white" unique_id=388318753]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.11439012, 0.057544023, 0.23604494)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="Sprite3D4" type="Sprite3D" parent="1white" unique_id=132623586]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.1808718, 0.057544023, -0.25482863)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="1blue" type="Node3D" parent="." unique_id=866591142 groups=["toppings"]]
+visible = false
+
+[node name="Sprite3D4" type="Sprite3D" parent="1blue" unique_id=252485945]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.16207705, 0.052411437, 0.22568983)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_q1ls5")
 
-[node name="Sprite3D5" type="Sprite3D" parent="Node3D2" unique_id=1306630356]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.19363646, 0.052411437, 0.08979279)
+[node name="Sprite3D7" type="Sprite3D" parent="1blue" unique_id=861450696]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0.28363144, 0.098222464, 0.22568983)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("6_b2et5")
+
+[node name="Sprite3D5" type="Sprite3D" parent="1blue" unique_id=644447925]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.19363646, 0.052411437, -0.19425532)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_q1ls5")
 
-[node name="Sprite3D6" type="Sprite3D" parent="Node3D2" unique_id=626367987]
+[node name="Sprite3D6" type="Sprite3D" parent="1blue" unique_id=1068471504]
 transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, -0.11884047, 0.052411437, -0.24690086)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_q1ls5")
 
-[node name="Node3D3" type="Node3D" parent="." unique_id=1353131092 groups=["toppings"]]
+[node name="3grass" type="Node3D" parent="." unique_id=1353131092 groups=["toppings"]]
 visible = false
 
-[node name="Sprite3D4" type="Sprite3D" parent="Node3D3" unique_id=748248414]
+[node name="Sprite3D4" type="Sprite3D" parent="3grass" unique_id=748248414]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.16207705, 0.052411437, 0.22568983)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_q1ls5")
 
-[node name="Sprite3D5" type="Sprite3D" parent="Node3D3" unique_id=2099723559]
+[node name="Sprite3D5" type="Sprite3D" parent="3grass" unique_id=2099723559]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.19363646, 0.052411437, 0.08979279)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_q1ls5")
 
-[node name="Sprite3D6" type="Sprite3D" parent="Node3D3" unique_id=1683698530]
+[node name="Sprite3D6" type="Sprite3D" parent="3grass" unique_id=1683698530]
 transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, -0.11884047, 0.052411437, -0.24690086)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="3grass2" type="Node3D" parent="." unique_id=1864923468 groups=["toppings"]]
+visible = false
+
+[node name="Sprite3D4" type="Sprite3D" parent="3grass2" unique_id=563106077]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.16207705, 0.052411437, 0.22568983)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="Sprite3D5" type="Sprite3D" parent="3grass2" unique_id=1306630356]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.19363646, 0.052411437, 0.08979279)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="Sprite3D6" type="Sprite3D" parent="3grass2" unique_id=626367987]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0.0029214472, 0.052411437, -0.24690086)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="5grass" type="Node3D" parent="." unique_id=1503347329 groups=["toppings"]]
+visible = false
+
+[node name="Sprite3D4" type="Sprite3D" parent="5grass" unique_id=1371938770]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.16207705, 0.052411437, 0.22568983)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="Sprite3D5" type="Sprite3D" parent="5grass" unique_id=2006992061]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.19363646, 0.052411437, 0.08979279)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="Sprite3D7" type="Sprite3D" parent="5grass" unique_id=279530524]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.25246757, 0.052411437, -0.25012395)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="Sprite3D6" type="Sprite3D" parent="5grass" unique_id=213476565]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, -0.11884047, 0.052411437, -0.032590568)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_q1ls5")
+
+[node name="Sprite3D8" type="Sprite3D" parent="5grass" unique_id=2026227762]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0.23301388, 0.052411437, -0.20605874)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_q1ls5")
