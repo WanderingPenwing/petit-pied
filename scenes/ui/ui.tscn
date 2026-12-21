@@ -49,6 +49,7 @@
 [ext_resource type="Texture2D" uid="uid://dqxowqomirekg" path="res://assets/map/minimap.png" id="29_oyxrf"]
 [ext_resource type="Script" uid="uid://cixv5lfsokabl" path="res://scenes/ui/flee_2.gd" id="30_iiasp"]
 [ext_resource type="Texture2D" uid="uid://bsahr6d5gppie" path="res://assets/map/player_arrow.png" id="31_o3gkt"]
+[ext_resource type="Texture2D" uid="uid://dp3lo0m6smrto" path="res://assets/ui/mock_label.png" id="32_iiasp"]
 [ext_resource type="Texture2D" uid="uid://bohni0bfp45h5" path="res://assets/ui/health_bar/empty.png" id="32_knhlc"]
 [ext_resource type="Texture2D" uid="uid://dqtotvcg4gia" path="res://assets/ui/health_bar/full.png" id="33_o2sfg"]
 [ext_resource type="Texture2D" uid="uid://s8em55lykyvm" path="res://assets/ui/health_bar/full_food.png" id="34_o2sfg"]
@@ -1102,6 +1103,11 @@ texture = ExtResource("7_4kltc")
 position = Vector2(289.5, 131)
 texture = ExtResource("7_4kltc")
 
+[node name="Mock_labels" type="TextureRect" parent="." unique_id=37041469]
+offset_right = 320.0
+offset_bottom = 200.0
+texture = ExtResource("32_iiasp")
+
 [node name="minimap_view" type="SubViewport" parent="." unique_id=455588345]
 transparent_bg = true
 size = Vector2i(76, 44)
@@ -1412,8 +1418,8 @@ text = "GAME OVER"
 
 [node name="win_screen" type="TextureRect" parent="." unique_id=112743355 groups=["win_screen"]]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 320.0
+offset_bottom = 200.0
 texture = ExtResource("53_mrs2h")
 
 [node name="lose_screen" type="TextureRect" parent="." unique_id=465727328 groups=["lose_screen"]]
