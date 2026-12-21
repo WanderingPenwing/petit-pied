@@ -110,7 +110,7 @@ func mob_attack() :
 
 func damage_player() :
 	var damages = $effect_component.attack_effect(stats.attack_damage, 1)
-	log.add(stats.name + " dealt " + str(damages) + " points of damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
+	log.add(stats.name + " dealt " + str(int(damages)) + " points of damage") # voir res://scenes/ui/log.gd pour l'implementation du log texte
 	
 	State.hurt(player_effect_component.damaged_effect(damages)) # voir res://scenes/state.gd pour la gestion de l'etat du jeu
 

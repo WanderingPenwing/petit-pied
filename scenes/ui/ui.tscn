@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://d1otpcu3rck40" path="res://assets/fonts/8px-Habbo8.ttf" id="1_u7n8c"]
 [ext_resource type="PackedScene" uid="uid://q86ofee2uhiv" path="res://scenes/ui/button.tscn" id="2_f5cxw"]
 [ext_resource type="Texture2D" uid="uid://v5gq6o1vkrgd" path="res://assets/map/pano.png" id="2_mcuwi"]
+[ext_resource type="FontFile" uid="uid://c1ukfnyqjfgm7" path="res://assets/fonts/10px-HelvetiPixel.ttf" id="3_hy8im"]
 [ext_resource type="Texture2D" uid="uid://c7opw0ayan1x3" path="res://assets/ui/hands/Knife.png" id="3_vnqvi"]
 [ext_resource type="Texture2D" uid="uid://d1j1kne7bjg7w" path="res://assets/items/mushroom.png" id="3_yy7ol"]
 [ext_resource type="Texture2D" uid="uid://brbvgyj5487gk" path="res://assets/ui/hands/left_thumb.png" id="4_7ygsn"]
@@ -57,6 +58,7 @@
 [ext_resource type="Texture2D" uid="uid://bi1mor18y1ppy" path="res://assets/ui/intro2.png" id="45_dxwg8"]
 [ext_resource type="Texture2D" uid="uid://crgbwgga37ax" path="res://assets/ui/win.png" id="53_mrs2h"]
 [ext_resource type="Texture2D" uid="uid://bnjt6a00qf4f6" path="res://assets/ui/lose.png" id="54_2vkjh"]
+[ext_resource type="Texture2D" uid="uid://b6lcji85dimur" path="res://assets/ui/buttons/hide.png" id="54_iiasp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q3qqx"]
 atlas = ExtResource("8_2adqd")
@@ -818,28 +820,29 @@ script = ExtResource("1_g5kmx")
 
 [node name="Pano" type="Sprite2D" parent="." unique_id=1670836782 groups=["pano_ui"]]
 visible = false
-position = Vector2(122, 100)
-scale = Vector2(0.22, 0.22)
+position = Vector2(119.499985, 102.5)
+scale = Vector2(0.227, 0.227)
 texture = ExtResource("2_mcuwi")
 
-[node name="Label" type="Label" parent="Pano" unique_id=345786898]
+[node name="Label" type="Label" parent="." unique_id=345786898 groups=["pano_label", "pano_ui"]]
+visible = false
 texture_filter = 1
-custom_minimum_size = Vector2(400, 350)
+custom_minimum_size = Vector2(150, 50)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -918.0
-offset_top = -818.182
-offset_right = -118.0
-offset_bottom = -443.182
+offset_left = 21.0
+offset_top = 28.0
+offset_right = 213.0
+offset_bottom = 115.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_u7n8c")
-theme_override_font_sizes/font_size = 48
+theme_override_fonts/font = ExtResource("3_hy8im")
 text = " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. "
 autowrap_mode = 2
+clip_text = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=110334406]
 offset_left = 2.0
@@ -1371,26 +1374,17 @@ scale = Vector2(0.716237, 0.716237)
 texture = ExtResource("23_26a3v")
 
 [node name="button" parent="Intro2" unique_id=1517019257 instance=ExtResource("2_f5cxw")]
-offset_left = -29.0
-offset_top = 93.0
-offset_right = 26.0
+offset_left = -33.508453
+offset_top = 90.752075
+offset_right = 29.3199
 offset_bottom = 119.0
 state_whitelist = Array[int]([0])
 intro_button = true
 
-[node name="Label" type="Label" parent="Intro2" unique_id=1295297044]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -18.0
-offset_top = 97.0
-offset_right = -482.0
-offset_bottom = -280.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_u7n8c")
-theme_override_font_sizes/font_size = 16
-text = "hide"
+[node name="Sprite2D" type="Sprite2D" parent="Intro2" unique_id=1146371450]
+position = Vector2(-1.3961792, 104.71393)
+scale = Vector2(1.3961858, 1.3961858)
+texture = ExtResource("54_iiasp")
 
 [node name="Intro3" type="Sprite2D" parent="." unique_id=1289255839 groups=["intro2"]]
 visible = false

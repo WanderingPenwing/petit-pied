@@ -199,7 +199,7 @@ Vector2i(10, 25): SubResource("Resource_faus4")
 })
 panos = Dictionary[Vector2i, String]({
 Vector2i(-12, 25): "WYVERN NEST, GO BACK",
-Vector2i(-6, 17): "DANGER ! Strawberrysaurus territory, turn back ! This monster is resistant to cutting and piercing damage !! If you don't have a mallet, you don't stand a chance !",
+Vector2i(-6, 17): "DANGER ! Strawberrysaurus territory, turn back ! This monster is very resistant !! If you don't have a mallet, you don't stand a chance !",
 Vector2i(1, -3): "You're leaving the village, go beyond at your own risks",
 Vector2i(3, -1): "Dangerous dinosaur ahead, proceed with caution !!",
 Vector2i(6, 4): "If you're out here, remember that a hunter can always count on the dishes in their inventory. Some can even be thrown at dangerous monsters to hinder them.",

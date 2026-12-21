@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c3se242mc7p"]
+[gd_scene format=3 uid="uid://c3se242mc7p"]
 
 [ext_resource type="Texture2D" uid="uid://v5gq6o1vkrgd" path="res://assets/map/pano.png" id="1_333dd"]
 [ext_resource type="Script" uid="uid://dgyl64yy207dj" path="res://scenes/static/pano.gd" id="1_tyskx"]
@@ -9,35 +9,35 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_yqrrj"]
 viewport_path = NodePath("SubViewport")
 
-[node name="Pano" type="Node3D" node_paths=PackedStringArray("label")]
+[node name="Pano" type="Node3D" unique_id=723692824 node_paths=PackedStringArray("label")]
 script = ExtResource("1_tyskx")
 label = NodePath("SubViewport/MarginContainer/Label")
 
-[node name="area" type="Area3D" parent="."]
+[node name="area" type="Area3D" parent="." unique_id=1420786950]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="area"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="area" unique_id=1755683544]
 shape = SubResource("BoxShape3D_4gcdu")
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=383766317]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.251543, 0)
 billboard = 1
 texture = SubResource("ViewportTexture_yqrrj")
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=492780079]
 transparent_bg = true
 size = Vector2i(1000, 1000)
 
-[node name="Sprite2D" type="Sprite2D" parent="SubViewport"]
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport" unique_id=1609581135]
 position = Vector2(500, 500)
 texture = ExtResource("1_333dd")
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewport"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport" unique_id=599430073]
 offset_left = 85.0
 offset_top = 195.0
 offset_right = 835.0
 offset_bottom = 536.0
 
-[node name="Label" type="Label" parent="SubViewport/MarginContainer"]
+[node name="Label" type="Label" parent="SubViewport/MarginContainer" unique_id=702741735]
 custom_minimum_size = Vector2(700, 300)
 layout_mode = 2
 size_flags_vertical = 1
